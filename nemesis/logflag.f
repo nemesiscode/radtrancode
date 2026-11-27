@@ -131,6 +131,7 @@ C       Variable is not temperature  - may need to take exponent
       if(imod.eq.64)iflag=1	! Log scaling factor
       if(imod.eq.65)iflag=1	! Log scaling factor
       if(imod.eq.66)iflag=1	! Log scaling factor
+      if(imod.eq.67)iflag=1	! Log scaling factor
 
       if(imod.eq.22)then 
        iflag=1			! Brown dwarf T-profile

@@ -22,7 +22,7 @@ C     **************************************************************
       common/diagnostic/idiag,iquiet
 
       np=1
-      if(imod.le.66)then
+      if(imod.le.67)then
         if(imod.eq.-1)np = npro
         if(imod.eq.0)np = npro
         if(imod.eq.1)np = 2
@@ -90,6 +90,7 @@ C     **************************************************************
         if(imod.eq.64)np = 7
         if(imod.eq.65)np = 8
         if(imod.eq.66)np = 10
+        if(imod.eq.67)np = 11
       else
         print*,'npvar:  Model parameterisation not defined = ',imod
       endif

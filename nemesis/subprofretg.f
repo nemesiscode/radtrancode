@@ -83,7 +83,7 @@ C     ***********************************************************************
       REAL DY,PSTRAT,PBOT,HBOT,DELH1,XBOT,QP
       REAL XN(MX),DPEXP,DELH,XFAC,DXFAC,XTMP,SUM,PMIN,XSTEP
       REAL H(MAXPRO),P(MAXPRO),T(MAXPRO),VMR(MAXPRO,MAXGAS)
-      REAL PMIN1,XMIN1,XMID,XNOW,XSCALE,YFSH,YFAC
+      REAL PMIN1,XMIN1,XMID,XNOW,XSCALE,YFSH,YFAC,YCFAC
       REAL CONT(MAXCON,MAXPRO),X,XREF(MAXPRO),X1(MAXPRO)
       REAL PKNEE,HKNEE,XDEEP,XFSH,PARAH2(MAXPRO),XH,XKEEP,X2(MAXPRO)
       REAL HKNEE1,XDEEP1,XWID1,XT(MAXPRO),XTC(MAXPRO),XWIDX
@@ -107,7 +107,7 @@ C     ***********************************************************************
       real plog,p1log,p2log,p2,v1log,v2log,grad,p3
       REAL XCH4,PCH4,PCUT,GETRADIUS,RPARTICLE,SHAPE
       INTEGER ICLOUD(MAXCON,MAXPRO),NCONT1,JSPEC,IFLA,I1,I2
-      INTEGER JSPEC1,JSPEC2,JPAR1,JPAR2,IFLA1,IFLA2
+      INTEGER JSPEC1,JSPEC2,JPAR1,JPAR2,IFLA1,IFLA2,IFLA3
       INTEGER NPRO,NPRO1,NVMR,JZERO,IV,IP,IVAR,JCONT,JVMR
       INTEGER IDGAS(MAXGAS),ISOGAS(MAXGAS),IPAR,JPAR,IVMR,NP
       INTEGER IDAT,JFSH,JHYDRO,ICOND,JFSH1,JCONT1,IC,NC
@@ -127,6 +127,7 @@ C     ***********************************************************************
       REAL term1,term2
       PARAMETER (DTR=PI/180.)
 
+      REAL XWID2,YPTOP
       INTEGER NLOCATE,J1,MLON,MTHET,MLAT,NLAT
       PARAMETER(MLON=20,MTHET=3*MLON+1,MLAT=20)
       REAL YTH,YYTH(MTHET),YYTH2(MTHET),FTH,FI,FJ
@@ -4025,7 +4026,7 @@ C        *** enough and so it gets updated in gsetrad.f
 
         ELSEIF(VARIDENT(IVAR,3).EQ.48)THEN
 C        ***************************************************************
-C        Model 32. Profile is represented by a value at a variable pressure level
+C        Model 48. Profile is represented by a value at a variable pressure level
 C        plus a fractional scale height, plus top pressure. Below the knee pressure 
 C        and above ptop the profile is 
 C        set to drop exponentially. Similar model to model 32.
@@ -6019,6 +6020,200 @@ C           Exponential decay above
            XFAC = EXP(-((Y-YHAZE2)/WHAZE2)**2)
            XFAC = 1.0 - XFAC
            IF(J.GT.KHAZE2)XFAC=0.0
+           Q(J) = Q(J)*XFAC
+          ENDIF
+
+          IF(AMFORM.EQ.0)THEN
+           XMOLWT=MOLWT
+          ELSE
+           XMOLWT=XXMOLWT(J)
+          ENDIF
+
+          RHO = (0.1013*XMOLWT/R)*(P(J)/T(J))
+
+          ND(J) = Q(J)*RHO
+          OD(J) = ND(J)*SCALE(J)*1e5
+
+          XOD=XOD+OD(J)
+
+          X3(J)=SNGL(Q(J))
+
+          IF(X3(J).LT.1E-36)X3(J)=1E-36
+
+         ENDDO
+
+
+        ELSEIF(VARIDENT(IVAR,3).EQ.67)THEN
+C        Model 67. Saturn condensing NH3, and associated clouds. Model requires
+C        the deep gas abundance, middle gas abundance (above PCLOUD pressure), PCLOUD, fsh above that 
+C        level, desired maximum relative humidity once condensing, rate of decrease of RH above 
+C        this condensation level, cloud1 opacity and cloud1 fsh, cloud2 opacity and cloud2 fsh, ptop
+C        ***************************************************************
+
+         XDEEP = EXP(XN(NXTEMP+1))
+         XMID = EXP(XN(NXTEMP+2))
+         YFSH  = EXP(XN(NXTEMP+3))
+         YFAC = (1.0-YFSH)/YFSH
+         XRH  = EXP(XN(NXTEMP+4))
+         XSCALE  = EXP(XN(NXTEMP+5))
+         XCDEEP1 = EXP(XN(NXTEMP+6))
+         XWIDC1  = EXP(XN(NXTEMP+7))
+         PCLOUD  = EXP(XN(NXTEMP+8))
+         XCDEEP2 = EXP(XN(NXTEMP+9))
+         XWIDC2  = EXP(XN(NXTEMP+10))
+         YCFAC = (1.0-XWIDC2)/XWIDC2
+         PTOP    = EXP(XN(NXTEMP+11))
+         XWID2   = VARPARAM(IVAR,1)
+
+C        Find where the gas will condense and if so put cloud there with required FSH.
+C        Set JSPEC to required cloud ID
+         JSPEC1 = ABS(INT(VARPARAM(IVAR,2)))
+         JSPEC2 = ABS(INT(VARPARAM(IVAR,3)))
+         JPAR1 = NVMR+1+JSPEC1
+         JPAR2 = NVMR+1+JSPEC2
+         if(idiag.gt.0) print*,'Mod67, JPARs = ', JPAR1,JPAR2
+
+         IDAT=0
+         DO I=1,NGAS
+          IF(GASDATA(I,1).EQ.IDGAS(IPAR))THEN
+            A = GASDATA(I,2)
+            B = GASDATA(I,3)
+            C = GASDATA(I,4)
+            D = GASDATA(I,5)
+C            print*,'svp',A,B,C,D
+            IDAT=1
+          ENDIF
+	 ENDDO
+    
+         IF(IDAT.EQ.0)THEN
+           print*,'Subprofretg: Model 67. Gas SVP data cannot be found'
+           print*,IPAR,IDGAS(IPAR)
+           stop
+         ENDIF
+
+         IFLA1=0
+         IFLA2=0
+         IFLA3=0
+         DO I=1,NPRO
+           IF(P(I).GT.PCLOUD)THEN
+             XNOW=XDEEP
+           ELSE
+             IF(IFLA1.EQ.0)THEN
+              XNOW=XMID
+              IFLA1=I
+             ELSE
+              DELH=H(I)-H(I-1)
+              XNOW=X1(I-1)*EXP(-DELH*YFAC/SCALE(I))
+             ENDIF
+           ENDIF
+           P1=P(I)*XNOW
+           
+           PS=DPEXP(A+B/T(I)+C*T(I)+D*T(I)*T(I))
+C           print*,I,P(I),XNOW,P1,PS
+           IF(P1.LT.PS.AND.IFLA2.EQ.0)THEN
+             X1(I)=XNOW
+C             print*,X1(I)
+           ELSE
+             IF(IFLA2.EQ.0)THEN
+              IFLA2=I
+              HCOND=H(IFLA2)
+              PCOND=P(IFLA2)
+             ENDIF
+             DELH=H(I)-HCOND
+             XRH1=XRH*EXP(-DELH/XSCALE)
+             X1(I)=XRH1*PS/P(I)
+C             print*,XRH,XRH1,X1(I)
+           ENDIF
+C          Assign PCOND to VARPARAM array.
+           VARPARAM(IVAR,4)=PCOND
+
+C          Now make sure that vmr does not rise again once condensation has
+C          begun. i.e., freeze vmr at the cold trap near 0.1 bar.
+           
+           IF(I.GT.1)THEN
+            IF((IFLA2.GT.0).AND.(P(I).LT.0.3).AND.
+     & (X1(I).GT.X1(I-1)))THEN
+             X1(I)=X1(I-1)
+            ENDIF
+           ENDIF
+C           PRINT*,X1(I)
+           IF(P(I).LE.PTOP.AND.IFLA3.EQ.0)IFLA3=I
+
+         ENDDO
+
+         print*,'Model 67 diagnostics'
+         print*,'pcloud,pcond = ',pcloud,pcond
+         print*,'Condensing clouds = ',jspec1,jspec2
+         print*,'ifla1,ifla2',ifla1,ifla2
+         print*,'p(ifla1),p(ifla2): ',p(ifla1),p(ifla2)
+C        Now put a cloud at pcloud
+
+C        **** Want to normalise to get optical depth right. ***
+C        ND is the particles per cm3 (but will be rescaled)
+C        OD is in units of particles/cm2 = particles/cm3 x length(cm)
+C        OD(J)=ND(J)*SCALE(J)*1E5
+C        Q is specific density = particles/gram = particles/cm3 x g/cm3
+C        Q(J)=ND(J)/RHO
+
+         XOD=0.
+         Y0=-ALOG(PCLOUD)
+
+         DO J=1,NPRO
+          Y=-ALOG(P(J))
+
+C         Gaussian cut-off above and below
+          Q(J) = EXP(-((Y-Y0)/XWIDC1)**2)
+
+          IF(AMFORM.EQ.0)THEN
+           XMOLWT=MOLWT
+          ELSE
+           XMOLWT=XXMOLWT(J)
+          ENDIF
+
+          RHO = (0.1013*XMOLWT/R)*(P(J)/T(J))
+
+          ND(J) = Q(J)*RHO
+          OD(J) = ND(J)*SCALE(J)*1e5
+
+          XOD=XOD+OD(J)
+
+          X2(J)=SNGL(Q(J))
+
+          IF(X2(J).LT.1E-36)X2(J)=1E-36
+C          print*,'cc',J,P(J),X2(J)
+
+         ENDDO
+
+
+C        Now put a cloud at the condensation level
+
+C        **** Want to normalise to get optical depth right. ***
+C        ND is the particles per cm3 (but will be rescaled)
+C        OD is in units of particles/cm2 = particles/cm3 x length(cm)
+C        OD(J)=ND(J)*SCALE(J)*1E5
+C        Q is specific density = particles/gram = particles/cm3 x g/cm3
+C        Q(J)=ND(J)/RHO
+
+         XOD=0.
+         Y0=-ALOG(PCOND)
+         YPTOP=-ALOG(PTOP)
+
+         DO J=1,NPRO
+          Y=-ALOG(P(J))
+
+          IF(J.LE.IFLA2)THEN
+C           Gaussian cut-off below
+            Q(J) = EXP(-((Y-Y0)/XWID2)**2)
+          ELSE
+C           Exponential decay above
+C            Q(J) = EXP(-(Y-Y0)/XWIDC2)
+C           Fractional scale height above
+            DELH=H(J)-H(J-1)
+            Q(J)=Q(J-1)*EXP(-DELH*YCFAC/SCALE(J))
+          ENDIF
+
+          IF(P(J).LT.PTOP)THEN
+           XFAC = EXP(-((Y-YPTOP)/XWID2)**2)
            Q(J) = Q(J)*XFAC
           ENDIF
 

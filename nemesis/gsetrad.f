@@ -492,7 +492,7 @@ C     See if Sromovsky cloud layer model is specified.
        if(varident(ivar,3).eq.54.or.varident(ivar,3).eq.58)icheck=1
        if(varident(ivar,3).eq.63.or.varident(ivar,3).eq.64)icheck=1
        if(varident(ivar,3).eq.65.or.varident(ivar,3).eq.66)icheck=1
-C       if(varident(ivar,1).eq.111)icheck=1
+       if(varident(ivar,1).eq.67)icheck=1
       enddo
 
 
@@ -600,6 +600,7 @@ C     Compute the drv file to get the aerosol optical depths
                dust(icont,j)=dust(icont,j)/xscal(icont)
               enddo
           endif
+
           if(varident(ivar,3).eq.66)then
               icont=abs(int(varparam(ivar,1)))
               od1=exp(xn(nx1+6))
@@ -624,6 +625,39 @@ C     Compute the drv file to get the aerosol optical depths
      & xod(icont),xscal(icont)
 
               print*,'gsetrad 66',icont,od1,
+     & xod(icont),xscal(icont),
+     & (exp(xn(j)),j=nx1+1,nx1+10)
+
+              do j=1,NN
+               dust(icont,j)=dust(icont,j)/xscal(icont)
+              enddo
+          endif
+
+
+          if(varident(ivar,3).eq.67)then
+              icont=abs(int(varparam(ivar,2)))
+              od1=exp(xn(nx1+6))
+              xscal(icont)=xod(icont)/od1
+
+              if(idiag.gt.0)print*,'gsetrad 67',icont,od1,
+     & xod(icont),xscal(icont)
+
+              print*,'gsetrad 67',icont,od1,
+     & xod(icont),xscal(icont),
+     & (exp(xn(j)),j=nx1+1,nx1+10)
+
+              do j=1,NN
+               dust(icont,j)=dust(icont,j)/xscal(icont)
+              enddo
+
+              icont=abs(int(varparam(ivar,3)))
+              od1=exp(xn(nx1+9))
+              xscal(icont)=xod(icont)/od1
+
+              if(idiag.gt.0)print*,'gsetrad 67',icont,od1,
+     & xod(icont),xscal(icont)
+
+              print*,'gsetrad 67',icont,od1,
      & xod(icont),xscal(icont),
      & (exp(xn(j)),j=nx1+1,nx1+10)
 

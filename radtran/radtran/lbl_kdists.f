@@ -151,8 +151,10 @@ C     TCORS2 is the temperature dependence for the Boltzman distribution
 C     TCORDW is the temperature dependence of the doppler width
 C     TRATIO is just 296/T for use in calculating T dependence of line width
 C     TSTIM is the correction for stimulated emission
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
 C------------------------------------------------------------------------------
 
 C     code section
@@ -181,7 +183,7 @@ C     weird new NH3 lineshape can be used.
       IF(NPOINT.GT.MPOINT)THEN
  	PRINT*,'Error in lbl_kdists: NPOINT > MPOINT'
         PRINT*,'NPOINT,MPOINT = ',NPOINT,MPOINT
-        STOP
+        error stop 1
       ENDIF
 
 
@@ -226,7 +228,7 @@ C       isotopes are included in arrays in same order as new HITRAN 86
 C       definitions 
         WRITE(*,417)ISOGAS(I),IDGAS(I)
 417     FORMAT(' %model doesn"t include isotope ',I5,' for gas ',I2)
-        STOP
+        error stop 1
 418     CONTINUE
         XMASS=MASSNO(ISOGAS(I),IDGAS(I))
 C

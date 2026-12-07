@@ -59,9 +59,9 @@ C     DENSCOND is density of condensate material (g/cm3)
 C     RADCOND is radius of condensate
 C     MWCOND is molecular weight of condensed phase
       PARAMETER (DENSCOND=1.0, RADCOND=0.1,MWCOND=12)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C     RGAS read in from constdef.f, so set R accordingly and in correct
 C     units of J mol-1 K-1

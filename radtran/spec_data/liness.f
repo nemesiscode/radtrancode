@@ -73,8 +73,9 @@ C ../includes/dbcom.f stores the line database variables (e.g. RELABU).
       DOUBLE PRECISION SLIN(MAXLIN)
       CHARACTER*15 LLQ(MAXLIN)
       CHARACTER*256 BUFFER
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C******************************** CODE *********************************
 
@@ -183,7 +184,7 @@ C            WRITE(*,*)LNWAVE,LNSTR,LNWIDA,LNLSE
               WRITE(*,*)' '
               WRITE(*,*)' LINE, MAXLIN = ',LINE,MAXLIN
               WRITE(*,*)' Wavelength of last line read: ',VLIN(MAXLIN)
-              STOP
+              error stop 1
             ENDIF
           ENDIF
 114     CONTINUE

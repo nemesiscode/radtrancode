@@ -27,9 +27,10 @@ C-----------------------------------------------------------------------
      1			G_ORD(MAXG), DEL_G(MAXG), VCEN(MAXBIN),
      2                  TEMP2(MAXK,MAXK)
 	character*200	KTAFIL
-        integer idiag,iquiet
-        common/diagnostic/idiag,iquiet
-   
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
       IRECL=ISYS()
 
 C      WRITE(*,41)KTAFIL
@@ -39,20 +40,53 @@ C      WRITE(*,41)KTAFIL
      1RECL=IRECL, ACTION='READ')
 
       READ(LUN0,REC=1)IREC0
+      
       READ(LUN0,REC=2)NPOINT
       IF(NPOINT.GT.MAXBIN)THEN
        PRINT*,'Problem in read_khead.f. Number of points in k-table'
        PRINT*,'is greater than the dimension, MAXBIN,of the VCEN array'
+       PRINT*,'MAXBIN is defined in <repo>/radtran/includes/arrdef.f'
        PRINT*,NPOINT,MAXBIN
-       STOP
+       error stop 1
       ENDIF
+      
       READ(LUN0,REC=3)VMIN
+      
       READ(LUN0,REC=4)DELV
+      
       READ(LUN0,REC=5)FWHM
+      
       READ(LUN0,REC=6)NP
+      IF(NP.GT.MAXG-1)THEN
+       print*,'Error in read_khead.f: NP is greater than allowed'
+       print*,'maximum value MAXK, defined in'
+       print*,'<repo>/radtran/includes/arrdef.f'
+       print*,NP,MAXK
+       error stop 1
+      ENDIF
+      
       READ(LUN0,REC=7)NT
+      IF (((NT.GT.0).AND.(NT.GT.(MAXG-1)))
+     &.OR.((NP.LT.0).AND.((-1*NT).GT.(MAXG-1)))) THEN
+       print*,'Error in read_khead.f: absolute value of NT is greater
+     & than allowed'
+       print*,'maximum value MAXK, defined in
+     &  <repo>/radtran/includes/arrdef.f'
+       print*,NT,MAXK
+       error stop 1
+      ENDIF
+      
       READ(LUN0,REC=8)NG
+      IF(NG.GT.MAXG-1)THEN
+       print*,'Error in read_khead.f: NG is greater than allowed'
+       print*,'maximum value MAXG, defined in
+     &  <repo>/radtran/includes/arrdef.f'
+       print*,NG,MAXG
+       error stop 1
+      ENDIF
+      
       READ(LUN0,REC=9)IDGAS
+      
       READ(LUN0,REC=10)ISOGAS
 
 C-----------------------------------------------------------------------
@@ -60,14 +94,7 @@ C
 C	Read in g ordinates, deltag, pressures and temperatures.
 C
 C-----------------------------------------------------------------------
-
-C     Check to see if NG is within limits
-      IF(NG.GT.MAXG-1)THEN
-       print*,'Error in read_khead.f: NG is greater than allowed'
-       print*,'maximum value MAXG, defined in arrdef.f'
-       print*,NG,MAXG
-       stop
-      ENDIF
+      
       IREC=11
       DO 299 J=1,NG
        READ(LUN0,REC=IREC)G_ORD(J)

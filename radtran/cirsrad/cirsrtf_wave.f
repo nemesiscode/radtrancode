@@ -73,11 +73,9 @@ C       Arrays
  
         common/lbltable/ilbl
 
-        integer idiag,iquiet
-        common/diagnostic/idiag,iquiet
 
-        integer iprint
-        common/diagprint/iprint
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
         if(idiag.gt.0)print*,'CIRSRTF_WAVE - ILBL = ',ILBL
         IF(ILBL.EQ.2)THEN
@@ -132,7 +130,7 @@ C-----------------------------------------------------------------------
         if(status.gt.0)then
          print*,'error in cirsrtf_wave.f'
          print*,'arrays were not properly allocated'
-         stop
+         error stop 1
         endif
 
 
@@ -142,7 +140,7 @@ C-----------------------------------------------------------------------
            PRINT*, 'NCONV= ', nconv
            PRINT*, 'NPATH= ', npath
            PRINT*, 'MAXOUT3= ', maxout3
-           STOP
+           error stop 1
         ENDIF
 
         if(iprint.eq.1)then

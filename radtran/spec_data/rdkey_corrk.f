@@ -40,13 +40,13 @@ C--------------------------------------------------------------
         PRINT*,'rdkey_corrk: ID <> IDGAS'
         PRINT*,'ID = ',ID
         PRINT*,'I, IDGAS(I) = ',I,IDGAS(I)
-        STOP
+        error stop 1
        END IF
        IF(ISO.NE.ISOGAS(I))THEN
         PRINT*,'rdkey_corrk: ISO <> ISOGAS'
         PRINT*,'ISO = ',ISO
         PRINT*,'I, ISOGAS(I) = ',I,ISOGAS(I)
-        STOP
+        error stop 1
        END IF
 
        READ(LUN,20)OUTNAM

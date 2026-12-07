@@ -102,7 +102,7 @@ C        WRITE(3,1)BUFFER(1:DBRECL)
         WRITE(TBUFF,302)SWID
         BUFFER(41:45)=TBUFF(1:5)
         WRITE(6,1)BUFFER(1:DBRECL)
-        STOP
+        error stop 1
         WRITE(3,1)BUFFER(1:DBRECL)
       ENDIF
 110   READ(DBLUN,1,END=999)BUFFER
@@ -131,7 +131,7 @@ C        WRITE(3,1)BUFFER(1:DBRECL)
 998   PRINT*,'Transfer complete'
       CLOSE(3)
       CLOSE(DBLUN)
-      STOP  
+      error stop 1
 
 999   PRINT*,'Reached end of database'
       CLOSE(3)

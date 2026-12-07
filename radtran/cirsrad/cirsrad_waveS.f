@@ -205,8 +205,9 @@ C		Common blocks and parameters
 
 	PARAMETER	(tsun=5900.,theta0=4.65241e-3, pi=3.141593,
      1			error=5.e-5,LUNIS=61) 
-        integer idiag,iquiet
-        common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C-----------------------------------------------------------------------
 C
@@ -478,7 +479,7 @@ C-----------------------------------------------------------------------
          if(ngF.ne.ng)then
           print*,'Error in cirsrad_waveS: ngf <> ng'
           print*,ngf,ng
-          stop
+          error stop 1
          endif
 
          DO I=1,nwaveF
@@ -1146,7 +1147,7 @@ C                        print*,'lowbc,galb1',lowbc,galb1
 
 			if(FLAGC.NE.1)THEN
                          print*,'Need to define a fractional cloud'
-                         stop
+                         error stop 1
                         endif
 
 		  	call scloud12wave(rad1, sol_ang, emiss_ang, aphi, 

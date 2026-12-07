@@ -105,11 +105,10 @@ C     **************************************************************
       logical gasgiant,fexist
       real vem(maxsec),emissivity(maxsec),Grav
       parameter (Grav=6.672E-11)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
-      
-             
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
+
 c  ** variables for solar reflected cloud **
       real solar,xsolar
       real refl_cloud_albedo
@@ -140,7 +139,7 @@ C     Initialise arrays
       if(jalb.gt.0.or.jtan.gt.0.or.jpre.gt.0)then
        print*,'Warning from forwarddisc'
        print*,'jtan, jalb or jpre > 0'
-       stop
+       error stop 1
       endif
 
       call setup(runname,gasgiant,nmu,mu,wtmu,isol,dist,lowbc,
@@ -198,7 +197,7 @@ C     mass to units of 1e24 kg.
           if(nav(igeom).ne.2)then
            print*,'Error in forwarddisc'
            print*,'Model 102 only suitable for NAV=2'
-           stop
+           error stop 1
           endif
 
           if(iav.eq.1)then
@@ -251,7 +250,7 @@ C        we need to read in the surface emissivity spectrum
           enddo
           if(iconv.lt.0)then
            print*,'Error in forwarddisc iconv<1'
-           stop
+           error stop 1
           endif
 
 	  ioff1=nconv1*(ipath-1)+iconv
@@ -436,7 +435,7 @@ C        we need to read in the surface emissivity spectrum
           enddo
           if(iconv.lt.0)then
            print*,'Error in forwarddisc iconv<1'
-           stop
+           error stop 1
           endif
 
 	  ioff1=nconv1*(ipath-1)+iconv

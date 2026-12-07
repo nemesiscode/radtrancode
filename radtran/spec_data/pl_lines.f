@@ -213,5 +213,5 @@ C        SLIN(I)=SLIN(I)/DBLE(SCALE)
 
       CLOSE(23)
 
-      STOP
+      error stop 1
       END

@@ -160,7 +160,7 @@ C ISCAT= 3 : Legendre polynomial
 40	IF (icons.GT.maxscatpar) then
           PRINT*,' PHASE1.f :: Error. NLEG is too large.'
           PRINT*,' PHASE1.f :: Stopping program.'
-          STOP
+          error stop 1
         ENDIF
 cc40	if (icons.gt.maxscatpar) call abend(' PHASE1:  NLEG TOO LARGE')
 	cons(1) = 0.25d0/pi

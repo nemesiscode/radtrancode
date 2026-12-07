@@ -315,7 +315,7 @@ C               print*,LNABSCO,LNSTR1
                   WRITE(*,113)LNWAVE,LNSTR,LNSTR1,LNID,LNISO
 113               FORMAT('WARNING - strength too high for storage',
      1                 F12.6,E12.5,E12.5,2I3)
-                  STOP
+                  error stop 1
                ENDIF
                
 C              see if this line is the right isotope
@@ -503,7 +503,7 @@ C Copy required lines and correct for those stripped ...
 100   CONTINUE
 101   CONTINUE
 
-      STOP
+      error stop 1
 
       END
 ************************************************************************

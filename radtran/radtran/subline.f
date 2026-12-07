@@ -36,8 +36,9 @@ C     ****************************************************************
       REAL PRESS,TEMP,GETNH3,FNH3,FH2,WY,DPEXP,LNABSCO,HIRTZIG_B
       DOUBLE PRECISION VV,VLIN
       CHARACTER*15 LLQ
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C     AD is the Doppler-broadened line width
 C     Y is the Lorentz/collision-broadened line width divided by
@@ -70,7 +71,7 @@ C     Allard et al. 2012,16 on alkali
         WRITE(*,*)' IDGAS = ',IDGAS
         WRITE(*,*)' '
         WRITE(*,*)' Stopping program.'
-        STOP
+        error stop 1
        ENDIF
 c     read modif/voigt file
 
@@ -98,7 +99,7 @@ c      description in Baudino et al. (2015), eq. 1
         WRITE(*,*)' IDGAS = ',IDGAS
         WRITE(*,*)' '
         WRITE(*,*)' Stopping program.'
-        STOP
+        error stop 1
        ENDIF
 
        IF (DV.GT.DeltaSigma)THEN
@@ -119,7 +120,7 @@ C      IPROC=14 :: van Vleck-Weisskopf-Ben-Reuven NH3 lineshape
         WRITE(*,*)' IDGAS = ',IDGAS
         WRITE(*,*)' '
         WRITE(*,*)' Stopping program.'
-        STOP
+        error stop 1
        ENDIF
        IF(FNH3.LT.0.OR.FH2.LT.0)THEN
 C       Hard-wiring FNH3 and FH2 to typical Saturn conditions 
@@ -147,7 +148,7 @@ C      IPROC=13::Sub-lorentzian lineshape from Bailly et al. (2004)
         WRITE(*,*)' IDGAS = ',IDGAS
         WRITE(*,*)' '
         WRITE(*,*)' Stopping program.'
-        STOP
+        error stop 1
        ENDIF
 	SUBLINE = ABSCO*BAILLYNH3(ABS(X),Y,DV)/AD
 
@@ -166,7 +167,7 @@ C 		 in hydrogen atmosphere recommended by Sromovsky et al. (2012)
         WRITE(*,*)' IDGAS = ',IDGAS
         WRITE(*,*)' '
         WRITE(*,*)' Stopping program.'
-        STOP
+        error stop 1
        ENDIF
 
        SUBLINE = ABSCO*
@@ -183,7 +184,7 @@ C 		 in hydrogen atmosphere
         WRITE(*,*)' IDGAS = ',IDGAS
         WRITE(*,*)' '
         WRITE(*,*)' Stopping program.'
-        STOP
+        error stop 1
        ENDIF
 
        SUBLINE = ABSCO*
@@ -207,7 +208,7 @@ C      for Titan by C. de Bergh
         WRITE(*,*)' IDGAS = ',IDGAS
         WRITE(*,*)' '
         WRITE(*,*)' Stopping program.'
-        STOP
+        error stop 1
        ENDIF
 
        SUBLINE = ABSCO*
@@ -222,7 +223,7 @@ C      for Titan
         WRITE(*,*)' IDGAS = ',IDGAS
         WRITE(*,*)' '
         WRITE(*,*)' Stopping program.'
-        STOP
+        error stop 1
        ENDIF
 
        SUBLINE = ABSCO*
@@ -238,7 +239,7 @@ C      for Titan
         WRITE(*,*)' IDGAS = ',IDGAS
         WRITE(*,*)' '
         WRITE(*,*)' Stopping program.'
-        STOP
+        error stop 1
        ENDIF
 
        SUBLINE = ABSCO*
@@ -253,7 +254,7 @@ C      for sharper drop in testing by M. Roman
         WRITE(*,*)' IDGAS = ',IDGAS
         WRITE(*,*)' '
         WRITE(*,*)' Stopping program.'
-        STOP
+        error stop 1
        ENDIF
 
        SUBLINE = ABSCO*
@@ -271,7 +272,7 @@ C      IPROC=81:: Burch CO2 sub-lorentzian line shape (renormalised)
         WRITE(*,*)' IDGAS = ',IDGAS
         WRITE(*,*)' '
         WRITE(*,*)' Stopping program.'
-        STOP
+        error stop 1
        ENDIF
        SUBLINE = BURCHCO2_NORM*ABSCO*
      1                     BURCHCO2(ABS(X),Y,ABS(DV))/AD
@@ -285,7 +286,7 @@ C      IPROC=8:: Burch CO2 sub-lorentzian line shape
         WRITE(*,*)' IDGAS = ',IDGAS
         WRITE(*,*)' '
         WRITE(*,*)' Stopping program.'
-        STOP
+        error stop 1
        ENDIF
 
        SUBLINE = ABSCO*BURCHCO2(ABS(X),Y,ABS(DV))/AD
@@ -299,7 +300,7 @@ C      IPROC=7 :: CO2 Sublorentzian line shape for Venus
         WRITE(*,*)' IDGAS = ',IDGAS
         WRITE(*,*)' '
         WRITE(*,*)' Stopping program.'
-        STOP
+        error stop 1
        ENDIF
        SUBLINE = ABSCO*CHICO2(ABS(X),Y,ABS(DV))/AD
 
@@ -313,7 +314,7 @@ C      same as IPROC=3 except default is voigt lineshape
         WRITE(*,*)' IDGAS = ',IDGAS
         WRITE(*,*)' '
         WRITE(*,*)' Stopping program.'
-        STOP
+        error stop 1
        ENDIF
        IF(FNH3.LT.0.OR.FH2.LT.0)THEN
 C       Hard-wiring FNH3 and FH2 to typical Saturn conditions 
@@ -336,7 +337,7 @@ C      IPROC=5 :: Levy etal 1994 PH3 broadening
         WRITE(*,*)' other than PH3.'
         WRITE(*,*)' '
         WRITE(*,*)' Stopping program.'
-        STOP
+        error stop 1
        ENDIF
        NH2 = 0.732  ! H2, He broadening temperature exponents
        NHE = 0.303  ! (Levy, A. 1994,J.Mol.Spec.,166,20-31).
@@ -359,7 +360,7 @@ C      IPROC=3 :: Rosenkrantz-Ben-Reuven NH3 lineshape
         WRITE(*,*)' for gases other than NH3.'
         WRITE(*,*)' '
         WRITE(*,*)' Stopping program.'
-        STOP
+        error stop 1
        ENDIF
        IF(FNH3.LT.0.OR.FH2.LT.0)THEN
 C       Hard-wiring FNH3 and FH2 to typical Saturn conditions 
@@ -386,7 +387,7 @@ C      IPROC=1 :: Sub-Lorentzian Lineshape
         WRITE(*,*)' other than CO2.'
         WRITE(*,*)' '
         WRITE(*,*)' Stopping program.'
-        STOP
+        error stop 1
        ENDIF
        SUBLINE = ABSCO*GVOICO2(ABS(X),Y,TEMP,AD)/AD
 
@@ -398,7 +399,7 @@ C       SUBLINE = ABSCO*HUMLIC(ABS(X),Y)/AD
       ELSE
        PRINT*,'Line processing code not recognised in subline.f'
        PRINT*,'Requested IPROC = ',IPROC
-       STOP
+       error stop 1
       ENDIF
 
 

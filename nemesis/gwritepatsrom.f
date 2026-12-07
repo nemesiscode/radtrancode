@@ -61,10 +61,10 @@ c  ** variables for solar reflected cloud **
       common/celldat/icread,cellngas,cellid,celliso,cellvmr,cellength,
      1  cellpress,celltemp
       INTEGER IPZEN
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
-      
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
+
       CALL FILE(RUNNAME,RUNNAME,'pat')
 
       OPEN(31,FILE=RUNNAME,STATUS='UNKNOWN')

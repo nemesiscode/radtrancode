@@ -40,7 +40,7 @@ C     ************************************************************************
 
       if(npoint.gt.mpoint)then
         print*,'newconv. npoint > mpoint = ',npoint,mpoint
-        stop
+        error stop 1
       end if
 
       if(iconv.lt.3)then

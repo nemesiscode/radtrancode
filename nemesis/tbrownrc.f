@@ -31,8 +31,9 @@ C     ********************************************************
       real dtempconvdx(maxpro,5),dtempdx(maxpro,5)
       real dbetadalpha,dtempradeqmdtau
       integer npro,i,k,iswitch
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C     Initialise gradients
       do i=1,npro

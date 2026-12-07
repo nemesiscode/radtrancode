@@ -77,7 +77,7 @@ C        print*,DBRECL
        ELSE
         WRITE(*,11)
 11      FORMAT(' invalid data format')
-        STOP
+        error stop 1
         END IF
       DBREC=DBREC+1
       IF(IDIS.EQ.22)THEN
@@ -86,5 +86,5 @@ C        print*,DBRECL
         IF(ABO)STOP
         END IF
       IF(DBREC.LE.DBSIZ)GOTO 10
-      STOP
+      error stop 1
       END

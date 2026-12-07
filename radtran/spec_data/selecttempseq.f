@@ -548,7 +548,7 @@ C Copy required lines and correct for those stripped ...
       CLOSE(3)
       CLOSE(4)
 
-      STOP
+      error stop 1
 
       END
 ************************************************************************

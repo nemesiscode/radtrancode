@@ -148,8 +148,9 @@ C     ***********************************************************************
       REAL XLINE(4,MAXPRO),GLINE(4,MAXPRO,5),DXD1,DXD2,DXD3,DXD4
       REAL LONZ(4),TOUT(MAXPRO),PHAZE,YHAZE,WHAZE,YHAZE1,YHAZE2
       INTEGER IX1,IX2,IX3,IX4,ILON,KHAZE,KHAZE1,KHAZE2
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       CALL RESERVEGAS
 
@@ -198,7 +199,7 @@ C     First skip header
            print*,'MAXLAT in subprofretg is too small. Increase'
            print*,'and recompile'
            print*,'MAXLAT, NLATREF = ',MAXLAT,NLATREF
-          STOP
+          error stop 1
          ENDIF
 
          DO 601 ILATREF=1,NLATREF
@@ -210,7 +211,7 @@ C     First skip header
 
           IF(NPRO.GT.MAXPRO)THEN
             print*,'Error in subprofretg. NPRO>MAXPRO ',NPRO,MAXPRO
-           STOP
+           error stop 1
           ENDIF
 
           DO 23 I=1,NVMR
@@ -324,7 +325,7 @@ C          STOP
           if(idiag.gt.0)then
            print*,'Error in subprofretg. NPRO>MAXPRO ',NPRO,MAXPRO
           endif
-          STOP
+          error stop 1
          ENDIF
 
 C        reset latitude to required input value. Will need when recomputing
@@ -468,7 +469,7 @@ C     First skip header
        READ(BUFFER,*)NPRO1,NCONT
        IF (NPRO1.NE.NPRO)THEN
         print*,'subprofretg: NPRO <> NPRO1'
-        stop
+        error stop 1
        ENDIF
        DO 31,I=1,NPRO
         READ(1,*)X,(CONT(J,I),J=1,NCONT)
@@ -494,7 +495,7 @@ C     See if we need to deal with a variable para-H2 fraction
        if(.not.fexist) then
         print*,'Error in subprofretg.f - you have a variable para-H2' 
         print*,'para-H2 CIA file, but no parah2.ref file'
-        stop
+        error stop 1
        endif
 
        IF(XFLAG.EQ.0)THEN
@@ -509,7 +510,7 @@ C      First skip header
        IF(NPRO1.NE.NPRO)THEN
           print*,'Error in subprofretg'
           print*,'Para-H2 profile has wrong number of levels'
-          STOP
+          error stop 1
        ENDIF
        DO I=1,NPRO
         READ(1,*)XH,PARAH2(I)
@@ -533,7 +534,7 @@ C      First skip header
        IF(NPRO1.NE.NPRO)THEN
           print*,'Error in subprofretg'
           print*,'fcloud profile has wrong number of levels'
-          STOP
+          error stop 1
        ENDIF
        DO I=1,NPRO
         READ(1,*)XH,FCLOUD(I),(ICLOUD(J,I),J=1,NCONT)
@@ -587,7 +588,7 @@ C        variable is aerosol amount
          JCONT = -VARIDENT(IVAR,1)
          IF(JCONT.GT.NCONT+2)THEN
           print*,'Error in subprofretg, JCONT > NCONT+2',JCONT,NCONT+2
-          STOP
+          error stop 1
          ENDIF
 C        Note if JCONT = NCONT+1 then profile contains para-H2 fraction
 C        Note if JCONT = NCONT+2 then profile contains fraction cloud  cover
@@ -599,7 +600,7 @@ C        Note if JCONT = NCONT+2 then profile contains fraction cloud  cover
           ELSE
            print*,'Error in subprofretg, para-H2 fraction declared as'
            print*,'variable but atmosphere is not Giant Planet.'
-           STOP
+           error stop 1
           ENDIF
          ELSEIF(JCONT.EQ.NCONT+2)THEN
           DO I=1,NPRO
@@ -620,7 +621,7 @@ C        Must be gas v.m.r., find which one
          IF(JVMR.LT.1)THEN
           print*,'Subprofretg: Gas could not be found',
      1     VARIDENT(IVAR,1),VARIDENT(IVAR,2)
-          STOP
+          error stop 1
          ENDIF
 C        Set ISCALE=0 for this gas to prevent vmr being scaled to give a 
 C        total sum or vmrs=1 for AMFORM=1 format profile
@@ -852,7 +853,7 @@ C        Option is defunct.
 C        ***************************************************************
 
          print*,'VARIDENT(IVAR,3).EQ.5 - Model no longer supported'
-         STOP
+         error stop 1
 
         ELSEIF(VARIDENT(IVAR,3).EQ.6)THEN
 C        Model 6. Venus-type cloud profile represented by a fixed base height, 
@@ -864,7 +865,7 @@ C        ***************************************************************
           print*,'Warning from SUBPROFRETG. You are using a Venusian'
           print*,'cloud profile parameterisation for a non-cloud'
           print*,'variable'         
-          STOP 
+          error stop 1
          ENDIF
 
          XDEEP = EXP(XN(NXTEMP+1))
@@ -964,7 +965,7 @@ C         print*,pknee,jfsh,p(jfsh)
          IF(JFSH.LT.2.OR.JFSH.GT.NPRO-1)THEN
           print*,'SUBPROFRETG. Must choose pressure level'
           print*,'within range of profile'
-          STOP
+          error stop 1
          ENDIF
 
 
@@ -1014,7 +1015,7 @@ C        ***************************************************************
           print*,'Warning from SUBPROFRETG. You are using a'
           print*,'cloud profile parameterisation for a non-cloud'
           print*,'variable'         
-          STOP 
+          error stop 1
          ENDIF
 
 C        Calculate gradient numerically as it's just too hard otherwise
@@ -1154,7 +1155,7 @@ C        ***************************************************************
           print*,'Warning from SUBPROFRETG. You are using a'
           print*,'cloud profile parameterisation for a non-cloud'
           print*,'variable'         
-          STOP 
+          error stop 1
          ENDIF
 
 
@@ -1827,7 +1828,7 @@ C        ***************************************************************
           print*,'SUBPROFRETG. Must choose pressure level'
           print*,'within range of profile'
           print*,'Model = 16'
-          STOP
+          error stop 1
          ENDIF
 
         
@@ -1931,7 +1932,7 @@ C        ***************************************************************
          IF(JFSH.LT.2.OR.JFSH.GT.NPRO-1)THEN
           print*,'SUBPROFRETG. Must choose pressure level'
           print*,'within range of profile'
-          STOP
+          error stop 1
          ENDIF
 
          X1(JFSH)=XDEEP
@@ -2005,7 +2006,7 @@ C        ***************************************************************
          IF(JFSH.LT.2.OR.JFSH.GT.NPRO-1)THEN
           print*,'SUBPROFRETG. Must choose pressure level'
           print*,'within range of profile'
-          STOP
+          error stop 1
          ENDIF
 
          X1(JFSH)=XDEEP
@@ -2045,7 +2046,7 @@ C        ***************************************************************
           print*,'Warning from SUBPROFRETG. You are using a'
           print*,'cloud profile parameterisation for a non-cloud'
           print*,'variable'         
-          STOP 
+          error stop 1
          ENDIF
 
          IF(AMFORM.EQ.0)THEN
@@ -2259,7 +2260,7 @@ C        ***************************************************************
           print*,'Warning from SUBPROFRETG. You are using a'
           print*,'cloud profile parameterisation for a non-cloud'
           print*,'variable'         
-          STOP 
+          error stop 1
          ENDIF
 
 
@@ -2275,7 +2276,7 @@ C         Need radius from associated 444/445 particle parameterisation
           RPARTICLE = GETRADIUS(ICL,NVAR,VARIDENT,VARPARAM,XN,NPRO)
           IF(RPARTICLE.LT.0)THEN
            print*,'Particle size cannot be found'
-           STOP
+           error stop 1
           ENDIF
           REFRADIUS=VARPARAM(IVAR,2)
           XFSH=XFSH*REFRADIUS/RPARTICLE
@@ -2438,7 +2439,7 @@ c		Not yet fully implemented for T
 C        ***************************************************************
          IF(VARIDENT(IVAR,1).EQ.0)THEN
            print*,'ERROR: not coded for temperature yet'
-           stop
+           error stop 1
          ENDIF
          if(xn(nxtemp+2).gt.xn(nxtemp+4)) then
            if(idiag.gt.0)then
@@ -2665,14 +2666,14 @@ C         IF(X1(J).LT.1e-36)X1(J)=1e-36
           print*,'Maximum pressure in interpolated grid lower'
           print*,'than maximum pressure in jupiter.ref.'
           print*,'This could lead to infinity errors'
-          stop
+          error stop 1
          ENDIF
          IF(VARPARAM(IVAR,NP+2).GT.P(NPRO))THEN
           print*,'Warning subprofretg:'
           print*,'Minimum pressure in interpolated grid higher'
           print*,'than minimum pressure in jupiter.ref.'
           print*,'This could lead to infinity errors'
-          stop
+          error stop 1
          ENDIF
 
         ELSEIF(VARIDENT(IVAR,3).EQ.27)THEN
@@ -2818,7 +2819,7 @@ C        Need to interpolation in longitude for each vertical level
          FLONG = (LONGITUDE1 - (ILONG-1)*DLONG)/DLONG
          if(flong.gt.1.0)then 
           print*,'Error: flong > 1.0'
-          stop
+          error stop 1
          endif
          IF(ILONG.LT.NLONG)THEN
           JLONG=ILONG+1
@@ -2944,7 +2945,7 @@ C        Need to interpolation in longitude
          FLONG = (LONGITUDE1 - (ILONG-1)*DLONG)/DLONG
          if(flong.gt.1.0)then 
           print*,'Error: flong > 1.0'
-          stop
+          error stop 1
          endif
          IF(ILONG.LT.NLONG)THEN
           JLONG=ILONG+1
@@ -3002,7 +3003,7 @@ C        ***************************************************************
           print*,'Warning from SUBPROFRETG. You are using a'
           print*,'cloud profile parameterisation for a non-cloud'
           print*,'variable'         
-          STOP 
+          error stop 1
          ENDIF
 
 C        Calculate gradient numerically as it's just too hard otherwise
@@ -3054,7 +3055,7 @@ C         find levels in atmosphere that span pknee
            print*,'subprofretg: Error in model 32. Stop'
            print*,'IVAR,XDEEP,XFSH,PKNEE'
            print*,IVAR,XDEEP,XFSH,PKNEE
-           STOP
+           error stop 1
           ENDIF          
 
           DELH=H(JKNEE+1)-HKNEE
@@ -3162,7 +3163,7 @@ C        Need to interpolation in longitude for each vertical level
          FLONG = (LONGITUDE1 - (ILONG-1)*DLONG)/DLONG
          if(flong.gt.1.0)then 
           print*,'Error: flong > 1.0'
-          stop
+          error stop 1
          endif
          IF(ILONG.LT.NLONG)THEN
           JLONG=ILONG+1
@@ -3334,12 +3335,12 @@ C        Need to interpolation in longitude for each vertical level
          FLAT = (90+LATITUDE - (ILAT-1)*DLAT)/DLAT
          if(flat.gt.1.0)then 
           if(idiag.gt.0)print*,'Error: flat > 1.0'
-          stop
+          error stop 1
          endif
          IF(ILAT.LT.NLAT)THEN
           JLAT=ILAT+1
          ELSE
-          stop
+          error stop 1
          ENDIF
 
          IF(VARIDENT(IVAR,1).EQ.0)THEN
@@ -3442,12 +3443,12 @@ C        Need to interpolation in longitude
          FLAT = (90+LATITUDE - (ILAT-1)*DLAT)/DLAT
          if(flat.gt.1.0)then 
           print*,'Error: flong > 1.0'
-          stop
+          error stop 1
          endif
          IF(ILAT.LT.NLAT)THEN
           JLAT=ILAT+1
          ELSE
-          stop
+          error stop 1
          ENDIF
 
          IF(VARIDENT(IVAR,1).EQ.0)THEN
@@ -3526,7 +3527,7 @@ C        ***************************************************************
          else
           print*,'Error in subprofretg. Model 39 not setup for gas:'
           print*,varident(ivar,1)
-          stop
+          error stop 1
          endif
       
          DO J=1,NPRO
@@ -3651,7 +3652,7 @@ C         print*,IMODEL,JSPEC,DENSCOND,RADCOND,MWCOND,XCORR
          IF(JVMR.LT.0)THEN
           print*,'Error in subprofretg.f for Model=42'
           print*,'Condensing gas not present'
-          stop
+          error stop 1
          ENDIF
 
 C         print*,IPLANET,LATITUDE,AMFORM,NPRO,NVMR
@@ -3726,7 +3727,7 @@ C        Need to interpolation in longitude for each parameter
          FLONG = (LONGITUDE1 - (ILONG-1)*DLONG)/DLONG
          if(flong.gt.1.0)then 
           print*,'Error: flong > 1.0'
-          stop
+          error stop 1
          endif
          IF(ILONG.LT.NLONG)THEN
           JLONG=ILONG+1
@@ -3833,7 +3834,7 @@ C        ***************************************************************
          else
           print*,'Error in subprofretg. Model 45 not setup for gas:'
           print*,varident(ivar,1)
-          stop
+          error stop 1
          endif
 
 C        Need to update to return gradients of other variables at some point.
@@ -4036,7 +4037,7 @@ C        ***************************************************************
           print*,'Warning from SUBPROFRETG. You are using a'
           print*,'cloud profile parameterisation for a non-cloud'
           print*,'variable'         
-          STOP 
+          error stop 1
          ENDIF
 
 C        Calculate gradient numerically as it's just too hard otherwise
@@ -4105,7 +4106,7 @@ C         find levels in atmosphere that span pknee
            print*,'subprofretg: Error in model 48. Stop'
            print*,'IVAR,XDEEP,XFSH,PKNEE'
            print*,IVAR,XDEEP,XFSH,PKNEE
-           STOP
+           error stop 1
           ENDIF          
 
           JTOP=-1
@@ -4120,7 +4121,7 @@ C         find levels in atmosphere that span ptop
            print*,'subprofretg: Error in model 48. Stop'
            print*,'IVAR,XDEEP,XFSH,PKNEE,PTOP'
            print*,IVAR,XDEEP,XFSH,PKNEE,PTOP
-           STOP
+           error stop 1
           ENDIF          
 
 
@@ -4264,7 +4265,7 @@ C        ***************************************************************
            print*,'Cannot find matching cloud continuum profile'
            print*,'IGAS1,ISO1 = ',IGAS1,ISO1
            print*,'jcont1,ncont = ',jcont1,ncont
-           stop
+           error stop 1
           endif
          else
           jcont1=-1
@@ -4278,7 +4279,7 @@ C        ***************************************************************
            do i=1,ngas
             print*,idgas(i),isogas(i)
            enddo
-           stop
+           error stop 1
           endif
          endif
 
@@ -4495,7 +4496,7 @@ C         print*,'K, KHAZE = ',K,KHAZE
 C         print*,'XWID,XWID1,WHAZE = ',XWID,XWID1,WHAZE
          IF(K.LT.0)THEN
           print*,'subprofretg error in model 52. Cannot find KNEE'
-          STOP
+          error stop 1
          ENDIF
 
 C        **** Want to normalise to get optical depth right. ***
@@ -4612,7 +4613,7 @@ C         print*,pknee,jfsh,p(jfsh)
          IF(JFSH.LT.2.OR.JFSH.GT.NPRO-1)THEN
           print*,'SUBPROFRETG. Must choose pressure level'
           print*,'within range of profile'
-          STOP
+          error stop 1
          ENDIF
 
 
@@ -4694,7 +4695,7 @@ C         print*,'XWID,XWID1,WHAZE = ',XWID,XWID1,WHAZE
 
          IF(K.LT.0)THEN
           print*,'subprofretg error in model 54. Cannot find KNEE'
-          STOP
+          error stop 1
          ENDIF
 
 C        **** Want to normalise to get optical depth right. ***
@@ -4806,7 +4807,7 @@ C         print*,XFSH,XFAC
          IF(JFSH.LT.2.OR.JFSH.GT.NPRO-1)THEN
           print*,'SUBPROFRETG. Must choose pressure level'
           print*,'within range of profile'
-          STOP
+          error stop 1
          ENDIF
 
          X1(JFSH)=XDEEP
@@ -4975,7 +4976,7 @@ C        ***************************************************************
           print*,'Warning from SUBPROFRETG. You are using a'
           print*,'cloud profile parameterisation for a non-cloud'
           print*,'variable'
-          STOP
+          error stop 1
          ENDIF
 
 
@@ -5026,7 +5027,7 @@ C        find levels in atmosphere that span pknee
            print*,'subprofretg: Error in model 32. Stop'
            print*,'IVAR,XDEEP,XFSH,PKNEE'
            print*,IVAR,XDEEP,XFSH,PKNEE
-           STOP
+           error stop 1
          ENDIF
 
          DELH=H(JKNEE+1)-HKNEE
@@ -5341,7 +5342,7 @@ C            print*,'svp',A,B,C,D
           if(idiag.gt.0)then
            print*,'Subprofretg: Gas SVP data cannot be found'
            print*,IPAR,IDGAS(IPAR)
-           stop
+           error stop 1
           endif
          ENDIF
 
@@ -5420,7 +5421,7 @@ C            print*,'svp',A,B,C,D
          IF(IDAT.EQ.0)THEN
            print*,'Subprofretg: Gas SVP data cannot be found'
            print*,IPAR,IDGAS(IPAR)
-           stop
+           error stop 1
          ENDIF
 
          IFLA=0
@@ -5562,7 +5563,7 @@ C            print*,'svp',A,B,C,D
          IF(IDAT.EQ.0)THEN
            print*,'Subprofretg: Gas SVP data cannot be found'
            print*,IPAR,IDGAS(IPAR)
-           stop
+           error stop 1
          ENDIF
 
          IFLA=0
@@ -5713,7 +5714,7 @@ C            print*,'svp',A,B,C,D
          IF(IDAT.EQ.0)THEN
            print*,'Subprofretg: Gas SVP data cannot be found'
            print*,IPAR,IDGAS(IPAR)
-           stop
+           error stop 1
          ENDIF
 
          IFLA=0
@@ -5874,7 +5875,7 @@ C            print*,'svp',A,B,C,D
          IF(IDAT.EQ.0)THEN
            print*,'Subprofretg: Model 66. Gas SVP data cannot be found'
            print*,IPAR,IDGAS(IPAR)
-           stop
+           error stop 1
          ENDIF
 
          IFLA1=0
@@ -6240,7 +6241,7 @@ C           Fractional scale height above
 
          print*,'Subprofretg: Model parametrisation code is not defined'
          print*,(VARIDENT(IVAR,J),J=1,3)
-         STOP
+         error stop 1
 
         ENDIF
 
@@ -6862,7 +6863,7 @@ C     Still a work in progress - very slow!
            ELSE
               print*,'Error: Using Multinest parameterisation'
               print*, 'with normal NEMESIS'  
-              STOP
+              error stop 1
            ENDIF 
 
          IF(XDEEP.GT.0)THEN
@@ -7001,7 +7002,7 @@ C         if(idiag.gt.0)print*,'Sromovsky cloud layering with methane'
          IF(IPAR.LT.0)THEN
            print*,'Error in subprofretg. Model 223 defined, but'
            print*,'no CH4 in .ref file'
-           STOP
+           error stop 1
          ENDIF
          DO I=1,NPRO
            X1(I)=VMR(I,IPAR)
@@ -7047,7 +7048,7 @@ C         if(idiag.gt.0)print*,'and variable methane'
          IF(IPAR.LT.0)THEN
            print*,'Error in subprofretg. Model 225 defined, but'
            print*,'no CH4 in .ref file'
-           STOP
+           error stop 1
          ENDIF
          DO I=1,NPRO
            X1(I)=VMR(I,IPAR)
@@ -7171,7 +7172,7 @@ C            print*,J,JCONT1,X1(J)
           ELSE
            print*,'subprofretg: Error in model 111'
            print*,'JCONT1 out of range : ',JCONT1,NCONT
-           STOP
+           error stop 1
           ENDIF
 
          ENDDO
@@ -7181,7 +7182,7 @@ C            print*,J,JCONT1,X1(J)
         ELSE
 
          print*,'SUBPROFRETG: VARTYPE NOT RECOGNISED'
-         STOP
+         error stop 1
 
         ENDIF
  

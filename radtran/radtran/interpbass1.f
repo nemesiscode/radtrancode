@@ -10,8 +10,9 @@ C     *************************************************************
       integer i,k,iread,icheck
       real f,xabs1,xabs2,T
       real bassk(5,1900),xl,temp,nu
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       common /basstable/bassk,iread
 

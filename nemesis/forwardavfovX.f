@@ -124,9 +124,9 @@ c  ** variables for solar reflected cloud **
       integer solnpt,iform,iread
 
       common /solardat/iread, iform, stelrad, solwave, solrad,  solnpt
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 1     format(a)
 
@@ -177,14 +177,14 @@ C     Initialise arrays
        print*,'Warning from forwardavfovX'
        print*,'Can not currently do surface albedo retrievals with'
        print*,'gradient code'
-       stop
+       error stop 1
       endif
 
       if(jxsc.gt.1)then
        print*,'Warning from forwardavfovX'
        print*,'Can not currently do x-section retrievals with'
        print*,'gradient code'
-       stop
+       error stop 1
       endif
 
       call setup(runname,gasgiant,nmu,mu,wtmu,isol,dist,lowbc,
@@ -253,7 +253,7 @@ C     mass to units of 1e24 kg.
           if(nav(igeom).ne.2)then
            print*,'Error in forwardavfovX'
            print*,'Model 102 only suitable for NAV=2'
-           stop
+           error stop 1
           endif
           if(iav.eq.1)then
            xgeom=xn(jfrac)
@@ -324,7 +324,7 @@ C         Not an SCR calculation. Assume 1st path is the thermal emission
            enddo
            if(iconv.lt.0)then
             print*,'Error in forwardavfovX iconv<1'
-            stop
+            error stop 1
            endif
  	   ioff1=nconv1*(ipath-1)+iconv
            yn(ioff+j)=yn(ioff+j)+xgeom*calcout(ioff1)
@@ -426,7 +426,7 @@ c	   initialise solar spectrum
             call opensol(solfile,solname)
            else
             print*,'Error in forwardavfovX. solar flux file not defined'
-            stop
+            error stop 1
            endif
 
 	   CALL init_solar_wave(ispace,solname)
@@ -468,7 +468,7 @@ C         the wideband (path=5)
            enddo
            if(iconv.lt.0)then
             print*,'Error in forwardavfovX iconv<1'
-            stop
+            error stop 1
            endif
            ipath=4
  	   ioff1=nconv1*(ipath-1)+iconv
@@ -543,7 +543,7 @@ C          Now the gradients
        if(ipfov)then
         close(ifov)
         print*,'ipfov = .true.  Stopping'
-        stop
+        error stop 1
        endif
 
        if(jtan.gt.0.or.jpre.gt.0.or.jlogg.gt.0)then

@@ -80,9 +80,9 @@ C     **************************************************************
       integer nvar,varident(mvar,3)
       real varparam(mvar,mparam)
       logical gasgiant
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C     jradf and jloggf are passed via the planrad common block   
       jradf=jrad

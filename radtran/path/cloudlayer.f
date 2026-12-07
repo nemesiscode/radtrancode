@@ -63,9 +63,10 @@ C     DUDS = DU/DS = the number of molecules per cm2 per km along the path
       REAL TFINE(MFINE),HFINE(MFINE),PFINE(MFINE),CTEMP(MFINE)
       REAL CDENS(7,MFINE),LNP,XP,DZ,SCALEH,SH
       REAL CLH(7),CSH(7),COD(7),LP(MAXPRO),CNOW(7)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
-             
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
 C--------------------------------------------------------------
 C
 C     setting defaults for the layer parameters defined in laycom.f
@@ -101,7 +102,7 @@ C     setting defaults for the layer parameters defined in laycom.f
        ELSE
         CALL WTEXT('invalid layer keyword')
         print*,text
-        STOP
+        error stop 1
         END IF
       GOTO 2
 3     CONTINUE
@@ -334,7 +335,7 @@ C       calculating the number of molecules per km per cm2
         TOTAM(I)=TOTAM(I)*DELS/3.
        ELSE
         CALL WTEXT('unidentified layer integration type LAYINT')
-        STOP
+        error stop 1
         END IF
 
 

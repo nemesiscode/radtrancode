@@ -38,9 +38,9 @@ C     **************************************************************
       CHARACTER*100 AEFILE,QCFILE,ANAME
       CHARACTER*8 PNAME
       PARAMETER (XLAMBDA = 0.1,KMIN=1e5)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       CALL FILE(IPFILE,IPFILE,'prf')
       OPEN(UNIT=1,FILE=IPFILE,STATUS='OLD')
@@ -60,7 +60,7 @@ C      if(idiag.gt.0)print*,IPLANET,LATITUDE,NPRO,NVMR,MOLWT
 
       IF(NPRO.GT.MAXPRO)THEN
           if(idiag.gt.0)print*,'Error in subprofretg. NPRO>MAXPRO ',NPRO,MAXPRO
-          STOP
+          error stop 1
       ENDIF
 
       DO 20 I=1,NVMR

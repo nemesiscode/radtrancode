@@ -76,8 +76,9 @@ C DEL_G: Gauss-Legendre weights for integration.
 
       CHARACTER*100 KTAFIL,OPFILE1,FILFILE
       CHARACTER*1 ANS
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C******************************** CODE *********************************
 
@@ -89,7 +90,11 @@ C program since execution.
 
       CALL system_clock(TIME1)
 
-      idiag=1
+      
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
       IRECL = ISYS()
 
       CALL PROMPT('Enter input filename : ')
@@ -299,7 +304,7 @@ C          WRITE(*,*)'V,GK,WEIGHT',VCEN0(J),GK(NC),GW(NC)
           IF (NC.GT.MBIN*20)THEN
            PRINT*,'Error in Channel_ave_table - NC too big'
            PRINT*,NC,MBIN*20,MBIN
-           STOP
+           error stop 1
           ENDIF
 
           SUM1=0.

@@ -25,8 +25,9 @@ C     These papameters define the contents of the x section file
       parameter (offset=9)
       real wc3h8x(nwave),kc3h8x(nwave,ntemps),tempc3h8x(ntemps)
       common /c3h8xtable/wc3h8x,tempc3h8x,kc3h8x      
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       ipfile = 'uvXsect_C3H8_Au_1993.dat'
 

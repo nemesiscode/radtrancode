@@ -38,8 +38,9 @@ C     Set measurement vector and source vector lengths here.
       integer nprox,nvarx,varidentx(mvar,3),nxx,ivar,ivarx
       real varparamx(mvar,mparam),xnx(mx),varparam(mvar,mparam)
       integer nvar,varident(mvar,3),ikeep,np,icopy,i,j,ioff,nlong
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C     **************************** CODE ********************************
 

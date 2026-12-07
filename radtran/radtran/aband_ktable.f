@@ -32,8 +32,9 @@ C     ***************************************************************
       CHARACTER*20 HEAD
       CHARACTER*10 BUFFER
       CHARACTER*1 ANS
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       DATA G_ORD/0.013047, 0.067468, 0.160295, 0.283302, 0.425563,
      1          0.574437, 0.716698, 0.839705, 0.932532, 0.986953/
@@ -42,7 +43,11 @@ C     ***************************************************************
      1          0.147762, 0.134633, 0.109543, 0.074726, 0.033336/
 
 
-      idiag=1
+      
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
 
       CALL PROMPT('Enter name of input band file : ')
       READ(5,1)IPFILE
@@ -466,7 +471,7 @@ C      Required table is in wavenumbers
         X2 = 1E4/W1
        ELSE
         PRINT*,'TRANSLATE: KWAVE NOT DEFINED',KWAVE
-        STOP
+        error stop 1
        ENDIF
 
       ELSEIF(IWAVE.EQ.1)THEN
@@ -479,12 +484,12 @@ C      Required table is in wavelength (microns)
         X2 = W2
        ELSE 
         PRINT*,'TRANSLATE: KWAVE NOT DEFINED',KWAVE
-        STOP
+        error stop 1
        ENDIF
 
       ELSE
        PRINT*,'TRANSLATE: IWAVE NOT DEFINED',IWAVE
-       STOP
+       error stop 1
       ENDIF
         
       RETURN

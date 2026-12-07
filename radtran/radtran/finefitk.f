@@ -40,8 +40,10 @@ C     ***********************************************************************
       integer nx,ny,icalc,iflag
       real phi,ophi,calc_phiret,kk1(my,mx),yn(my),chisq
       double precision aa(mx,mx),dd(mx,my)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
 C     -----------------------------------------------------------------------
 
 C      print*,ndata

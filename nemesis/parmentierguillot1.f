@@ -45,9 +45,9 @@ C     **************************************************************
       REAL DZ2DTAU,DZ2DGA,DXDALPHA,DXDBETA,DXDTAU
       REAL DXDKIR,DXDG1,DXDG2
       CHARACTER*8 PNAME
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       TIRR=BETA*SQRT(0.5*RSTAR/SDIST)*TSTAR
 

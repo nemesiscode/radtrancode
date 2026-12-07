@@ -28,10 +28,15 @@ C-----------------------------------------------------------------------------
       REAL Y(MAXPT)
       INTEGER I,K,L,IREC,IREC0,ISPACE
       LOGICAL BIT
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
-      idiag=1
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
+      
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
 
       CALL PROMPT('driving file name? :')
       READ(5,503)OPFILE
@@ -50,7 +55,7 @@ C
       READ(2,REC=5)NPATH
       IF(NPOINT.GT.MAXPT)THEN
         PRINT*,'Conv_Spec. MAXPT not big enough',NPOINT,MAXPT
-        STOP
+        error stop 1
       END IF
 C
       PRINT*,'Enter both the required FWHM, and the'
@@ -128,6 +133,6 @@ C     and the data
       IREC=IREC+1
 201   CONTINUE
 C
-      STOP
+      error stop 1
       END
       

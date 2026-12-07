@@ -37,8 +37,9 @@ C     ****************************************************************
         integer nconv(mgeom),nconvfull(mgeom),nconvtmp,nconvi(mgeom)
         integer cindex3,rdwindicesi(mgeom,mconv),maxirank,rankdiff
         real vconvi(mgeom,mconv)
-        integer idiag,iquiet
-        common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
         counter = 1!position in full wavelength grid
         cindex = 1!position in retrieved reduced grid
@@ -59,7 +60,7 @@ C     ****************************************************************
           read(46,*)maxirank!maximum ranking of wavelengths displayed in .rdw file
           if(maxirank.lt.1)then
            print*,'Error readrdw: Maxirank must be greater than 0'
-           stop
+           error stop 1
           endif
 
           do while (cindex2.le.nconvtmp)

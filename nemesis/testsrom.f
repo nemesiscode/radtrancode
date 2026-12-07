@@ -5,10 +5,12 @@
       integer npro,i
       real patm(MAXPRO),temp(MAXPRO),xnew(MAXPRO)
       real PD,PT,RHC,RHM,VX,ch4tropvmr,ch4stratvmr
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
-      idiag=1
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
+
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
 
       print*,'Enter input test filename'
       read(5,1)ipfile

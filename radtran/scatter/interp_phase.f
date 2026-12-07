@@ -23,8 +23,9 @@ C     ********************************************************************
         parameter (pi=3.1415927)
        	character*512 	buffer
         character*100   ipfile
-        integer idiag,iquiet
-        common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 	common/phase/thet,cthet,phas,head,irec1,nphas,maxrec
 	common/interp_phase_initial/first

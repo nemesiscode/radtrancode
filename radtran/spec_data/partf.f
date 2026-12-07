@@ -88,8 +88,9 @@ C
       PARAMETER (T0=296.,T02=T0*T0,T03=T0*T02)
 C
       REAL PARTT0,PTMP
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       IF(IPTF.EQ.0) THEN
        IF(ISO.GT.0)THEN
@@ -151,7 +152,7 @@ C     1   TEMP*( DBQTC(J,ID) + TEMP*DBQTD(J,ID) ) ) )
          PRINT*,'Problem in PARTF - gas not found in partfextra.dat'
          PRINT*,'ID,ISO = ',ID,ISO
          PRINT*,'Stopping'
-         STOP
+         error stop 1
         ENDIF
        ELSE
         JEXTRA=-2
@@ -179,7 +180,7 @@ C          print*,ID,ISOEXTRA(I),P1,RELABU(ISOEXTRA(I),ID),WT
          PRINT*,'for gas requested'
          PRINT*,'ID = ',ID
          PRINT*,'Stopping'
-         STOP
+         error stop 1
         ENDIF
 
         PTMP=PTMP/WT
@@ -199,7 +200,7 @@ C          print*,ID,ISOEXTRA(I),P1,RELABU(ISOEXTRA(I),ID),WT
        PRINT*,'IPTF = ',IPTF
        PRINT*,'JEXTRA = ',JEXTRA
        PRINT*,'Stopping'
-       STOP
+       error stop 1
       ENDIF
 
       PARTF=PTMP

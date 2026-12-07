@@ -1,11 +1,58 @@
-############################################################################
-#_TITL:	MAKEFILE
-#
-############################################################################
+#############################
+# Input Variable Validation #
+#############################
 
-#set compiler and flags
-FC = $(FCOMP)
+
+## Default Variable Values ##
+# Variables assigned with `?=` only use the stated value if they are
+# not already present in the environment. Either as environment variables
+# or set during the call to `make`
+
+LIB ?= ../../build/lib
+BIN ?= ../../build/bin
+RADSRC ?= ../../radtran
+
+
+## Required Variables ##
+
+ifeq ($(strip $(FCOMP)),)
+$(error Variable 'FCOMP' holds the fortran compiler to be used. It must be set as an environment variable, or as a variable during the call to `make`)
+endif
+
+
+## Suggested Variables ##
+
+ifeq ($(strip $(FCFLAGS1)),)
+$(warning Variable 'FCFLAGS1' holds flags used by the fortran compiler (not shared with FOVGreg). It is currently unset or empty.)
+endif
+
+ifeq ($(strip $(STATIC_FLAG)),)
+$(warning Variable 'STATIC_FLAG' holds flags used by the fortran compiler (shared with FOVGreg). It is currently unset or empty.)
+endif
+
+
+##########################
+# Set Compiler and Flags #
+##########################
+
+FC      = $(FCOMP)
 FCFLAGS = $(FCFLAGS1) $(STATIC_FLAG)
+
+AR      = ar
+RANLIB  = ranlib
+ARFLAGS = rcs
+
+OBJDIR  = obj
+
+PROGRAMS := Merge Merge_multi_ascending Sortlines Cp_lines Cp_lines_seq \
+	Selecttempseqcp Selecttempseqcploop Sort_lines_seq Cp_lines_seq_modwid \
+	Cp_lines_seq_modwidJ Li_lines Extract_exo_diag Inv_scan Makeband Makedb \
+	Appenddb Makedbloop Scan Mergeband Modifyband Pl_lines Pl_elines Select Convertlines \
+	Selecttemp Selecttempseq Selecttempseqtop Selecttempseqtopbuff Selecttempseqtopbuffloop \
+	Selecttempseqtoploop Selecttemploop Summary Write_xsec Stitchseqtable
+BINARIES := $(addprefix $(BIN)/,$(PROGRAMS))
+
+
 FRECIPES = $(LIB)/libfrecipes.a
 
 F_SOURCES = \
@@ -37,209 +84,200 @@ INCDIR = ../includes
 INCLUDES = $(INCDIR)/bincom.f $(INCDIR)/dbcom.f \
 	$(INCDIR)/lincom.f $(INCDIR)/pathcom.f $(INCDIR)/arrdef.f
 
-OBJ = $(F_SOURCES:.f=.o)
+OBJ     = $(addprefix $(OBJDIR)/,$(F_SOURCES:.f=.o))
 LIBRARY = $(LIB)/spec_data.a
-LIBCODE = $(LIBRARY)($(OBJ))
 
 # Target definitions
 
+.PHONY: all clean touch lib 
+
 all: lib
 
-.PHONY: clean
 clean:
-	-rm -f $(OBJ)/spec_data.a
+	rm -rf $(OBJDIR)
+	rm -f $(LIBRARY)
+	rm -f $(BINARIES)
 
-.PHONY: touch
 touch:
 	touch $(F_SOURCES)
 
+$(LIB):
+	mkdir -p $(LIB)
 
-lib $(LIBRARY): $(LIBCODE)
+lib: $(LIBRARY)
 
-$(LIBRARY)(%.o): %.f $(INCLUDES)
-	$(FC) $(FCFLAGS) -c $<
-	ar rv $(LIBRARY) $*.o
-	ranlib $(LIBRARY)
-	-rm $*.o
+$(OBJDIR) :
+	mkdir -p $(OBJDIR)
+
+# Compile each file individually
+$(OBJDIR)/%.o: %.f $(INCLUDES) | $(OBJDIR)
+	$(FC) $(FCFLAGS) -c $< -o $@
+
+# Pack them into the library
+$(LIBRARY): $(OBJ) | $(LIB)
+	$(AR) $(ARFLAGS) $@ $^
 
 
-bin :    \
-	Cp_lines \
-	Cp_lines_seq \
-	Sort_lines_seq \
-	Cp_lines_seq_modwid \
-	Cp_lines_seq_modwidJ \
-	Inv_scan \
-	Li_lines \
-	Extract_exo_diag \
-	Makeband \
-	Mergeband \
-	Modifyband \
-	Makedb \
-	Appenddb \
-	Makedbloop \
-	Merge \
-	Merge_multi_ascending \
-	Sortlines \
-	Pl_lines \
-	Pl_elines \
-	Scan \
-	Select \
-	Convertlines \
-	Selecttemp \
-	Selecttempseq \
-	Selecttempseqtop \
-	Selecttempseqtoploop \
-	Selecttemploop \
-	Selecttempseqtopbuff \
-	Selecttempseqtopbuffloop \
-	Summary \
-	Write_xsec\
-	Selecttempseqcp \
-	Selecttempseqcploop \
-	Stitchseqtable
-#	Li_linestemp
 
-Merge : merge.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Merge merge.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
+# ------------------------------------------------------------
+# Executables
+# ------------------------------------------------------------
+
+$(BIN) :
+	mkdir -p $(BIN)
+
+bin : $(BINARIES)
+
+
+
+#SHARED_LINKABLES := $(LIB)/rtm_util.a $(LIB)/path.a $(LIB)/radtran.a $(LIB)/argparse.a
+
+SHARED_LINKABLES_1 := $(LIB)/rtm_util.a $(LIB)/argparse.a
+
+SHARED_LINKABLES_2 := $(LIB)/rtm_util.a $(LIB)/path.a $(LIB)/argparse.a
+
+SHARED_LINKABLES_3 := $(LIB)/rtm_util.a $(LIB)/path.a $(LIB)/radtran.a $(LIB)/argparse.a
+
+Source.Merge := merge.f
+Linkables.Merge := $(LIBRARY) $(LIB)/rtm_util.a
+
+Source.Merge_multi_ascending := merge_multi_ascending.f
+Linkables.Merge_multi_ascending := $(LIBRARY) $(SHARED_LINKABLES_1)
+
+Source.Sortlines := sortlines.f
+Linkables.Sortlines := $(LIBRARY) $(SHARED_LINKABLES_1)
+
+Source.Cp_lines := cp_lines.f
+Linkables.Cp_lines := $(LIBRARY) $(SHARED_LINKABLES_1)
+
+Source.Cp_lines_seq := cp_lines_seq.f
+Linkables.Cp_lines_seq := $(LIBRARY) $(SHARED_LINKABLES_1)
+
+Source.Selecttempseqcp := selecttempseqcp.f
+Linkables.Selecttempseqcp := $(LIBRARY) $(SHARED_LINKABLES_2)
+
+Source.Selecttempseqcploop := selecttempseqcploop.f
+Linkables.Selecttempseqcploop := $(LIBRARY) $(SHARED_LINKABLES_2)
+
+Source.Sort_lines_seq := sort_lines_seq.f
+Linkables.Sort_lines_seq := $(LIBRARY) $(SHARED_LINKABLES_1)
+
+Source.Cp_lines_seq_modwid := cp_lines_seq_modwid.f
+Linkables.Cp_lines_seq_modwid := $(LIBRARY) $(SHARED_LINKABLES_1)
+
+Source.Cp_lines_seq_modwidJ := cp_lines_seq_modwidJ.f
+Linkables.Cp_lines_seq_modwidJ := $(LIBRARY) $(SHARED_LINKABLES_1)
+
+Source.Li_lines := li_lines.f
+Linkables.Li_lines := $(LIBRARY) $(SHARED_LINKABLES_1)
+
+Source.Extract_exo_diag := extract_exo_diag.f
+Linkables.Extract_exo_diag := $(LIBRARY) $(SHARED_LINKABLES_1)
+
+Source.Inv_scan := inv_scan.f
+Linkables.Inv_scan := $(LIBRARY) $(SHARED_LINKABLES_1)
+
+Source.Makeband := makeband.f
+Linkables.Makeband := $(LIBRARY) $(SHARED_LINKABLES_1)
+
+Source.Makedb := makedb.f
+Linkables.Makedb := $(LIBRARY) $(SHARED_LINKABLES_1)
+
+Source.Appenddb := appenddb.f
+Linkables.Appenddb := $(LIBRARY) $(SHARED_LINKABLES_1)
+
+Source.Makedbloop := makedbloop.f
+Linkables.Makedbloop := $(LIBRARY) $(SHARED_LINKABLES_1)
+
+Source.Scan := scan.f
+Linkables.Scan := $(LIBRARY) $(SHARED_LINKABLES_1)
+
+Source.Mergeband := mergeband.f
+Linkables.Mergeband := $(LIBRARY) $(SHARED_LINKABLES_1)
+
+Source.Modifyband := modifyband.f
+Linkables.Modifyband := $(LIBRARY) $(SHARED_LINKABLES_1)
+
+Source.Pl_lines := pl_lines.f
+Linkables.Pl_lines := $(LIBRARY) $(SHARED_LINKABLES_3)
+
+Source.Pl_elines := pl_elines.f
+Linkables.Pl_elines := $(LIBRARY) $(SHARED_LINKABLES_1)
+
+Source.Select := select.f
+Linkables.Select := $(LIBRARY) $(SHARED_LINKABLES_1)
+
+Source.Convertlines := convertlines.f
+Linkables.Convertlines := $(LIBRARY) $(SHARED_LINKABLES_1)
+
+Source.Selecttemp := selecttemp.f
+Linkables.Selecttemp := $(LIBRARY) $(SHARED_LINKABLES_2)
+
+Source.Selecttempseq := selecttempseq.f
+Linkables.Selecttempseq := $(LIBRARY) $(SHARED_LINKABLES_2)
+
+Source.Selecttempseqtop := selecttempseqtop.f
+Linkables.Selecttempseqtop := $(LIBRARY) $(SHARED_LINKABLES_2)
+
+Source.Selecttempseqtopbuff := selecttempseqtopbuff.f
+Linkables.Selecttempseqtopbuff := $(LIBRARY) $(SHARED_LINKABLES_2)
+
+Source.Selecttempseqtopbuffloop := selecttempseqtopbuffloop.f
+Linkables.Selecttempseqtopbuffloop := $(LIBRARY) $(SHARED_LINKABLES_2)
+
+Source.Selecttempseqtoploop := selecttempseqtoploop.f
+Linkables.Selecttempseqtoploop := $(LIBRARY) $(SHARED_LINKABLES_2)
+
+Source.Selecttemploop := selecttemploop.f
+Linkables.Selecttemploop := $(LIBRARY) $(SHARED_LINKABLES_2)
+
+Source.Summary := summary.f
+Linkables.Summary := $(LIBRARY) $(SHARED_LINKABLES_1)
+
+Source.Write_xsec := write_xsec.f
+Linkables.Write_xsec := $(LIBRARY) $(SHARED_LINKABLES_1)
+
+Source.Stitchseqtable := stitchseqtable.f
+Linkables.Stitchseqtable := $(LIBRARY) $(SHARED_LINKABLES_1)
+
+define PROGRAM_template
+$(BIN)/$(1): $$(Source.$(1)) $$(Linkables.$(1)) | $(BIN)
+	$$(FC) $$(FCFLAGS) -o $$@ $$(Source.$(1)) $$(Linkables.$(1))
+endef
+
+$(foreach program,$(PROGRAMS),$(eval $(call PROGRAM_template,$(program))))
 	
-Merge_multi_ascending : merge_multi_ascending.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Merge_multi_ascending merge_multi_ascending.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
 
-Sortlines : sortlines.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Sortlines sortlines.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
 
-Addband : addband.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Addband addband.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
 
-Cp_lines : cp_lines.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Cp_lines cp_lines.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
 
-Cp_lines_seq : cp_lines_seq.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Cp_lines_seq cp_lines_seq.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
  
-Selecttempseqcp : selecttempseqcp.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Selecttempseqcp selecttempseqcp.f $(LIBRARY) \
-	$(LIB)/path.a $(LIB)/rtm_util.a
 
-Selecttempseqcploop : selecttempseqcploop.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Selecttempseqcploop selecttempseqcploop.f $(LIBRARY) \
-	$(LIB)/path.a $(LIB)/rtm_util.a
 
-Sort_lines_seq : sort_lines_seq.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Sort_lines_seq sort_lines_seq.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
 
-Cp_lines_seq_modwid : cp_lines_seq_modwid.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Cp_lines_seq_modwid cp_lines_seq_modwid.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
 
-Cp_lines_seq_modwidJ : cp_lines_seq_modwidJ.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Cp_lines_seq_modwidJ cp_lines_seq_modwidJ.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
 
-Li_lines : li_lines.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Li_lines li_lines.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
 
-Extract_exo_diag : extract_exo_diag.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Extract_exo_diag extract_exo_diag.f \
-	$(LIBRARY) $(LIB)/rtm_util.a
 
-Li_linestemp : li_linestemp.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Li_linestemp li_linestemp.f $(LIBRARY) \
-	$(LIB)/path.a $(LIB)/rtm_util.a
 
-Inv_scan : inv_scan.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Inv_scan inv_scan.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
 
-Makeband : makeband.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Makeband makeband.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
 
-Makedb : makedb.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Makedb makedb.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
 
-Appenddb : appenddb.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Appenddb appenddb.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
 
-Makedbloop : makedbloop.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Makedbloop makedbloop.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
 
-Scan: scan.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Scan scan.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
 
-Mergeband : mergeband.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Mergeband mergeband.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
 
-Modifyband : modifyband.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Modifyband modifyband.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
 
-Pl_lines : pl_lines.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Pl_lines pl_lines.f $(LIBRARY) \
-	$(LIB)/rtm_util.a $(LIB)/path.a $(LIB)/radtran.a
 
-Pl_elines : pl_elines.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Pl_elines pl_elines.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
 
-Select : select.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Select select.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
 
-Convertlines : convertlines.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Convertlines convertlines.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
 
-Selecttemp : selecttemp.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Selecttemp selecttemp.f $(LIBRARY) \
-	$(LIB)/path.a $(LIB)/rtm_util.a
 
-Selecttempseq : selecttempseq.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Selecttempseq selecttempseq.f $(LIBRARY) \
-	$(LIB)/path.a $(LIB)/rtm_util.a
 
-Selecttempseqtop : selecttempseqtop.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Selecttempseqtop selecttempseqtop.f $(LIBRARY) \
-	$(LIB)/path.a $(LIB)/rtm_util.a
 
-Selecttempseqtopbuff : selecttempseqtopbuff.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Selecttempseqtopbuff selecttempseqtopbuff.f $(LIBRARY) \
-	$(LIB)/path.a $(LIB)/rtm_util.a
 
-Selecttempseqtopbuffloop : selecttempseqtopbuffloop.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Selecttempseqtopbuffloop selecttempseqtopbuffloop.f $(LIBRARY) \
-	$(LIB)/path.a $(LIB)/rtm_util.a
 
-Selecttempseqtoploop : selecttempseqtoploop.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Selecttempseqtoploop selecttempseqtoploop.f $(LIBRARY) \
-	$(LIB)/path.a $(LIB)/rtm_util.a
 
-Selecttemploop : selecttemploop.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Selecttemploop selecttemploop.f $(LIBRARY) \
-	$(LIB)/path.a $(LIB)/rtm_util.a
 
-Summary : summary.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Summary summary.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
 
-Write_xsec : write_xsec.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Write_xsec write_xsec.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
 
-Stitchseqtable : stitchseqtable.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Stitchseqtable stitchseqtable.f $(LIBRARY) \
-	$(LIB)/rtm_util.a

@@ -22,9 +22,9 @@ C     ***********************************************************************
       REAL LATITUDE,MOLWT
       LOGICAL GASGIANT
       REAL XGM,XCOEFF(3),XRADIUS,XELLIP,XOMEGA
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       CALL FILE(IPFILE,IPFILE,'ref')
       

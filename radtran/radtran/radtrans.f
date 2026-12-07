@@ -206,7 +206,7 @@ C FWHM, WING, VREL, and KEYFIL.
               WRITE(*,*)'Godson paths for Band Models.'
               WRITE(*,*)' '
               WRITE(*,*)'Stopping program.'
-              STOP
+              error stop 1
             ENDIF
           ENDIF
           IF(ITYPE(I).EQ.160.OR.ITYPE(I).EQ.161)THEN
@@ -214,7 +214,7 @@ C FWHM, WING, VREL, and KEYFIL.
             WRITE(*,*)'cell/atmosphere paths for Band Models.'
             WRITE(*,*)' '
             WRITE(*,*)'Stopping program.'
-            STOP
+            error stop 1
           ENDIF
         ENDIF
 14    CONTINUE
@@ -295,7 +295,7 @@ C FWHM, WING, VREL, and KEYFIL.
 	        WRITE(*,*)'Stopping program.'
 	        WRITE(*,*)' '
 	        WRITE(*,*)'PRESSA(J), PRESS1(J) = ',PRESSA(J),PRESS1(J)
-                STOP
+                error stop 1
               ENDIF
             ENDDO
             IF(NTA.NE.NT)THEN
@@ -311,7 +311,7 @@ C FWHM, WING, VREL, and KEYFIL.
 	        WRITE(*,*)'Stopping program.'
 	        WRITE(*,*)' '
 	        WRITE(*,*)'TEMPA(J), TEMP1(J) = ',TEMPA(J),TEMP1(J)
-                STOP
+                error stop 1
               ENDIF
             ENDDO
             IF(NGA.NE.NG)THEN
@@ -319,7 +319,7 @@ C FWHM, WING, VREL, and KEYFIL.
               WRITE(*,*)'Stopping program.'
               WRITE(*,*)' '
               WRITE(*,*)'NGA, NG = ',NGA,NG
-              STOP
+              error stop 1
             ENDIF
             DO J=1,NG
               IF(GABSA(J).NE.GABS(J))THEN
@@ -327,14 +327,14 @@ C FWHM, WING, VREL, and KEYFIL.
                 WRITE(*,*)'Stopping program.'
                 WRITE(*,*)' '
                 WRITE(*,*)'GABSA(J), GABS(J) = ',GABSA(J),GABS(J)
-                STOP
+                error stop 1
               ENDIF
 	      IF(DEL_GA(J).NE.DEL_G(J))THEN
                 WRITE(*,*)'RADTRANS.f :: Error: DEL_GA(J) <> DEL_G(J)'
                 WRITE(*,*)'Stopping program.'
                 WRITE(*,*)' '
                 WRITE(*,*)'DEL_GA(J), DEL_G(J) = ',DEL_GA(J),DEL_G(J)
-                STOP
+                error stop 1
               ENDIF
             ENDDO
             IRECK(I)= IREC0
@@ -356,7 +356,7 @@ C FWHM, WING, VREL, and KEYFIL.
         WRITE(*,*)' '
         WRITE(*,*)'NOUT, MAXOUT = ',NOUT,MAXOUT
         WRITE(*,*)'(NOUT=NPATH*NPOINT) NPATH, NPOINT = ',NPATH,NPOINT
-        STOP
+        error stop 1
       ENDIF
 
       IF(NCONT.GT.0)THEN
@@ -404,7 +404,7 @@ C NOTE: NPOINT point output spectra are ouput in order of path
 244   FORMAT(' Elapsed time (s) = ',F8.1)
       CLOSE(ULOG)
       CLOSE(LUN)
-      STOP
+      error stop 1
 
 202   CONTINUE
       WRITE(*,203)OPFILE

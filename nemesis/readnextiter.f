@@ -29,8 +29,9 @@ C     Set measurement vector and source vector lengths here.
       integer nx,ny,i,j
       real xn1(mx),xa(mx),y(my),se1(my),yn1(my),yn(my)
       real chisq,phi,kk(my,mx)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       read(37,*)chisq,phi
       read(37,*)(xn1(i),i=1,nx)

@@ -136,10 +136,9 @@ C     Set measurement vector and source vector lengths here.
       integer rank(mgeom,mconv),nconvold(mgeom),rankdiff
 
       real phi,ophi,chisq,xchi,oxchi,tmpvar
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
-      integer iprint
-      common/diagprint/iprint
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C     **************************** CODE ********************************
 
@@ -317,7 +316,7 @@ C        Just substituting parameters from .pre file
         if(xdiff.gt.lat_tolerance)then
           print*,'Coreret: Aborting - latitudes inconsistent'
           print*,xlatx,xlat
-          stop
+          error stop 1
         endif
          
         do ivarx=1,nvarx
@@ -331,7 +330,7 @@ C        Just substituting parameters from .pre file
              print*,'retrieval'
           print*,'ivar,varident : ',ivar,(varident(ivar,j),j=1,3)
           print*,'ivarx,varidentx : ',ivarx,(varidentx(ivarx,j),j=1,3)
-             stop
+             error stop 1
            endif
           endif
          enddo
@@ -419,7 +418,7 @@ C      Calc. gradient of all elements of xnx matrix.
 
        else
          print*,'Coreret: iscat invalid',iscat
-         stop
+         error stop 1
         endif
        endif
 
@@ -469,7 +468,7 @@ C      Calculate inverse of se
         print*,'Coreret, se does not invert cleanly'
         print*,'Aborting...'
         print*,'***********************************'
-        stop
+        error stop 1
        endif
        if(idiag.gt.0)print*,'Inverse OK'
       endif 

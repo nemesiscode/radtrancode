@@ -181,7 +181,7 @@ C      if(idiag.gt.0)print*,(xn(i),i=1,nx)
       if(iform.eq.2) then
        print*,'forwardnogXVenus.f cannot be used to calculate'
        print*,'A_plan/A_star'
-       stop
+       error stop 1
       endif
 
       call setup(runname,gasgiant,nmu,mu,wtmu,isol,dist,lowbc,
@@ -350,7 +350,7 @@ C         Now need to read in internal radiances from the venera.dat file
            read(12,*)nwave1v
            if(nwave1v.ne.nwave1)then
             print*,'nwave1v <> nwave1'
-            stop
+            error stop 1
            endif
            read(12,*)(vwavev(i),i=1,nwave1v)
            read(12,*)(basepv(i),i=1,nlayv)

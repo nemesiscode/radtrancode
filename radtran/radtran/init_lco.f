@@ -3,8 +3,9 @@
       double precision percen
       integer idgas,i
       include '../includes/lcocom.f'
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       ijlco=1
       open(12,file=lcofil,status='old')

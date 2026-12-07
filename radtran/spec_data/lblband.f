@@ -96,7 +96,7 @@ C       isotopes are included in arrays in same order as new HITRAN 86
 C       definitions 
         WRITE(*,417)ISOGAS(I),IDGAS(I)
 417     FORMAT(' %model doesn"t include isotope ',I5,' for gas ',I2)
-        STOP
+        error stop 1
 418     CONTINUE
         XMASS=MASSNO(ISOGAS(I),IDGAS(I))
 C

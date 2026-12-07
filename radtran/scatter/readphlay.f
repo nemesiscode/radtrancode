@@ -31,7 +31,7 @@ C     ***************************************************************
       if(k.lt.0)then
        print*,'Error in readphlay'
        print*,'Wavelength not covered : ',xl
-       stop
+       error stop 1
       endif
       frac = (xl-wphas(k))/(wphas(k+1)-wphas(k)) 
 

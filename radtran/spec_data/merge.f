@@ -94,7 +94,7 @@ C       read*,ichoice
       goto 887
 888   close(iold)
       close(inew)
-      stop
+      error stop 1
 
 999   close(iold) 
 777   write(unit=inew,fmt=80)buffer2(1:irecl)
@@ -102,7 +102,7 @@ C       read*,ichoice
       goto 777
 778   close(iextra)
       close(inew)
-      stop
+      error stop 1
       end
 
 

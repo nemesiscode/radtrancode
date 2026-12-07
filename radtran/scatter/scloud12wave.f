@@ -125,9 +125,9 @@ C     Common blocks
       COMMON/PHMAT/ PPLPL, PPLMI
       COMMON/NEWPH/PPLN,PMIN,PPLR,PMIR
       COMMON /SCATDUMP/ IDUMP
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C--------------------------------------------------------------------------
 

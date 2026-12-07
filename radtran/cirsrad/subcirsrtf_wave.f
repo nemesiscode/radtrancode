@@ -81,8 +81,9 @@ C       bins, paths, etc.)
         common/scatd/mu1, wt1, galb
         common/defang/ipzen1
         common/lbltable/ilbl
-        integer idiag,iquiet
-        common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C       Need simple way of passing planetary radius to nemesis
         INCLUDE '../includes/planrad.f'
@@ -147,7 +148,7 @@ C-----------------------------------------------------------------------
       	IF (NOUT.GT.MAXOUT3) THEN
                 PRINT*,'NOUT,MAXOUT3 = ',NOUT,MAXOUT3
         	WRITE(*,1080)
-        	STOP
+        	error stop 1
       	ENDIF
 
 C-----------------------------------------------------------------------

@@ -101,6 +101,10 @@ C     When AMFORM=1, it is assumed that the vmrs add up to 1.0 and this the
 C     molecular weight can be calculated at each level
 C
 
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
 C     Read in reference gas information data
       CALL RESERVEGAS
 
@@ -126,7 +130,7 @@ C      First skip header
        IF(NPRO.GT.MAXPRO)THEN
         PRINT*,'NPRO > MAXPRO'
         PRINT*,NPRO,MAXPRO
-        STOP
+        error stop 1
        ENDIF
        PNAME = SNAME(IPLANET)
        DO 20 I=1,NVMR
@@ -720,7 +724,7 @@ C        Make sure water is condensed
 
         ENDIF
       ELSE IF(COMM.EQ.'Q')THEN
-         STOP
+         error stop 1
       ELSE
          WRITE(*,51)
  51      FORMAT(' no such command')

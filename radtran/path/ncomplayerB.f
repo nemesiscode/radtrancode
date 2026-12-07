@@ -107,7 +107,7 @@ C        computing the cloud heights of each layer
        ELSE
         CALL WTEXT('invalid layer keyword')
         PRINT*,TEXT
-        STOP
+        error stop 1
         END IF
       GOTO 2
 3     CONTINUE
@@ -257,7 +257,7 @@ C       just using the values at the centre of the layer
         IF(INFATM.AND.L.EQ.NLAY)THEN
 C         fudge so that top layer represents whole of rest of  
           CALL WTEXT('INFATM not implemented yet')
-          STOP
+          error stop 1
          END IF
         DUDS=MODBOLTZ*PRESS(I)/TEMP(I)
         TOTAM(I)=DUDS*(S1-S0)
@@ -304,7 +304,7 @@ C         CONT(J,I)=CONT(J,I)*DELS/3
 C145     CONTINUE
        ELSE
         CALL WTEXT('unidentified layer integration type LAYINT')
-        STOP
+        error stop 1
         END IF
 
 

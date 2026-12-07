@@ -76,8 +76,9 @@ C ../includes/dbcom.f stores the line database variables (e.g. RELABU).
       CHARACTER*256 BUFFER
       LOGICAL WARNTD
       PARAMETER (FH2=0.865)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       REAL TINW(MAXDGAS)
       DATA (TINW(J),J=1,42)/0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,
@@ -267,7 +268,7 @@ C	     FH2 set as a parameter above. Edit as required.
         print*,'Line buffers should cover more than 2 wing bins.'
         print*,'You need to increase MAXLIN in lincomc.f and'
         print*,'recompile.'
-        stop
+        error stop 1
        ENDIF
       ENDIF
 

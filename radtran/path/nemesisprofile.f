@@ -54,6 +54,10 @@ C     for data input.
 C     AMFORM=1 assumes that the vmrs add up to 1 and so the MOlecular weight 
 C     can be calculated from the composition.
 
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
        CALL PROMPT('Enter filename : ')
        READ(*,10)IPFILE
 10     FORMAT(A)

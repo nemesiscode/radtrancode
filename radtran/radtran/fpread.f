@@ -55,8 +55,10 @@ C     Other variables
       integer cv,ct,pindex,i,j,k
       integer kpara
       logical fexist
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
 C     ----------------------------------------------------------------------
 
 C     define the fixed parameters

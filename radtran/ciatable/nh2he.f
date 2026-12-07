@@ -284,7 +284,7 @@ C     G0,G1,G2 are three lowest translational moments
       WRITE (6,177) DELT, TAU10
 177   format(' Problem: one of the following is negative for K0, ',
      1  /,' delt, tau1:', 2e13.4)
-      STOP 9955   
+      error stop 1
       END
 
       FUNCTION BGAMA03(FNU,TAU5,TAU6,TEMP)

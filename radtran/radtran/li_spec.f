@@ -25,10 +25,15 @@ C-----------------------------------------------------------------------------
       CHARACTER Q
       CHARACTER*100 NAME,IPFILE,FILE2
       REAL OUTPUT(MAXPT),ERROR(MAXPT),V
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
-      idiag=1
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
+      
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
 
       CALL PROMPT('driving file name? :')
       READ(*,503)OPFILE
@@ -62,7 +67,7 @@ C     check if want to look at averaged file
       IF(NPOINT.GT.MAXPT)THEN
         WRITE(*,301)
 301     FORMAT(' not enough space')
-        STOP
+        error stop 1
         END IF
 C
 C-----------------------------------------------------
@@ -98,6 +103,6 @@ C-----------------------------------------------------
 211   FORMAT(1X,F13.6,' ',5E13.6)
 212   FORMAT(12X,5E13.6)
 210   CONTINUE
-      STOP
+      error stop 1
       END
 

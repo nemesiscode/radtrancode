@@ -47,10 +47,10 @@ C     ****************************************************************
       parameter(pi=3.1415927)
       integer varident(mvar,3),ivar,nvar,nlevel,npvar
       character*100 opfile,buffer,ipfile
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
- 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
+
       do i=1,nx
         err(i)=sqrt(sx(i,i))
       enddo 

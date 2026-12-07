@@ -24,8 +24,9 @@ C-----------------------------------------------------------------------
 
 	common/dustspec/xsec,vsec,nsec
 	common/dust/vsec1,xsec1,nsec1,ncont1
-        integer idiag,iquiet
-        common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C-----------------------------------------------------------------------
 C

@@ -6,7 +6,7 @@
       IF(NLIN.GT.MAXLINSEQ)THEN
        PRINT*,'Error in add_line_buff.f NLIN > MAXLINSEQ'
        PRINT*,NLIN,MAXLINSEQ
-       STOP
+       error stop 1
       ENDIF
 
       SEQBUF(NLIN)=BUFFER

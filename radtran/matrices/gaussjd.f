@@ -14,7 +14,7 @@ C     *********************************************************
 
       IF(N.GT.NMAX) THEN 
        PRINT*,'Error in GAUSSJD.f: N > NMAX',N,NMAX
-       STOP
+       error stop 1
       ENDIF
 
       ERR=0

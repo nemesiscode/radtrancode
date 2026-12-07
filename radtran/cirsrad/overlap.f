@@ -54,7 +54,7 @@ C       two valid k-distributions read. Need to combine...
         if(jtest.gt.maxrank) then 
          print*,'Dimension error in overlap.f'
          print*,'Arrays weight and contri will overflow'
-         stop
+         error stop 1
         endif
 
 	nloop = 0

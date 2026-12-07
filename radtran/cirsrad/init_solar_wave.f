@@ -50,6 +50,11 @@ C        call datarchive(aname)
 C       Skip header
 54      read(iunit,1)dummy
         if(dummy(1:1).eq.'#')goto 54
+        if(dummy(1:2).eq.'-1') then
+         print*,'"-1" indicates we are using a <runname>.sol as'
+         print*,'a stellar flux file, so skip the number'
+         goto 54
+        endif
 
         read(dummy,*)ispace1
 
@@ -58,7 +63,7 @@ C       Skip header
          print*,'wavespace of solar/stellar file is not the same'
          print*,'as the calculation wavespace'
          print*,ispace,ispace1
-         stop
+         error stop 1
         endif
        
         read(iunit,*) solrad
@@ -79,10 +84,12 @@ C       been read in because MAXBIN is not big enough
         enddo
 
         print*,'Error in init_solar_wave. Input solar file is too'
-        print*,'large for current array. Increase MAXBIN or use a'
-        print*,'different solar file'
+        print*,'large for current array.'
+        print*,'Increase MAXBIN (defined in'
+        print*,'<repo>/radtran/includes/arrdef.f)'
+        print*,'or use a different solar file.'
         print*,'Currently MAXBIN = ',MAXBIN
-        stop
+        error stop 1
 
 25      continue
   	close (iunit)

@@ -60,8 +60,10 @@ C     h2part use to be auxil(5)
       common /h2part2/ jrange1,NORMAL      
       COMMON /RESULT1/ NF
       common /result2/ FREQ(601),ABSCOEF(601)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
       Y(X,A,B,C)=A*DEXP((C*X+B)*X)
 C
       NORMAL=NORM

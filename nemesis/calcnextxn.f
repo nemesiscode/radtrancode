@@ -53,8 +53,9 @@ C     ********************************************************************
       integer icheck
       real y_in(my),yn_in(my),x0_in(mx),x_out(mx)
       real xn_in(mx)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       double precision a(my,my),b(my,my),dd_in(mx,my),c(my,my)
       double precision x1(my,my),aa_in(mx,mx),d(my,my),x2(my,my)

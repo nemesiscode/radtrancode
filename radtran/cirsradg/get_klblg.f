@@ -82,8 +82,9 @@ C T: K-table temperatures [Kelvin].
       INTEGER IOFF(MAXLAY,4),CT1,CT2
       REAL UT(MAXLAY),VT(MAXLAY),TDUDT(MAXLAY),FWHMK,DELVK
       REAL UT2(MAXLAY),TDUDT2(MAXLAY),DUDT2
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       LOGICAL KLOG,NTEST,ISNAN
 
@@ -288,7 +289,7 @@ C       Now interpolate k-coefficients for conditions in each layer
              print*,'         VWAVE = ',VWAVE
              print*,'         LAYER,PRESS,TEMP = ',ILAYER,
      1        PRESS(ILAYER),TEMP(ILAYER)
-            STOP
+            error stop 1
           ENDIF
           NTEST=ISNAN(DKOUTDT(ILAYER,IGAS))
           IF(NTEST)THEN
@@ -297,7 +298,7 @@ C       Now interpolate k-coefficients for conditions in each layer
              print*,'         VWAVE = ',VWAVE
              print*,'         LAYER,PRESS,TEMP = ',ILAYER,
      1        PRESS(ILAYER),TEMP(ILAYER)
-            STOP
+            error stop 1
           ENDIF
 C          print*,ilayer,press(ilayer),temp(ilayer),igas,
 C     1     kout(ilayer,igas)

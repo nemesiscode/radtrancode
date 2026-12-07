@@ -88,9 +88,9 @@ c        PARAMETER NF = 601 ! determines max. # of points;
 c       Adjust NF in all subroutines the same; take dimension of the
 c       arrays equal to number of needed frequency points;
 c
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C     NTYPE=0 for equilibrium hydrogen; NTYPE=1 for normal H2
 

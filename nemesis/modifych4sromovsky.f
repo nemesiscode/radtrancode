@@ -34,8 +34,9 @@ C     **************************************************************************
       REAL xnew(maxpro),a1,a2
       REAL tmp,pch4(maxpro),PM
       real SCH40,SCH41,SCH42
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C     Thermodynamic data extracted from Handbook of Physics and Chemistry and
 C     Kaye and Laby for PRAXIS book. 

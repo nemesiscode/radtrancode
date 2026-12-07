@@ -334,7 +334,7 @@ C           print*,weight,strout
       CLOSE(3)
       CLOSE(4)
 
-      STOP
+      error stop 1
 
       END
 ************************************************************************

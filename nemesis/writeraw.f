@@ -28,8 +28,9 @@ C     ***********************************************************************
       integer nx,i,j,ispec,lraw,npro
       real xn(mx),st(mx,mx),xlat,xlon,varparam(mvar,mparam)
       integer varident(mvar,3),nvar,ivar
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       write(lraw,*) ispec,'   ! ispec'
       write(lraw,*)xlat,xlon,' ! Latitude, Longitude'

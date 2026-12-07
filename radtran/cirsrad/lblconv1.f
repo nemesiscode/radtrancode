@@ -82,7 +82,7 @@ C         Find relevant points in tabulated files.
           IF(I1.LT.0.OR.I2.LT.0)THEN
            PRINT*,'Error in lblconv1 - wavelength/wavenumber not'
            PRINT*,'covered by lbltables'
-           STOP         
+           error stop 1
           ENDIF 
 
           YOUT(J)=0.
@@ -115,7 +115,7 @@ C           Hanning Instrument Shape
             IF(F1.LT.0.0)THEN
              print*,'Warning: lblconv1. F1 < 0.0'
              print*,F1
-             stop
+             error stop 1
             ENDIF
            ENDIF
 
@@ -167,7 +167,7 @@ C            Find relevant points in tabulated files.
              IF(I1.LT.0.OR.I2.LT.0)THEN
               PRINT*,'Error in lblconv1 - wavelength/wavenumber not'
               PRINT*,'covered by lbltables'
-              STOP         
+              error stop 1
              ENDIF 
 
              YOUT(J)=0.

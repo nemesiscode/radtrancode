@@ -219,8 +219,9 @@ c arrays to pre-tabulate some stuff so speed it up
       integer itest
 c maxlin is read in from lincom.f
       integer line_done(maxlin)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C******************************** CODE *********************************
 
@@ -459,7 +460,7 @@ C=======================================================================
         WRITE(*,*)'  IF (IBIN2.GT.NBIN) IBIN2 = NBIN',NBIN
         WRITE(*,*)'VSTART,I,DELV,V',VSTART,I,DELV,V
         WRITE(*,*)'VBIN(1),WING,CURBIN',VBIN(1),WING,CURBIN
-        stop
+        error stop 1
       ENDIF
       IF(IBIN1.LT.1)IBIN1 = 1
       IF(IBIN2.GT.NBIN)IBIN2 = NBIN

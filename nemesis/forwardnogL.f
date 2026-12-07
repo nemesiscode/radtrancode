@@ -101,9 +101,9 @@ C     **************************************************************
 
       common /solardat/iread, iform, stelrad, solwave, solrad,  solnpt
 
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C      print*,'ForwardavfovL'
 C      print*,runname
@@ -142,7 +142,7 @@ C     Initialise arrays
        print*,'Warning from forwardnogL'
        print*,'Can not currently do surface albedo retrievals with'
        print*,'gradient code'   
-       stop
+       error stop 1
       endif
 
       if(idiag.gt.0)print*,'forwardnogL. jpre = ',jpre
@@ -164,14 +164,14 @@ C     NemesisL
         if(nconv(igeom).ne.nconv1)then
          print*,'forwardnogL: All spectra must be of same length'
          print*,'igeom,nconv(1),nconv(igeom)',igeom,nconv1,nconv(igeom)
-         stop
+         error stop 1
         endif
         do i=1,nconv1
          dv = 100.0*abs(vconv(igeom,i)-vconv1(i))/vconv1(i)
          if(dv.gt.1.0)then
           print*,'forwardnogL: wavenumbers do not match'
           print*,igeom,vconv1(i),vconv(igeom,i),dv
-          stop
+          error stop 1
          endif
         enddo
        endif

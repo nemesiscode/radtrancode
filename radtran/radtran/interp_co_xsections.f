@@ -26,8 +26,9 @@ C     These papameters define the contents of the x section file
       parameter (offset=9)
       real wcox(nwave),kcox(nwave,ntemps),tempcox(ntemps)
       common /coxtable/wcox,tempcox,kcox      
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       ipfile = 'uvXsect_CO_Chan_1993.dat'
 

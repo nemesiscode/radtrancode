@@ -33,8 +33,9 @@ C     ************************************************************************
       integer jxsc
       real varparam(mvar,mparam)
       character*100 runname
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       call file(runname,runname,'str')
       open(12,file=runname,status='unknown')

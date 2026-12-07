@@ -29,17 +29,18 @@ C------------------------------------------------------------------------------
       INCLUDE '../includes/laycom.f'
 C     local variables (used only in this subroutine)
       INTEGER I,J,K
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C
       IF(NLAYER.EQ.0)THEN
         CALL WTEXT('no layers defined - nothing written')
-        STOP
+        error stop 1
         END IF
       IF(NPATH.EQ.0)THEN
         CALL WTEXT('no paths defined - nothing written')
-        STOP
+        error stop 1
         END IF
 C     checking to see if there are any unused layers and removing if reqested
       I=1
@@ -124,7 +125,7 @@ C     output section
 708    FORMAT(1X,2F8.3,6X,' : Additional codes PAR1 and PAR2')
       ELSE
        WRITE(*,*)'WRLBLD: ICONV out of range'
-       STOP
+       error stop 1
       END IF
       WRITE(4,560)LINKEY
 560   FORMAT(1X,A)

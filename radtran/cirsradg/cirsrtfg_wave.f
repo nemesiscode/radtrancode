@@ -138,8 +138,9 @@ C     Need simple way of passing planetary radius to nemesis
       INCLUDE '../includes/planrad.f'
       common/lbltable/ilbl
 
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 c  ** non-LTE things - passed to cirsradg_wave using a common block **
 	character*100 nltefile
@@ -291,7 +292,7 @@ C=======================================================================
       if(status.gt.0)then
        print*,'error in CIRSrtfg_wave.f'
        print*,'isw was not properly allocated'
-       stop
+       error stop 1
       endif
 
       nparam = ngas + 1 + ncont
@@ -321,7 +322,7 @@ C Assess for which parameters a dr/dx value is actually needed
         WRITE(*,*)'nwave : ',nwave
         WRITE(*,*)'npath : ',npath
         WRITE(*,*)'nwave*npath = ',ntab1,' maxout = ',maxout3
-        STOP
+        error stop 1
       ENDIF
       IF(ntab2.GT.maxout4)THEN
         WRITE(*,*)'CIRSRTFG_WAVE.f :: Error: nwave*npath*nv > maxout4'
@@ -331,7 +332,7 @@ C Assess for which parameters a dr/dx value is actually needed
         WRITE(*,*)'npath : ',npath
         WRITE(*,*)'nv : ',nv
         WRITE(*,*)'nwave*npath*nv = ',ntab2,' maxout4 = ',maxout4
-        STOP
+        error stop 1
       ENDIF
 
 C Determine the % complete ...
@@ -348,14 +349,14 @@ C Allocating variables
       if(status.gt.0)then
        print*,'error in CIRSrtfg_wave.f'
        print*,'output and tempgtsurf were not properly allocated'
-       stop
+       error stop 1
       endif
 
       allocate(tempout(maxout3),tgrad(maxout4),STAT=status)
       if(status.gt.0)then
        print*,'error in CIRSrtfg_wave.f'
        print*,'tempout and tgrad were not properly allocated'
-       stop
+       error stop 1
       endif
 
       DO 1000 iwave=1,nwave
@@ -391,7 +392,7 @@ C          need the current height profile
         if(status.gt.0)then
          print*,'error in CIRSrtfg_wave.f'
          print*,'doutputdq was not properly allocated'
-         stop
+         error stop 1
         endif
 
 	CALL cirsradg_wave (dist,inormal,iray,delh,nlayer,npath,ngas,
@@ -406,7 +407,7 @@ C of change of .prf profile variables.
         if(status.gt.0)then
          print*,'error in CIRSrtfg_wave.f'
          print*,'doutmoddq was not properly allocated'
-         stop
+         error stop 1
         endif
         CALL map2pro(nparam,doutputdq,doutmoddq)
         deallocate(doutputdq)
@@ -417,7 +418,7 @@ C change of desired variables.
         if(status.gt.0)then
          print*,'error in CIRSrtfg_wave.f'
          print*,'doutdx was not properly allocated'
-         stop
+         error stop 1
         endif
         CALL map2xvec(nparam,npro,npath,nv,xmap,doutmoddq,doutdx)
         deallocate(doutmoddq)
@@ -426,7 +427,7 @@ C change of desired variables.
           ioff1 = nwave*(ipath - 1) + iwave
           if(ioff1.gt.maxout3)then
             print*,'cirsrtfg: ioff1 > maxout3'
-            stop
+            error stop 1
           endif
           tempout(ioff1) = output(ipath)
 
@@ -439,7 +440,7 @@ C     1      tempgtsurf(ioff1)
             ioff2 = nwave*nv*(ipath - 1) + (iv - 1)*nwave + iwave
             if(ioff2.gt.maxout4)then
              print*,'cirsrtfg_wave: ioff2 > maxout4'
-             stop
+             error stop 1
             endif
             tgrad(ioff2) = doutdx(ipath,iv)
           ENDDO
@@ -455,14 +456,14 @@ C get convoluted spectra.
       if(status.gt.0)then
        print*,'error in CIRSrtfg_wave.f'
        print*,'yout and youtgt were not properly allocated'
-       stop
+       error stop 1
       endif
 
       allocate(y(maxout),ygt(maxout),STAT=status)
       if(status.gt.0)then
        print*,'error in CIRSrtfg_wave.f'
        print*,'y and ygt were not properly allocated'
-       stop
+       error stop 1
       endif
 
       DO ipath=1,npath

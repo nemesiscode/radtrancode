@@ -145,7 +145,7 @@ C=======================================================================
           WRITE(*,*)' '
           WRITE(*,*)' Accepted DBRECL for DBFORM = 0:100,112,160.'
           WRITE(*,*)' DBFORM, DBRECL = ',DBFORM,DBRECL
-          STOP
+          error stop 1
         ENDIF 
       ELSEIF(DBFORM.EQ.1)THEN
 C=======================================================================
@@ -215,7 +215,7 @@ C Also ignores quantum numbers in this format.
          WRITE(*,*)' '
          WRITE(*,*)' Accepted DBRECL for DBFORM = 1, either 80,120.'
          WRITE(*,*)' DBFORM, DBRECL = ',DBFORM,DBRECL
-         STOP
+         error stop 1
         ENDIF
       ENDIF
 
@@ -247,7 +247,7 @@ C GEISA format; GEISA does not include self broadened widths
         ELSE
           WRITE(*,*)' EDLINE.f :: invalid line format.'
           WRITE(*,*)' EDLINE.f :: Stopping program.'
-          STOP
+          error stop 1
         ENDIF
       ENDIF
       
@@ -692,7 +692,7 @@ C PH3 coefficient of HWHM temperature dependance ...
            WRITE(*,*)' H2-He broaden PH3. Stopping program.'
            WRITE(*,*)' '
            WRITE(*,*)' LOCID(TNID) = ',LOCID(TNID)
-           STOP
+           error stop 1
         ENDIF
       ENDIF
 c  ** saturn case **
@@ -710,7 +710,7 @@ C PH3 coefficient of HWHM temperature dependance ...
            WRITE(*,*)' H2-He broaden PH3. Stopping program.'
            WRITE(*,*)' '
            WRITE(*,*)' LOCID(TNID) = ',LOCID(TNID)
-           STOP
+           error stop 1
         ENDIF
       ENDIF
 

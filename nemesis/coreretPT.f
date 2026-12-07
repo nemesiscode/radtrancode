@@ -121,8 +121,9 @@ C     Set measurement vector and source vector lengths here.
       double precision dd(mx,my),aa(mx,mx)
 
       real phi,ophi,chisq,xchi,oxchi
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C     **************************** CODE ********************************
 
@@ -164,7 +165,7 @@ C     in order
 
       if(ngeom.gt.1)then
        print*,'coreretPT - ngeom should not be greater than 1'
-       stop
+       error stop 1
       endif
 
       call rankwave(ngeom,nwave,vwave,nconv,vconv,nwaveT,vwaveT,
@@ -192,7 +193,7 @@ C     Calculate inverse of sa.
        print*,'CoreretPT, sa does not invert cleanly'
        print*,'Aborting...'
        print*,'***********************************'
-       stop
+       error stop 1
       endif
 
 
@@ -227,7 +228,7 @@ C     Load state vector with a priori
         if(xdiff.gt.lat_tolerance)then
           print*,'CoreretPT: Aborting - latitudes inconsistent'
           print*,xlatx,xlat
-          stop
+          error stop 1
         endif
           
         do ivarx=1,nvarx
@@ -240,7 +241,7 @@ C     Load state vector with a priori
             print*,'retrieval'
             print*,'ivar,varident : ',ivar,(varident(ivar,j),j=1,3)
             print*,'ivarx,varidentx : ',ivarx,(varidentx(ivar,j),j=1,3)
-            stop
+            error stop 1
            endif
           endif
          enddo
@@ -268,7 +269,7 @@ C       readapriori.f. Hence just read in from temporary .str file
 !     Added ISCAT = 6 option in coreretPT
 	    print*,'Error in coreretPT: Scattering calculations not'
             print*,'appropriate!'
-       	 stop
+       	 error stop 1
 	endif
        endif
        
@@ -330,7 +331,7 @@ C      Calculate inverse of se
         print*,'CoreretPT, se does not invert cleanly'
         print*,'Aborting...'
         print*,'***********************************'
-        stop
+        error stop 1
        endif
 
       endif
@@ -339,7 +340,7 @@ C      Calculate inverse of se
       if(iscat.eq.1)then
        print*,'Error in coreretPT: Scattering calculations not'
        print*,'appropriate!'
-       stop
+       error stop 1
       endif
 
       if(inumeric.eq.0)then
@@ -437,7 +438,7 @@ C        Check to see if log numbers have gone out of range
            alambda = alambda*10.0               ! increase Marquardt brake
            if(alambda.gt.1e30)then
             print*,'Death spiral - stopping'
-            stop
+            error stop 1
            endif
            if(idiag.gt.0)print*,i,xn(i),xn1(i),exp(xn(i)),alambda
            goto 145

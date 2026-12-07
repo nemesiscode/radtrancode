@@ -83,9 +83,9 @@ C     ************************************************************************
       integer i,j,ivar,ivarx
       integer nvarx,varidentx(mvar,3)
       real varparamx(mvar,mparam)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C      print*,'gsetradL debug'
 C      print*,'nconv = ',nconv

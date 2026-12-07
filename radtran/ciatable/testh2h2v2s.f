@@ -2,12 +2,15 @@
       implicit double precision (a-h,o-z)
       dimension f(601),alf(601),xout(3,601)
       integer normal
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 
-      idiag=1
- 
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
       fnumin=7000.
       fnumax=13000.
       dnu=10.

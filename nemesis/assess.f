@@ -50,9 +50,10 @@ C     ********************************************************************
       double precision kk(my,my),kt(my,my)
       double precision sum1,sum2,sum3
 
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
-     
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
+
 C     load kk with kk_in
       do i=1,ny
        do j=1,nx

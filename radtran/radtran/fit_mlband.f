@@ -90,7 +90,7 @@ C      print*,'ALAMBDA : ',alamda
 12      CONTINUE
         IF (KK.NE.(MA+1)) THEN
          PRINT*, 'Improper permutation in LISTA - KK.NE.(MA+1)'
-         STOP
+         error stop 1
         ENDIF
         ALAMDA=2000.0
         CALL MRQCOFM(X,Y,SIG,NDATA,A,MA,LISTA,MFIT,ALPHA,BETA,NCA,CHISQ)

@@ -40,9 +40,10 @@ C
 
       DATA LIKE,NVIB1,NVIB2 / 0, 1, 0/
       DATA FMAX / 3500.d0/
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
- 
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
 c       Data for "01" term from fitting the Q.M. lineshapes
  
 c        t1 "X"    r(%)  1.563
@@ -235,7 +236,7 @@ C
 1112    continue
 C       write(6,1124)
 1124    format(/, ' IBGAMA undefined, STOP 123',/)
-        stop 123
+        error stop 1
 1113    continue
  
       DO 10 I=1,LIST
@@ -560,7 +561,7 @@ c       Computes the parameters for K0 function from the three first moments
 C       write (6,1177) delt, tau1
 1177    format(' One of the following is negative for K0, ',
      1  'K0 skipped ',/,' delt, tau1:', 2e13.4,/,' STOP 111')
-        stop 111
+        error stop 1
 889     return
         end
  
@@ -608,7 +609,7 @@ C       write(6,1999) iset, tau1,tau2
         if (iset.eq.1 .or. iset.eq.2) Return
         if(iset .eq.0)  write(6,994)
 994     format(/,' Parameters for Y function not found, STOP 155',/)
-        stop 155
+        error stop 1
         end
  
         SUBROUTINE PARAMBC(g0,g1,g2,temp,tau1,tau2)
@@ -625,7 +626,7 @@ c       ************************************************************************
         go to 98
 99      continue
 C       write (6,122)
-        stop 777
+        error stop 1
 122     format (/, ' xxx<0 in PARAMBC, STOP 777',/)
 98      TAU1=DSQRT(xxx)
         TAU2=TTA/TAU1

@@ -44,7 +44,7 @@ C     ****************************************************************
       if(j.gt.maxsec)then
        print*,'Error in get_hg: Too many wavelengths in xsc file'
        print*,'j, maxsec : ',j,maxsec
-       stop
+       error stop 1
       endif
       read(iunit,*,end=106)vsec(j),(xsec(1,i,j),i=1,ncont)
       read(iunit,*,end=106)(omega(i),i=1,ncont)

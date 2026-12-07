@@ -61,8 +61,9 @@ C         bins, paths, etc.)
         REAL*4          vwave(nwave), vconv(nconv), convout(maxout3),
      1                  output(maxout3), y(maxout), yout(maxout),tsurf,
      2			vem(MAXSEC),emissivity(MAXSEC)
-        integer idiag,iquiet
-        common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C-----------------------------------------------------------------------
 C
@@ -107,7 +108,7 @@ C-----------------------------------------------------------------------
            PRINT*, 'NCONV= ', nconv
            PRINT*, 'NPATH= ', npath
            PRINT*, 'MAXOUT3= ', maxout3
-           STOP
+           error stop 1
         ENDIF
 
 C        print*,'cirsrtf_waveS'

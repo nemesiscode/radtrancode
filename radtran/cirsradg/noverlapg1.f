@@ -63,7 +63,7 @@ C******************************** CODE *********************************
 
       IF(NG.NE.1)THEN
        print*,'NOVERLAPG1 - NG Must be equal to 1'
-       stop
+       error stop 1
       ENDIF
 
       DO 100 igas=1,ngas-1

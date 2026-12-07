@@ -71,8 +71,13 @@ C-----------------------------------------------------------------------------
 
       REAL P1,TE1,TEMP1(MAXK),PRESS1(MAXK),VCEN(MPOINT)
       REAL TEMP2(MAXK,MAXK),OUTPUT(MPOINT)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
 
       CALL system_clock(count_rate=cr)
       CALL system_clock(count_max=cm)
@@ -80,8 +85,6 @@ C-----------------------------------------------------------------------------
       call system_clock(time1)
 
       IJLCO=0
-
-      idiag=1
 
       PRINT*,'Enter IEXO, IPTF'
       PRINT*,'(IEXO=1 uses temperature dependent line databases'
@@ -107,7 +110,7 @@ C-----------------------------------------------------------------------------
       IF(NPOINT.GT.MPOINT)THEN 
        print*,'NPOINT exceeds MPOINT',NPOINT,MPOINT
        print*,'Increase MPOINT and recompile'
-       stop
+       error stop 1
       ENDIF
 
       VMIN1=VMIN
@@ -277,7 +280,7 @@ C     Calculate continuum absorption for all pressures/temperatures
 C          Read in temperature specific linedata file.
            IF(NT.LT.0)THEN
              PRINT*,'IEXO <> 0 AND NT<0 not yet implemented'
-             STOP
+             error stop 1
            ENDIF
 
            OPFILE=OPFILE1
@@ -328,7 +331,7 @@ C            WRITE(*,*)' '
           IF(IEXO.NE.0)THEN
 C            Read in temperature specific line data file
              IF(NT.LT.0)THEN
-               STOP
+               error stop 1
              ENDIF
              OPFILE=OPFILE1
              DO I=1,LEN(OPFILE)
@@ -385,7 +388,7 @@ C-------------------------------------------------------------------------
 244   FORMAT('%Elapsed time (s) = ',F8.1)
 
       CLOSE(IFIL)
-      STOP
+      error stop 1
 
       END
 ************************************************************************

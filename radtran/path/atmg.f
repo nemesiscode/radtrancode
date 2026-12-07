@@ -55,8 +55,9 @@ C Z0: distance of the start of the path from the centre of the planet.
       INTEGER I,J,K,L,M,NPATH1
       REAL S0,S1,STMP,XIFC(MAXCON,MAXPRO),HTAN,F
       LOGICAL DEF,SURFACE
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C Path file format is atm followed by optional keywords. keyword are:
 C         limb             followed by bottom layer to use
@@ -78,7 +79,7 @@ C Obviously you must have read in a model before you can calculate layers
       IF(.NOT.MODEL)THEN
         WRITE(*,*)' ATMG.F :: No model defined for atmosphere calc.'
         WRITE(*,*)' ATMG.F :: Stopping program.'
-        STOP
+        error stop 1
       ENDIF
 
 C     Update radius if it's being fitted     
@@ -148,7 +149,7 @@ C "NONADIR" doesn't make sense so DEF must be true
         ELSE
           WRITE(*,*)' ATMG.f :: "nonadir" keyword no allowed.'
           WRITE(*,*)' ATMG.f :: Stopping program.'
-          STOP
+          error stop 1
         ENDIF
       ELSE IF(TEXT(1:4).EQ.'LIMB')THEN
 C "NOLIMB" doesn't make sense so DEF must be true
@@ -159,14 +160,14 @@ C "NOLIMB" doesn't make sense so DEF must be true
         ELSE
           WRITE(*,*)' ATMG.f :: "nolimb" keyword no allowed.'
           WRITE(*,*)' ATMG.f :: Stopping program.'
-          STOP
+          error stop 1
         ENDIF
       ELSE
         WRITE(*,*)' ATMG.f :: Unrecognised atmospheric'
         WRITE(*,*)' Stopping program.'
         WRITE(*,*)' '
         WRITE(*,*)' Unrecognised keyword: ',TEXT
-        STOP
+        error stop 1
       ENDIF
       GOTO 4
 5     CONTINUE
@@ -179,13 +180,13 @@ C--------------------------------------------------------------
       IF (THERM.AND.WF)THEN
         WRITE(*,*)' ATMG.f :: Can_t handle a thermal weighting-'
         WRITE(*,*)' function calculation. Stopping program.'
-        STOP
+        error stop 1
       ENDIF
 
       IF (CG)THEN
         WRITE(*,*)' ATMG.f :: Can_t yet handle Curtis-Godson'
         WRITE(*,*)' paths. Stopping program.'
-        STOP
+        error stop 1
       ENDIF
 
 
@@ -230,7 +231,7 @@ cc        IF(BINBB)WRITE(*,*)' thermal calculation.'
         IF(LIMB)THEN
           WRITE(*,*)' ATMG.f :: SCATTER and LIMB not catered for.'
           WRITE(*,*)' Stopping program.'
-          STOP
+          error stop 1
         ELSE IF(ANGLE.NE.0)THEN
           WRITE(*,*)' ATMG.f :: NADIR must be zero for scattering'
           WRITE(*,*)' calculations. Setting nadir angle to zero.'
@@ -241,7 +242,7 @@ cc        IF(BINBB)WRITE(*,*)' thermal calculation.'
         IF(LIMB)THEN
           WRITE(*,*)' ATMG.f :: Can_t do HEMISP and LIMB.'
           WRITE(*,*)' Stopping program.'
-          STOP
+          error stop 1
         ELSE IF(ANGLE.NE.0)THEN
           WRITE(*,*)' ATMG.f :: NADIR must be zero for hemisphere'
           WRITE(*,*)' calculation. Setting nadir angle to be zero.'
@@ -310,7 +311,7 @@ C--------------------------------------------------------------
           WRITE(*,*)' Stopping program.'
           WRITE(*,*)' '
           WRITE(*,*)' NUSE, MAXINC: ',NUSE,MAXINC
-          STOP
+          error stop 1
         ENDIF
         if(idiag.gt.0)print*,NLAY,BOTLAY,FSTLAY,NUSE
         DO 111 I=1,NUSE
@@ -329,7 +330,7 @@ C--------------------------------------------------------------
           WRITE(*,*)' Stopping program.'
           WRITE(*,*)' '
           WRITE(*,*)' NUSE, MAXINC: ',NUSE,MAXINC
-          STOP
+          error stop 1
         ENDIF
         DO 110 I=1,NUSE
           LOCLAY(I)=I
@@ -343,7 +344,7 @@ C--------------------------------------------------------------
           WRITE(*,*)' Stopping program.'
           WRITE(*,*)' '
           WRITE(*,*)' NUSE, MAXINC: ',NUSE,MAXINC
-          STOP
+          error stop 1
         ENDIF
         DO 112 I=1,NUSE
           LOCLAY(I)=NLAY-I+1
@@ -413,7 +414,7 @@ C Initialising the variables for this CG layer
             WRITE(*,*)' layers, or increase MAXLAY.'
             WRITE(*,*)' '
             WRITE(*,*)' NLAYER, MAXLAY: ',NLAYER,MAXLAY
-            STOP
+            error stop 1
           ENDIF
 
           DELH(NLAYER)=0.
@@ -519,7 +520,7 @@ C a thermal integration outside genlbl
           WRITE(*,*)' and/or recompile.'
           WRITE(*,*)' '
           WRITE(*,*)' NPATH, MAXPAT: ',NPATH,MAXPAT
-          STOP
+          error stop 1
         ENDIF
         ERRLIM(NPATH)=ERRDEF
 C Setting the correct type for the genlbl path
@@ -589,7 +590,7 @@ C--------------------------------------------------------------
         WRITE(*,*)' Stopping program.'
         WRITE(*,*)' '
         WRITE(*,*)' NCALC, MAXCAL: ',NCALC,MAXCAL
-        STOP
+        error stop 1
       ENDIF
       IF(LIMB)THEN
         ITYPE(NCALC)=64

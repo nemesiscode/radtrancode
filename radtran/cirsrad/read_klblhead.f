@@ -26,8 +26,9 @@ C-----------------------------------------------------------------------
 	real		VMIN, DELV, PRESS(MAXK), TEMP(MAXK), 
      1                  TEMP2(MAXK,MAXK)
 	character*200	KTAFIL
-        integer idiag,iquiet
-        common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       IRECL=ISYS()
 
@@ -38,22 +39,46 @@ C-----------------------------------------------------------------------
      1RECL=IRECL)
 
       READ(LUN0,REC=1)IREC0
+      
       READ(LUN0,REC=2)NPOINT
-C      IF(NPOINT.GT.MAXBIN)THEN
-C       PRINT*,'Problem in read_khead.f. Number of points in k-table'
-C       PRINT*,'is greater than the dimension, MAXBIN,of the VCEN array'
-C       PRINT*,NPOINT,MAXBIN
-C       STOP
-C      ENDIF
       if(idiag.gt.0)print*,'IREC0,NPOINT =',IREC0,NPOINT
+      IF(NPOINT.GT.MAXBIN)THEN
+       PRINT*,'Problem in read_khead.f. Number of points in k-table'
+       PRINT*,'is greater than the dimension, MAXBIN,of the VCEN array'
+       PRINT*,'MAXBIN is defined in <repo>/radtran/includes/arrdef.f'
+       PRINT*,NPOINT,MAXBIN
+       error stop 1
+      ENDIF
+      
       READ(LUN0,REC=3)VMIN
+      
       READ(LUN0,REC=4)DELV
+      
       READ(LUN0,REC=5)NP
+      IF(NP.GT.MAXG-1)THEN
+       print*,'Error in read_khead.f: NP is greater than allowed'
+       print*,'maximum value MAXK, defined in
+     & <repo>/radtran/includes/arrdef.f'
+       print*,NP,MAXK
+       error stop 1
+      ENDIF
+      
       READ(LUN0,REC=6)NT
+      IF (((NT.GT.0).AND.(NT.GT.(MAXG-1)))
+     & .OR.((NP.LT.0).AND.((-1*NT).GT.(MAXG-1)))) THEN
+       print*,'Error in read_khead.f: absolute value of NT is greater
+     & than allowed'
+       print*,'maximum value MAXK, defined in
+     & <repo>/radtran/includes/arrdef.f'
+       print*,NT,MAXK
+       error stop 1
+      ENDIF
+      
       READ(LUN0,REC=7)IDGAS
+      
       READ(LUN0,REC=8)ISOGAS
+      
       if(idiag.gt.0)print*,'NP,NT,IDGAS,ISOGAS = ',NP,NT,IDGAS,ISOGAS
-
 
 C-----------------------------------------------------------------------
 C

@@ -44,10 +44,14 @@ C 6............N2-CH4
 C 7............N2-N2
 C 8............CH4-CH4
 C 9............H2-CH4
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
-      idiag=1
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
+
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
 
       print*,'Program CIATABLE - calculates pressure-induced'
       print*,'                   absorption co-efficients.'

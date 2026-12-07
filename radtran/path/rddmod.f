@@ -45,8 +45,9 @@ C ILUN: File unit used for openning files.
       CHARACTER*(*) text
       CHARACTER*100 buffer,ipfile
 C IPFILE: Input filename.
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C********************************* CODE ********************************
 

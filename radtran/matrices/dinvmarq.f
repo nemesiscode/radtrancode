@@ -50,14 +50,14 @@ C******************************** CODE *********************************
         WRITE(*,*)'DINVMARQ :: *ERROR* NDIM > MDIM. Stopping  program.'
         WRITE(*,*)' '
         WRITE(*,*)'NDIM, MDIM = ',ndim,mdim
-        STOP
+        error stop 1
       ENDIF
 
       IF(MDIM.GT.IDIM)THEN
         WRITE(*,*)'DINVMARQ :: *ERROR* MDIM > IDIM. Stopping  program.'
         WRITE(*,*)' '
         WRITE(*,*)'MDIM, IDIM = ',mdim,idim
-        STOP
+        error stop 1
       ENDIF
 
 

@@ -9,8 +9,9 @@ C     **********************************************************
       integer nvar,nx,varident(mvar,3),icheck,npro,i,ilog
       real xn(mx),tmp(maxpro),varparam(mvar,mparam)
       integer np,npvar,istart,logflag,imod,itype,ivar
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       icheck=0
       istart=0

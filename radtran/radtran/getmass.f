@@ -42,7 +42,7 @@ C       within 20% of the mass of the main isotope
           WRITE(*,*)'isotope ',ISOGAS,' for gas ',IDGAS,'.'
           WRITE(*,*)' '
           WRITE(*,*)'Stopping program.'
-          STOP
+          error stop 1
         ENDIF
       ENDIF
  

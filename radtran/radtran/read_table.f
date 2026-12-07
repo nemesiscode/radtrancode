@@ -36,12 +36,17 @@ C stored in the same directory as the rest of the code
       REAL KOUT
       CHARACTER*200 KTAFIL,OPFILE1
       CHARACTER*1 ANS
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C******************************** CODE *********************************
 
-      idiag=1
+      
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
 
       CALL PROMPT('Enter input filename : ')
       READ(5,23)OPFILE1
@@ -53,7 +58,7 @@ C******************************** CODE *********************************
       READ*,NW
       IF(NW.LT.1.OR.NW.GT.2)THEN
         WRITE(*,*)'NW must be 1 or 2 only! -- stopping program.'
-        STOP
+        error stop 1
       ENDIF
 
       IRECL = NW*ISYS()

@@ -3,10 +3,14 @@
       REAL CALCFRACPARA,F,X,TMOD(11)
       REAL OUTPUT1(6,11),OUTPUT2(6,11)
       DOUBLE PRECISION TEMP      
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
-      idiag=1
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
+
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
 
       F=0.25
       DO I=1,11

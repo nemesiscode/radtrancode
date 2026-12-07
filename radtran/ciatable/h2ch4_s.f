@@ -34,8 +34,9 @@ C
       COMMON/CHPART/Q1,WCH4(2),B01,D01,JRANG2
       DIMENSION FREQ(601),ABCOEF(601),ALFTOT(601)
       DIMENSION TT(2),SS(1)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       Y(X,A,B,C)=A*DEXP((C*X+B)*X)
 

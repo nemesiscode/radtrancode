@@ -333,8 +333,10 @@ C     Correlated-K variables
       REAL PRESSKTA(MAXK),TEMPKTA(MAXK),PIN,TIN,VIN
       INTEGER IRECK(10),NPK,NTK,ULOG
       PARAMETER (ULOG=17)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
 C------------------------------------------------------------------------------
 C     GASCON switches
       INCLUDE '../includes/gascom.f'
@@ -405,19 +407,19 @@ C     checking input parameters
         WRITE(*,1001)
 1001    FORMAT(' %too many layers for GENRAD')
         print*,'MAXLAY, NLAYER = ',MAXLAY,NLAYER
-        STOP
+        error stop 1
       END IF
       IF(NPATH.GT.MAXPAT)THEN
         WRITE(*,1002)
 1002    FORMAT(' %too many paths for GENRAD')
         print*,'MAXPAT,NPATH = ',MAXPAT,NPATH
-        STOP
+        error stop 1
       END IF
       IF(NGAS.GT.MAXGAS)THEN
         WRITE(*,1003)
 1003    FORMAT(' %too many gases for GENRAD')
         print*,'MAXGAS,NGAS = ',MAXGAS,NGAS
-        STOP
+        error stop 1
       END IF
 
       DO 53 IPATH=1,NPATH
@@ -425,7 +427,7 @@ C     checking input parameters
        WRITE(*,78)
 78     FORMAT(' %number of layers defined is inconsistent with arrays')
        print*,'IPATH,NLAYIN(IPATH),MAXINC = ',IPATH,NLAYIN(IPATH),MAXINC
-       STOP
+       error stop 1
 79     CONTINUE
        IF(IMOD(IPATH).EQ.8)GOTO 53
        DO 55 LAYER=1,NLAYIN(IPATH)
@@ -433,7 +435,7 @@ C     checking input parameters
         WRITE(*,73)
 73     FORMAT(' %attempt to include an undefined layer in path')
        print*,'LAYINC(LAYER,IPATH),NLAYER = ',LAYINC(LAYER,IPATH),NLAYER
-        STOP
+        error stop 1
 55     CONTINUE
 53    CONTINUE
 C------------------------------------------------------------------------------
@@ -586,7 +588,7 @@ C       Goody-Lorentz
 C       Godson-Lorentz
         WRITE(ULOG,*)'Godson-Lorentz model'
         PRINT*,'Godson-Lorentz model not ready'
-        STOP
+        error stop 1
        ELSE IF(ICONV.EQ.15)THEN
 C       Goody-Voigt
         WRITE(ULOG,*)'Goody-Voigt model'
@@ -594,7 +596,7 @@ C       Goody-Voigt
        ELSE
         PRINT*,'Band model undefined'
         print*,'ICONV = ',ICONV
-        STOP
+        error stop 1
        END IF
       ELSE
        BANDCALC=.FALSE.
@@ -865,7 +867,7 @@ C--------------------------------------------------
         WRITE(*,*)'MAXBIN = ',MAXBIN
         WRITE(*,11)
 11      FORMAT(' %too many bins - must recompile GENRAD')
-        STOP
+        error stop 1
       END IF
 
       IF(LINEDATA)THEN
@@ -892,7 +894,7 @@ C--------------------------------------------------
 
        IF(NCALC.GT.MAXBIN)THEN
         PRINT*,'NCALC > MAXBIN',NCALC,MAXBIN
-        STOP
+        error stop 1
        END IF
 
        DO 157 I=1,NCALC
@@ -951,7 +953,7 @@ C------------------------------------------------------------------------------
        IF(VFILT(1).GT.VBOT.OR.VFILT(NFILT).LT.VTOP)THEN
           WRITE(*,115)
 115       FORMAT(' %filter profile doesn"t cover computation range')
-       STOP
+       error stop 1
        END IF
        WRITE(*,111)
 111    FORMAT(' %fitting to filter profile')
@@ -1143,7 +1145,7 @@ C-----------------------------------------------------------------------------
 601     FORMAT(' dust x-sections don"t cover computational range')
         PRINT*,'VBOT, VSEC(1)    = ',VBOT,VSEC(1)
         PRINT*,'VTOP, VSEC(NSEC) = ',VTOP,VSEC(NSEC)
-        STOP
+        error stop 1
       END IF
 
       WRITE(*,602)
@@ -1591,12 +1593,12 @@ C      coefficients held in CONTIN
         IF(NCONT.GT.maxcon)THEN
          PRINT*,'Error in GENRADS. NCONT > maxcon'
          PRINT*,NCONT,maxcon
-         STOP
+         error stop 1
         ENDIF
         IF(LAYER.GT.maxscatlay)THEN
          PRINT*,'Error in GENRADS. LAYER > maxscatlay'
          PRINT*,LAYER,maxscatlay
-         STOP
+         error stop 1
         ENDIF
 
         IF(TAUSCAT(LAYER).EQ.0.)THEN
@@ -1756,7 +1758,7 @@ C       ************** NON OVERLAPPING LINES MODEL **************************
            PRINT*,'Approximation error, TRANTMP < 0. at layer',LAYER
            PRINT*,TRANTMP
            PRINT*,'Change .drv to a band model driver'
-           STOP
+           error stop 1
           END IF
 
           TAUTMP(LAYER) = TAUTMP(LAYER)-LOG(TRANTMP)
@@ -2164,7 +2166,7 @@ C      Correlated-K Look up Table
 C****************************************************************************
        ELSE
         PRINT*,'ICONV NOT DEFINED'
-        STOP
+        error stop 1
        END IF
 
 50    CONTINUE
@@ -2344,7 +2346,7 @@ C       model 15 Scattering.
 C       model 16. single scattering.
         WRITE(*,57)IMOD(IPATH),IPATH
 57      FORMAT(' %no current code for model',I3,' Path: ',I3)
-        STOP
+        error stop 1
        ELSE IF(IMOD(IPATH).EQ.17)THEN
 C       model 17. Disc-averaged spectral irradiance. i.e. W cm-2 (cm-1)-1. 
 C       To convert to radiance (i.e. W cm-2 sr-1 (cm-1)-1), the irradiance 
@@ -2410,7 +2412,7 @@ C       As model 18 but using Curtis-Godson
        ELSE
         WRITE(*,54)IMOD(IPATH),IPATH
 54      FORMAT(' %no code for model encountered',I3,' Path: ',I3)
-        STOP
+        error stop 1
        END IF
 
 61    CONTINUE

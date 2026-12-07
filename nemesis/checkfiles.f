@@ -15,13 +15,14 @@ C     *****************************************************************
       character*100 runname,buffer
       integer npro,nvmr,npro1,ncont
       logical gasgiant
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       if(my.gt.idim)then
        print*,'Error on checkfiles'
        print*,'my > idim', my,idim
-       stop
+       error stop 1
       endif
 
       call readrefhead(runname,npro,nvmr,gasgiant)
@@ -42,7 +43,7 @@ C      First skip header
        print*,'npro in aerosol.ref not the same as in runname.ref'
        print*,'npro in runname.ref = ',npro
        print*,'npro in aerosol.ref = ',npro1
-       stop
+       error stop 1
       endif
 
       call file(runname,runname,'xsc')
@@ -53,7 +54,7 @@ C      First skip header
       if(ncont1.ne.ncont)then
        print*,'Error on checkfiles'
        print*,'ncont in runname.xsc not the same as in aerosol.ref'
-       stop
+       error stop 1
       endif
 
       return

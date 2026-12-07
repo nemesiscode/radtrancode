@@ -82,9 +82,9 @@ C     Solar spectrum variables and flags
       character*100 solfile,solname
       logical solexist
       common/solardat/iread, iform, solradius, solwave, solrad,  solnpt
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C     ******************************************************
 
@@ -92,6 +92,10 @@ C     ******************************************************
 C     *******************************************************
 C     ****************   CODE *******************************
 C     *******************************************************
+
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
 
 C     Read in reference gas information data
       CALL RESERVEGAS
@@ -103,7 +107,7 @@ C     ------------ Scattering phase function initialisation -------------
       jradf=-1
       jloggf=-1
 
-      idiag=1
+      
 
 C     New compiler time
       CALL system_clock(count_rate=cr)
@@ -123,7 +127,7 @@ C     Make sure input files are OK
       CALL readrefhead(runname,npro,nvmr,gasgiant)
       if(npro.gt.maxpro)then
        print*,'Error in NemesisPT. npro > maxpro : ',npro,maxpro
-       stop
+       error stop 1
       endif
 
 
@@ -206,7 +210,7 @@ C      open previous raw retrieval file (copied to .pre)
        if(nspec+ioff-1.gt.nspecx)then
         print*,'.pre file does not contain enough'
         print*,'retrievals'
-        stop
+        error stop 1
        endif
       endif
 

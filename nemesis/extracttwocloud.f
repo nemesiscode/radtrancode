@@ -24,8 +24,9 @@ C     **************************************************************
       character*100 runname
       integer npro,nvmr
       logical gasgiant
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       call readrefhead(runname,npro,nvmr,gasgiant)
 

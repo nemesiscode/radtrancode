@@ -15,37 +15,37 @@ C     **************************************************************
       if (nlayer.gt.maxlay) then
                 write (*,*) ' CHECK_LIMITS: Too many layers'
                 write (*,*) ' Nlayer = ',nlayer,' maxlay = ',maxlay
-                stop
+                error stop 1
       endif
 
       if (npath.gt.maxpat) then
                 write (*,*) ' CHECK_LIMITS: Too many paths'
                 write (*,*) ' Npath = ',npath,' maxpat = ',maxpat
-                stop
+                error stop 1
       endif
 
       if (ngas.gt.maxgas) then
                 write (*,*) ' CHECK_LIMITS: Too many gases'
                 write (*,*) ' Ngas = ',ngas,' Maxgas = ',maxgas
-                stop
+                error stop 1
       endif
                 
       if (ncont.gt.maxcon) then
                 write (*,*) ' CHECK_LIMITS: Too many dust continua'
                 write (*,*) ' Ncont = ',ncont,' maxcon = ',maxcon
-                stop
+                error stop 1
       endif
 
       if (nsec.gt.maxsec) then
                 write (*,*) ' CHECK_LIMITS: Too many dust continua pts'
                 write (*,*) ' Nsec = ',nsec,' Maxsec = ',maxsec
-                stop
+                error stop 1
       endif
 
       if (ng.gt.maxg) then
                 write (*,*) ' CHECK_LIMITS: Too many g ordinates'
                 write (*,*) ' Ng = ',ng,' Maxg = ',maxg
-                stop
+                error stop 1
       endif
 
       if ((npk.gt.maxk).or.(abs(ntk).gt.maxk)) then
@@ -53,7 +53,7 @@ C     **************************************************************
      1                  ' tables'
                 write (*,*) ' Npk = ',npk,' Maxk = ',maxk
                 write (*,*) ' Ntk = ',ntk,' Maxk = ',maxk
-                stop
+                error stop 1
       endif
                 
       do Ipath = 1, npath
@@ -61,7 +61,7 @@ C     **************************************************************
                   write (*,*) ' CHECK_LIMITS: Nlayin exceeds maxinc'
                   write (*,*) ' Ipath = ', Ipath,' Nlayin = ',
      1                          nlayin(Ipath), ' maxinc = ', maxinc
-                  stop
+                  error stop 1
                 endif
                 do I = 1, nlayin(Ipath)
                         if (layinc(I,Ipath).gt.nlayer) then
@@ -71,7 +71,7 @@ C     **************************************************************
      1                                  ' Layer = ', I, ' Layinc = ',
      2                                  layinc(I,Ipath), ' Nlayer = ',
      3                                  nlayer
-                          stop
+                          error stop 1
                         endif
                 enddo
       enddo

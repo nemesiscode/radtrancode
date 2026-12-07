@@ -202,12 +202,12 @@ C
             KK=KK+1
           ELSE IF (IHIT.GT.1) THEN
             PRINT*, 'Improper permutation in LISTA - IHIT>1'
-            STOP
+            error stop 1
           ENDIF
 12      CONTINUE
         IF (KK.NE.(MA+1)) THEN
          PRINT*, 'Improper permutation in LISTA - KK.NE.(MA+1)'
-         STOP
+         error stop 1
         ENDIF
         ALAMDA=0.001
         CALL MRQCOFP1(X,Y,SIG,NDATA,A,MA,LISTA,MFIT,ALPHA,BETA,NCA,

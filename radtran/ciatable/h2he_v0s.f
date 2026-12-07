@@ -66,8 +66,9 @@ C
       COMMON /H2PARTB/ Q,WH2(2),B0,D0,JRANGE1,NORMAL
       COMMON /RESULT1/ NF
       common /result2/ FREQ(601),ABSCOEF(601)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       Y(X,A,B,C,D)=A*DEXP(B*X + C*X*X + D*X*X*X)
 C
@@ -409,7 +410,7 @@ C	write(3,10)  G0, G1, G2
 C     write (6,177) delt, tau10
 177   format(' Problem: one of the following is negative for K0, ',
      1  /,' delt, tau1:', 2e13.4)
-      stop 9955   
+      error stop 1
 	end
 
       FUNCTION BGAMA03(FNU,TAU5,TAU6,TEMP)

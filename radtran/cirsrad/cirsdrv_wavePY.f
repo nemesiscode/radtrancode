@@ -113,6 +113,10 @@ C     Solar spectrum variables and flags
       common/solardat/iread, iform, solradius, solwave, solrad,  solnpt
 
 
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
 
 C-----------------------------------------------------------------------
 C

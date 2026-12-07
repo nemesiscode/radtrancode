@@ -59,13 +59,13 @@ C     ------------------------------------------------------------------
       IF(NCONT.GT.MAXCON)THEN
        PRINT*,'ODPATH: NCONT > MAXCON'
        PRINT*,NCONT,MAXCON
-       STOP
+       error stop 1
       ENDIF
 
       IF(NPRO.GT.MAXPRO)THEN
        PRINT*,'ODPATH: NPRO > MAXPRO'
        PRINT*,NPRO,MAXPRO
-       STOP
+       error stop 1
       ENDIF
 
       S = 0.0

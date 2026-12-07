@@ -122,8 +122,9 @@ C     Set measurement vector and source vector lengths here.
       double precision dd(mx,my),aa(mx,mx)
 
       real phi,ophi,chisq,xchi,oxchi
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C     **************************** CODE ********************************
 
@@ -184,7 +185,7 @@ C     Calculate inverse of sa.
 C       print*,'Setting to simple diagonal matrix'
        print*,'Aborting...'
        print*,'***********************************'
-       stop
+       error stop 1
       endif
 
 
@@ -219,7 +220,7 @@ C     Load state vector with a priori
         if(xdiff.gt.lat_tolerance)then
           print*,'CoreretMCS: Aborting - latitudes inconsistent'
           print*,xlatx,xlat
-          stop
+          error stop 1
         endif
           
         do ivarx=1,nvarx
@@ -232,7 +233,7 @@ C     Load state vector with a priori
             print*,'retrieval'
             print*,'ivar,varident : ',ivar,(varident(ivar,j),j=1,3)
             print*,'ivarx,varidentx : ',ivarx,(varidentx(ivar,j),j=1,3)
-            stop
+            error stop 1
            endif
           endif
          enddo
@@ -285,7 +286,7 @@ C      Place holder, setting viewing parameters to default.
        else
 
         print*,'CoreretMCS: iscat not defined : ',iscat
-        stop
+        error stop 1
 
        endif
 
@@ -332,7 +333,7 @@ C      Calculate inverse of se
         print*,'CoreretMCS, se does not invert cleanly'
         print*,'Aborting...'
         print*,'***********************************'
-        stop
+        error stop 1
        endif
 
       endif
@@ -366,7 +367,7 @@ C       enddo
 
       else
        print*,'CoreretMCS: iscat not covered : ',iscat
-       stop
+       error stop 1
       endif
 
       if(idiag.gt.0)print*,'Calling calc_gain_matrix'
@@ -447,7 +448,7 @@ C        Check to see if log numbers have gone out of range
            alambda = alambda*10.0               ! increase Marquardt brake
            if(alambda.gt.1e30)then
             print*,'Death spiral - stopping'
-            stop
+            error stop 1
            endif
            goto 145
           endif
@@ -488,7 +489,7 @@ C       temporary kernel matrix kk1. Does it improve the fit?
 
          print*,'option iscat<>0,2 not covered by NemesisMCS'
          print*,'aborting'
-         stop
+         error stop 1
 
         endif
 

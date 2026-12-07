@@ -272,8 +272,10 @@ C       Solar reference spectrum common block
      1 H2ABUND,IRAMAN,KWT
 	PARAMETER	(tsun=5900.,theta0=4.65241e-3, pi=3.141593,
      1			error=5.e-5,LUNIS=61,infr=62,infrt=63) 
-        integer idiag,iquiet
-        common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
 C-----------------------------------------------------------------------
 C
 C	Check input parameters for possible problems.
@@ -295,19 +297,20 @@ C-----------------------------------------------------------------------
         ENDIF
       
         print*,'RAMAN, SROMPOL = ',RAMAN,SROMPOL
+        if(idiag.gt.0) print*, 'cirsrad_wave starting checks...'
 
 C       If RAMAN, set up and initialise source function array.
         IF(RAMAN)THEN
-         VRAM0=0.2
-         VRAMST=0.001
-         NRAMAN=601
-         DO I=1,NRAMAN
-          DO J=1,MAXSCATLAY
-           JRAMAN(I,J)=0.0
-          ENDDO
-         ENDDO
+                VRAM0=0.2
+                VRAMST=0.001
+                NRAMAN=601
+                DO I=1,NRAMAN
+                        DO J=1,MAXSCATLAY
+                                JRAMAN(I,J)=0.0
+                        ENDDO
+                ENDDO
         ENDIF
-
+        
 	if (nwave.gt.maxbin) then
 		write (*,*) ' CIRSRAD_WAVE: Too many bins'
 		write (*,*) ' NWave = ',nwave,' Maxbin = ',maxbin
@@ -390,7 +393,7 @@ C       If RAMAN, set up and initialise source function array.
 			endif
 		enddo
 	enddo
-
+        if(idiag.gt.0)write(*,*) 'cirsrad_wave checks completed'
 
 C-----------------------------------------------------------------------
 C
@@ -643,7 +646,7 @@ C         if(imod(ipath).eq.24)inetflux=1
          if(ngF.ne.ng)then
           print*,'Error in cirsrad_wave: ngf <> ng'
           print*,ngf,ng
-          stop
+          error stop 1
          endif
 
          if(idiag.gt.0)print*,nwaveF
@@ -1567,7 +1570,7 @@ C                        if(I.EQ.1)print*,'corkout',corkout(Ipath,Ig)
 
                           if(isnan(sumpol))then
                            print*,'Error in sromovsky polarisation'
-                           stop
+                           error stop 1
                           endif
                          enddo
                          
@@ -1592,7 +1595,7 @@ C                        print*,'lowbc,galb1',lowbc,galb1
 
 			if(FLAGC.NE.1)THEN
                          print*,'Need to define a fractional cloud'
-                         stop
+                         error stop 1
                         endif
 
 		  	call scloud12wavex(rad1, sol_ang, emiss_ang, aphi, 
@@ -1669,7 +1672,7 @@ C                  sums everything anyway.
                           sumpol=sumpol+x2*dpol
                           if(isnan(sumpol))then
                            print*,'Error in sromovsky polarisation'
-                           stop
+                           error stop 1
                           endif
                          enddo
                          drad=sumpol*solar/3.1415927
@@ -1730,7 +1733,7 @@ C     & tauclx(2,25),icloudx(1,25),icloudx(2,25),fcoverx(25)
                           sumpol=sumpol+x2*dpol
                           if(isnan(sumpol))then
                            print*,'Error in sromovsky polarisation'
-                           stop
+                           error stop 1
                           endif
                          enddo
                          drad=sumpol*solar/3.1415927
@@ -1853,7 +1856,7 @@ C               Hemispherical integration (See Houghton, 1986, p13)
                     print*,'Error in cirsrad_wave, layer properties'
 		    print*,'should calculated at zero emission'
    		    print*,'angle.'
-                    stop
+                    error stop 1
                    endif
                    taus(layinc(J,npath))=tautmp(layinc(J,npath)) *
      &			scale(J,npath)*5./3.

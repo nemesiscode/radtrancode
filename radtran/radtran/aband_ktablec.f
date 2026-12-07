@@ -32,8 +32,9 @@ C     ***************************************************************
       CHARACTER*100 IPFILE,OPFILE1,OPFILE2,GFILE
       CHARACTER*20 HEAD
       CHARACTER*10 BUFFER
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 c ------------------------------------------------------
 c Added by SPH. New variables, please put in a more 
@@ -50,7 +51,11 @@ c ------------------------------------------------------
      1          0.147762, 0.134633, 0.109543, 0.074726, 0.033336/
 
 
-      idiag=1
+      
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
       CALL PROMPT('Enter name of input band file : ')
       READ(5,1)IPFILE
 1     FORMAT(A)
@@ -268,7 +273,7 @@ C      READ*,ALAMBDA
        IF(ISHAPE.NE.ISHAPE1)THEN
         PRINT*,'ISHAPE <> ISHAPE1'
         PRINT*,ISHAPE,ISHAPE1
-        STOP
+        error stop 1
        ENDIF
        DO I=1,NBIN
         READ(12,*)WCEN(I)
@@ -376,7 +381,7 @@ c ---------------------------------------------------------------------
          print*,WCEN(IBIN),NFILBIN
          IF (NFILBIN.GT.MBIN) THEN
             PRINT*,'***Error: NFILBIN > MBIN',NFILBIN, MBIN
-            STOP
+            error stop 1
          ENDIF
          DO J=1,NFILBIN
             READ(12,*)WFIL(J),TFIL(J)
@@ -503,7 +508,7 @@ C      Required table is in wavenumbers
         X2 = 1E4/W1
        ELSE
         PRINT*,'TRANSLATE: KWAVE NOT DEFINED',KWAVE
-        STOP
+        error stop 1
        ENDIF
 
       ELSEIF(IWAVE.EQ.1)THEN
@@ -516,12 +521,12 @@ C      Required table is in wavelength (microns)
         X2 = W2
        ELSE 
         PRINT*,'TRANSLATE: KWAVE NOT DEFINED',KWAVE
-        STOP
+        error stop 1
        ENDIF
 
       ELSE
        PRINT*,'TRANSLATE: IWAVE NOT DEFINED',IWAVE
-       STOP
+       error stop 1
       ENDIF
         
       RETURN

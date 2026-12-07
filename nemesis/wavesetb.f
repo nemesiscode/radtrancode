@@ -33,8 +33,10 @@ C     ******************************************************************
       real fil(1000)
       logical flag,wasp
       character*100 runname
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
+
 C     *******************************************************************
 
 C     Set wasp=.true. to enable hybrid k-tables for wasp-43b analysis
@@ -62,7 +64,7 @@ C     just set the calculation wavelengths to be the convolution wavelengths
         if(vkstep.eq.0) then
          print*,'Cannot use k-tables with vkstep=0 in '
          print*,'conjunction with .fil files'
-         stop
+         error stop 1
         endif
         call file(runname,runname,'fil')
         if(idiag.gt.0)print*,'Reading filter file : ',runname
@@ -73,7 +75,7 @@ C     just set the calculation wavelengths to be the convolution wavelengths
           print*,'Number of channels in filter file not the same as'
           print*,'number of channels is spectral measurement file'
           print*,'nconv1,nconv : ',nconv1,nconv
-          stop
+          error stop 1
          endif
          do 442 k=1,nconv1
           read(12,*)vcentral
@@ -82,7 +84,7 @@ C     just set the calculation wavelengths to be the convolution wavelengths
           if(nsub.gt.1000)then
            print*,'Error in wavesetb: vfil array not big enough'
            print*,nsub
-           stop
+           error stop 1
           endif
           do j=1,nsub
            read(12,*)vfil(j),fil(j)
@@ -153,7 +155,7 @@ C      hybrid k-tables for WASP-43b tests
           print*,'Number of channels in filter file not the same as'
           print*,'number of channels is spectral measurement file'
           print*,'nconv1,nconv : ',nconv1,nconv
-          stop
+          error stop 1
          endif
          do 543 k=1,nconv1
           read(12,*)vcentral
@@ -162,7 +164,7 @@ C      hybrid k-tables for WASP-43b tests
           if(nsub.gt.1000)then
            print*,'Error in wavesetb: vfil array not big enough'
            print*,nsub
-           stop
+           error stop 1
           endif
           do j=1,nsub
            read(12,*)vfil(j),fil(j)
@@ -208,7 +210,7 @@ C     Now weed out repeated wavelengths
           print*,'Overflow in wavesetb.f'
           print*,'ico > mwave',ico,mwave
           print*,save(i)
-          stop
+          error stop 1
          endif
          vwave(ico)=save(i)
          if(idiag.gt.0)print*,'ico,vwave',ico,vwave(ico)

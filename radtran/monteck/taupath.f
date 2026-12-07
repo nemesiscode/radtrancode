@@ -65,13 +65,13 @@ C     ------------------------------------------------------------------
       IF(NCONT.GT.MAXCON)THEN
        PRINT*,'TAUPATH: NCONT > MAXCON'
        PRINT*,NCONT,MAXCON
-       STOP
+       error stop 1
       ENDIF
 
       IF(NPRO.GT.MAXPRO)THEN
        PRINT*,'TAUPATH: NPRO > MAXPRO'
        PRINT*,NPRO,MAXPRO
-       STOP
+       error stop 1
       ENDIF
 
 

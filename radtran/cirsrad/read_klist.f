@@ -71,8 +71,9 @@ C DELK: Wavenumber step of evaluation points.
       LOGICAL xnorm
       COMMON /interpk/ lun,ireck,xmink,delk,frack,pk,npk,tk,t2k,ntk,
      2 ngk,delvk,fwhmk,g_ord,delg,kout,dkoutdt
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C********************************* CODE ********************************
 
@@ -132,7 +133,7 @@ C        WRITE(*,1035)KTAFIL(i)
            print*,npoint,mpoint
            print*,'Use smaller k-tables or modify MPOINT in arrdef.f'
            print*,'and recompile everything'
-           stop
+           error stop 1
           endif
           npk = np(i)
           ntk = nt(i)
@@ -155,7 +156,7 @@ C          print*,'read_klist : ngk = ',ngk
             WRITE(*,*)' ngk = ',ngk,' ng(i) = ',ng(i)
             WRITE(*,*)' fwhmk = ',fwhmk,' fwhm(i) = ',fwhm1(i)
             WRITE(*,*)' delvk = ',delvk,' delx(i) = ',delx(i)
-            STOP
+            error stop 1
           ENDIF
 
           IF(delx(i).le.0)THEN
@@ -170,7 +171,7 @@ C          print*,'read_klist : ngk = ',ngk
             IF(dx.gt.MAXDX)THEN
              WRITE(*,*)'Error in READ_KLIST: wave centres dont match'
              WRITE(*,*)J,VCEN(J),XCENK(J)
-             STOP
+             error stop 1
             ENDIF
            ENDDO
           ENDIF
@@ -195,7 +196,7 @@ C          print*,'read_klist : ngk = ',ngk
             WRITE(*,*)' pmax = ',pmax,' pk(npk) = ',pk(npk)
             WRITE(*,*)' tmin = ',tmin,' ta1 = ',ta1
             WRITE(*,*)' tmax = ',tmax,' ta2 = ',ta2
-            STOP
+            error stop 1
           ENDIF
 
         ENDIF
@@ -213,7 +214,7 @@ C      print*,'test'
         WRITE(*,*)' Stopping program.'
         WRITE(*,*)' '
         WRITE(*,*)' ngk = ',ngk,' maxg = ',maxg
-        STOP
+        error stop 1
       ENDIF
 
       IF ((npk.GT.maxk).OR.(abs(ntk).GT.maxk)) THEN
@@ -222,7 +223,7 @@ C      print*,'test'
         WRITE(*,*)' '
         WRITE(*,*)' maxk = ',maxk
         WRITE(*,*)' np = ',np,' nt = ',nt
-        STOP
+        error stop 1
       ENDIF
 
 C-----------------------------------------------------------------------
@@ -314,7 +315,7 @@ C              print*,irec(j),npk,ntk,ngk
               IF(imatch.eq.0)THEN
                   print*,'Warning - read_klist. Match not found'
                   print*,'For wavelength : ',k,vwave(k)
-                  stop
+                  error stop 1
               ENDIF
 
               IF(DELX(J).LT.0.AND.MAXDX1.GT.MAXDX.and.idiag.gt.0)THEN

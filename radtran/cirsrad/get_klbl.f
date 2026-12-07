@@ -36,8 +36,9 @@ C       bins, paths, etc.)
 
 	COMMON /INTERPKLBL/LUN,IREC0,VMIN,DELV,NPOINT,P,NP,T,
      1   T2,NT,KOUT,DKOUTDT
-        integer idiag,iquiet
-        common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C-----------------------------------------------------------------------
 
@@ -89,7 +90,7 @@ C					          things up between platforms
          if(NTAB.gt.MTAB)then
            print*,'Error in get_kg, NTAB>MTAB'
            print*,NTAB,MTAB
-           stop
+           error stop 1
          endif
 
          KTEST=0
@@ -233,7 +234,7 @@ C          Check if this should all be +1 (I think OK)
            IF(NTEST)THEN
             KOUT(LAYER,IGAS)=1e-37
             PRINT*,'Warning, NAN returned by get_klbl.f for gas',igas
-            stop
+            error stop 1
            ENDIF
 
 1050     CONTINUE

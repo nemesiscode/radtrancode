@@ -14,8 +14,9 @@ C     ****************************************************************
       real vcen(MAXBIN)
       real vmin,delv,fwhm,press(MAXK),temp(MAXK)
       real vkstart,vkend,vkstep,temp2(MAXK,MAXK)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       call file(runname,runname,'lls')
 1     format(a200)

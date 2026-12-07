@@ -23,8 +23,9 @@ C***********************************************************************
       CHARACTER*128 tname,arcfile,radrepo
       CHARACTER aname*(*)
       LOGICAL skip,fexist
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       skip = .TRUE.
 
@@ -52,8 +53,8 @@ c       location of the NEMESIS repository
 
 c       Setting `evlen=0` copies the whole environment variable
         evlen=0
-        CALL GET_ENVIRONMENT_VARIABLE("RADREPO", radrepo, evlen,        &
-     &evstatus, .TRUE.)
+        CALL GET_ENVIRONMENT_VARIABLE("RADREPO", radrepo, evlen,
+     & evstatus, .TRUE.)
 
 c       IF `evstatus` is zero then everything worked, otherwise
 c       something went wrong

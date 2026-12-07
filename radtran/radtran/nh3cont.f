@@ -24,8 +24,9 @@ C-----------------------------------------------------------------------
         real  sum1,sum2,wf,dx,x
         character*100 aname,buffer
         common /ammonia/ nread,table
-        integer idiag,iquiet
-        common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
         if(nread.ne.-999)then
          aname = 'lutzowen.dat'

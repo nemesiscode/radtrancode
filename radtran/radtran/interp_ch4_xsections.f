@@ -26,8 +26,9 @@ C     These papameters define the contents of the x section file
       parameter (offset=9)
       real wch4x(nwave),kch4x(nwave,ntemps),tempch4x(ntemps)
       common /ch4xtable/wch4x,tempch4x,kch4x      
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       ipfile = 'uvXsect_CH4_ChenWu_2004.dat'
 

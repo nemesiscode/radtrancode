@@ -147,7 +147,7 @@ C       Find record number of next gas entry
 
 115   FORMAT(A,F10.6)
 
-      STOP
+      error stop 1
 
 99    CONTINUE
       WRITE(*,*)'I/O error'

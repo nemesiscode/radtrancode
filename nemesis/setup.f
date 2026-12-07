@@ -44,8 +44,9 @@ C     ******************************************************************
       character*100 runname,setfile
       character*80 buffer
       logical gasgiant
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       lun=73
 

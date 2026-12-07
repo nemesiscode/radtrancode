@@ -37,11 +37,16 @@ C MAXOUT the maximum number of output points
 
       CHARACTER*100 KTAFIL,OPFILE1,OPFILE2,OUTFIL
       CHARACTER*1 ANS
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C******************************** CODE *********************************
-      idiag=1
+      
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
 
       CALL PROMPT('Enter input filename : ')
       READ(5,23)OPFILE1

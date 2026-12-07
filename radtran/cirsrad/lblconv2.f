@@ -89,7 +89,7 @@ C          print*,'v1,v2,i1,i2',V1,V2,I1,I2
            PRINT*,'covered by lbltables'
            print*,'First',NWAVE,VWAVE(1),VWAVE(NWAVE),I1,I2
            print*,J,VCONV(J),V1,V2
-           STOP         
+           error stop 1
           ENDIF 
 
           YOUT(J)=0.
@@ -185,7 +185,7 @@ C            Find relevant points in tabulated files.
               PRINT*,'Error in lblconv2 - wavelength/wavenumber not'
               PRINT*,'covered by lbltables'
               PRINT*,'Second',NWAVE,VWAVE(1),VWAVE(NWAVE),I1,I2
-              STOP         
+              error stop 1
              ENDIF 
 
              YOUT(J)=0.

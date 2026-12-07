@@ -109,9 +109,9 @@ C     **************************************************************
       real cellength,cellpress,celltemp,cellvmr(maxgas)
       common/celldat/icread,cellngas,cellid,celliso,cellvmr,cellength,
      1  cellpress,celltemp
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       if(idiag.gt.0)print*,'forwardnoglbl called'
       if(idiag.gt.0)print*,'lin = ',lin
@@ -321,7 +321,7 @@ C         Unless an SCR calculation, first path is assumed to be thermal emissio
               enddo
               if(iconv.lt.0)then
                print*,'Error in forwardnoglbl iconv < 0'
-               stop
+               error stop 1
               endif
               ioff1=nconv1*(ipath-1)+iconv
               ytmp(ioff+j)=calcout(ioff1)
@@ -349,7 +349,7 @@ C         Unless an SCR calculation, first path is assumed to be thermal emissio
               enddo
               if(iconv.lt.0)then
                print*,'Error in forwardnoglbl iconv < 0'
-               stop
+               error stop 1
               endif
               ipath=4
               ioff1=nconv1*(ipath-1)+iconv

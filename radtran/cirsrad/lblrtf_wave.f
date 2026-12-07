@@ -153,7 +153,7 @@ c       if such a file exists then read in the data
           read(13,*)ninst
           if (ninst.gt.minst) then
             print*,'ERROR: lblrtf_wave: ninst .gt. minst'
-            stop
+            error stop 1
           endif
           do i=1,ninst
             read(13,*)vinst(i),finst(i)
@@ -221,12 +221,12 @@ C        print*,'CALCTEMPPARAM called OK'
         IF(NCONV.GT.MCONV)THEN
          PRINT*,'Error in lblrtfwave, NCONV > MCONV'
          PRINT*,NCONV,MCONV
-         STOP
+         error stop 1
         ENDIF
 
         IF (NOUT.GT.MAXOUT3) THEN
                 PRINT*,'NOUT > MAXOUT3',NOUT,MAXOUT3
-                STOP
+                error stop 1
         ENDIF
 
         fscatter= .false.

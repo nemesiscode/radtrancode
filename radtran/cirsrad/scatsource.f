@@ -26,8 +26,9 @@ c      integer maxlay
       parameter(dtr = 3.1415927/180.0)
       double precision mu(maxmu),wt(maxmu)
       logical limbflag
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C      if(idiag.gt.0)print*,nlays,nmu
 C      print*,(wt(i),i=1,nmu)

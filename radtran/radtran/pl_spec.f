@@ -43,10 +43,15 @@ C-----------------------------------------------------------------------------
       INTEGER RPATH(10),APATH(10)
       REAL ALBEDO(10),PI,THETA0,SOLZEN(10)
       PARAMETER(PI=3.1415927,THETA0=0.5*9.30483E-03)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
-      idiag=1
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
+      
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
 
       ABSORB=.FALSE.
       BRTEMP=.FALSE.
@@ -99,7 +104,7 @@ C-----------------------------------------------------
         WRITE(*,*)'NPOINT',NPOINT,'MAXPT',MAXPT
         WRITE(*,301)
 301     FORMAT('Pl_spec: NPOINT > MAXPT. Abort')
-        STOP
+        error stop 1
       END IF
 
 C      Debugging lines
@@ -436,7 +441,7 @@ C        ------------------------------------------------------------------
         END IF
 
        ELSE IF(Q.EQ.'Q')THEN
-        STOP
+        error stop 1
        END IF
       GOTO 10
 C---------------------------------------------------
@@ -867,7 +872,7 @@ C		WRITE(12,323)X(I),Y(I)
 	WRITE(*,*)' '
 	WRITE(*,*)'***************** Pl_spec Complete *****************'
 
-        STOP
+        error stop 1
 
         END
 

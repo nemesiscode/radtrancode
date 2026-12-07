@@ -97,8 +97,9 @@ C PROFFILE: Atmospheric profile filename.
 C AEROFILE: Dust/Aerosol profile filename.
 
       LOGICAL OK,DEF,BIT,REFL
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C********************************* CODE ********************************
 
@@ -259,7 +260,7 @@ C Skipping blank lines
         WRITE(*,*)' Stopping program.'
         WRITE(*,*)' '
         WRITE(*,*)' Unknown keyword: ',text(1:40)
-        STOP
+        error stop 1
       ENDIF
       GOTO 2
 
@@ -392,7 +393,7 @@ C cell paths
         if(iquiet.eq.0)CALL WRLBLD
       ELSE
         WRITE(*,*)' SUBPATH.f :: no driver file (.drv) written.'
-        STOP
+        error stop 1
       ENDIF
 
       CLOSE(UNIT=2)

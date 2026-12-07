@@ -64,9 +64,9 @@ C     Solar spectrum variables and flags
       character*100 solfile,solname
       logical solexist
       common/solardat/iread, iform, solradius, solwave, solrad,  solnpt
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C-----------------------------------------------------------------------
 C
@@ -76,7 +76,10 @@ C-----------------------------------------------------------------------
       jradf=-1
       jloggf=-1
 
-      idiag=1
+
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
 
 C     Read in gas information
       CALL RESERVEGAS

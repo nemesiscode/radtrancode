@@ -63,8 +63,10 @@ C     DTDS = DT/DS = the dust optical depth per km
       INTEGER I,J,K,k1,L,LAYINT
       REAL HEIGHT,VMR1,X,DELS,stmp,XICNOW(MAXCON),XIFC(MAXCON,MAXPAT)
       REAL XMOLWT,CALCMOLWT,XVMR(MAXGAS)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
 C--------------------------------------------------------------
 C
 C     setting defaults for the layer parameters defined in laycom.f
@@ -104,7 +106,7 @@ C     looking for keywords in file
         READ(TEXT(7:),*)LAYTYP
        ELSE
         CALL WTEXT('invalid layer keyword')
-        STOP
+        error stop 1
         END IF
       GOTO 2
 3     CONTINUE
@@ -117,7 +119,7 @@ C
 
       IF(NLAY.GT.MAXLAY)THEN
        PRINT*,'Error in layer.f NLAY > MAXLAY',NLAY,MAXLAY
-       STOP
+       error stop 1
       ENDIF
       IF(NLAY.GT.NPRO.AND.IDIAG.GT.0)THEN
        PRINT*,'WARNING: layer.f: NLAY > NPRO',NLAY,NPRO
@@ -183,7 +185,7 @@ C        Overwrite NLAY
          IF(NLAY.LT.1)THEN
           print*,'Error in height.lay - NLAY not defined'
           print*,'Did you forget to include a header line?'
-          stop
+          error stop 1
          ENDIF
          DO 106 I=1,NLAY
           READ(12,*)PNOW
@@ -212,7 +214,7 @@ C        Overwrite NLAY
          IF(NLAY.LT.1)THEN
           print*,'Error in height.lay - NLAY not defined'
           print*,'Did you forget to include a header line?'
-          stop
+          error stop 1
          ENDIF
          DO 107 I=1,NLAY
           READ(12,*)BASEH(I)
@@ -221,7 +223,7 @@ C        Overwrite NLAY
        ELSE
         WRITE(*,102)
 102     FORMAT(' no code for tangent layer type')
-        STOP
+        error stop 1
       END IF
       DO 200 I=1,NLAY-1
       DELH(I)=BASEH(I+1)-BASEH(I)
@@ -384,7 +386,7 @@ C       calculating the number of molecules per km per cm2
         TOTAM(I)=TOTAM(I)*DELS/3.
        ELSE
         CALL WTEXT('unidentified layer integration type LAYINT')
-        STOP
+        error stop 1
         END IF
 
 
@@ -433,7 +435,7 @@ C     Now check that layer properties are realistic
        PRINT*,' '
        PRINT*,'Aborting...'
        PRINT*,'***************************************'
-       STOP
+       error stop 1
       ENDIF
 110   CONTINUE
       

@@ -25,9 +25,10 @@ C     ****************************************************************
       real sclk,p_lat,p_lon,p_rad,p_alt,sc_rad,p_sol_ang,p_time
       real p_rot,p_latnad,p_lonnad,p_radnad,p_altnad,sc_radnad
       real p_gssep 
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
-   
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
+
       read(linfo,*) iblock,sclk,ilimb,p_lat,p_lon,p_rad,p_alt,
      1  sc_rad,p_sol_ang,p_time,p_rot,inad,p_latnad,p_lonnad,
      2  p_radnad,p_altnad,sc_radnad,p_gssep

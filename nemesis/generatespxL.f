@@ -77,8 +77,9 @@ C     ********** Scattering variables **********************
       CHARACTER*100 ANAME
       REAL DNU
       INTEGER IPARA
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C     ******************************************************
 
@@ -87,7 +88,9 @@ C     *******************************************************
 C     ****************   CODE *******************************
 C     *******************************************************
 
-      idiag=1
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
 
 C     Read in reference gas information data
       CALL RESERVEGAS
@@ -115,7 +118,7 @@ C     Make sure input files are OK
       CALL readrefhead(runname,npro,nvmr,gasgiant)
       if(npro.gt.maxpro)then
        print*,'Error in Nemesis. npro > maxpro : ',npro,maxpro
-       stop
+       error stop 1
       endif
 
       CALL file(runname,runname,'inp')
@@ -175,7 +178,7 @@ C     if present.
          if(iform.eq.1)then
           print*,'Error in Nemesis. Flux-ratio calculation defined'
           print*,'but no solar file exists'
-          stop
+          error stop 1
          endif
       endif
 
@@ -195,7 +198,7 @@ C      open previous raw retrieval file (copied to .pre)
        if(nspec.gt.nspecx)then
         print*,'.pre file does not contain enough'
         print*,'retrievals'
-        stop
+        error stop 1
        endif
       endif
 
@@ -386,7 +389,7 @@ C     Add forward errors to measurement covariances
 
       else
        print*,'Scattering calculations not allowed in GeneratespxL'
-       stop
+       error stop 1
       endif
 
       call writenextspavX(lout,iform,idum,woff,xlat,xlon,ngeom,nav,

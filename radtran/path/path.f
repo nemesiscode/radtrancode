@@ -95,12 +95,15 @@ C     miscellaneous variables used in main code
       CHARACTER*100 IPFILA,NMFILE
       CHARACTER*80 TEXT,TEXT1
       LOGICAL ASKYN,OK,DEF,BIT,REFL
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C--------------------------------------------------------------
 C
-      idiag=1
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
 
 C     initialise flags
       INTERV=.FALSE.
@@ -394,6 +397,6 @@ C       this is useful for running lbl in background under Unix
 	CALL WTEXT('no driver file written')
       END IF
 
-      STOP
+      error stop 1
 
       END

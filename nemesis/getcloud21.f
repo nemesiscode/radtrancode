@@ -30,8 +30,9 @@ C     **************************************************************
       INTEGER NVAR,VARIDENT(MVAR,3),IVAR,NXTEMP,NP,NPVAR,NPRO
       INTEGER ICLOUD,J
       REAL VARPARAM(MVAR,MPARAM),XDEEP,HKNEE,XFSH,REFRADIUS
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       NXTEMP=0
       XDEEP=-1.0

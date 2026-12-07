@@ -18,8 +18,9 @@ C     **************************************************************
       implicit none
       integer ivar,imod,iflag,ip
       real vpar1
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       iflag=0
 

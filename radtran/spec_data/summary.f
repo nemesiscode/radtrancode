@@ -128,5 +128,5 @@ C--------------------------------------------------------------
       WRITE(3,201)
       WRITE(*,206)
 206   FORMAT(' output written to summary.out')
-      STOP
+      error stop 1
       END

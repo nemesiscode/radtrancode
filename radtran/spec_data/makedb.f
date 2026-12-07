@@ -296,10 +296,10 @@ C
       WRITE(2,135)DBRECL
 135   FORMAT(1X,I10,26X,'  record length of data base')
 C
-      STOP
+      error stop 1
 C-------------------------
 C     error traps
 900   WRITE(*,901)
 901   FORMAT(' unable to open original database file')
-      STOP
+      error stop 1
       END

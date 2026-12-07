@@ -68,8 +68,9 @@ C General parameters ...
       REAL GG,SUM
       REAL DEL_G(NGMAX)
       PARAMETER (XMINK=-35.0)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C******************************** CODE *********************************
 

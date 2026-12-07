@@ -93,9 +93,9 @@ C     ***********************************************************************
       real v1(max_wave),k1(max_wave),vm1,n1(max_wave)
       real nreal(max_wave),minlam
       real srefind(max_wave,2),parm(3),rs(3)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 1     FORMAT(A)
 

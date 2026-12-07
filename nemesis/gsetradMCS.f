@@ -69,8 +69,9 @@ C     ************************************************************************
       integer nvarx,varidentx(mvar,3)
       real varparamx(mvar,mparam)
       logical gasgiant
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       if(idiag.gt.0)print*,'gsetradMCS, lin = ',lin
 1     format(a)

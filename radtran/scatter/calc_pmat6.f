@@ -12,8 +12,9 @@ C ***********************************************************************
      2 PPLPL(MAXMU,MAXMU), PPLMI(MAXMU,MAXMU), CONS8(MAXSCATPAR)
       REAL*8 PTPL(MAXCON,MAXF,MAXMU,MAXMU),PTMI(MAXCON,MAXF,MAXMU,MAXMU)
       REAL*4 VWAVE
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C     Common block PSHARE to store all the fourier components
       COMMON/PSHARE/ PTPL,PTMI

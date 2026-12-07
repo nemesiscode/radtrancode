@@ -14,8 +14,9 @@ C calculating atmospheric paths (e.g. NPATH and IMOD).
       integer i,j,icheck
       real sum
       character*100 runname,ipfile
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       call file(runname,ipfile,'prf')
       call rdmod(ipfile)

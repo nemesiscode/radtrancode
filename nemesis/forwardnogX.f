@@ -125,8 +125,10 @@ C     **************************************************************
       real cellength,cellpress,celltemp,cellvmr(maxgas)
       common/celldat/icread,cellngas,cellid,celliso,cellvmr,cellength,
      1  cellpress,celltemp
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
+
       common/mieflag/NUMFLAG
 
 
@@ -172,7 +174,7 @@ C      if(idiag.gt.0)print*,(xn(i),i=1,nx)
 
       if(iform.eq.2) then
        print*,'forwardnogx.f cannot be used to calculate A_plan/A_star'
-       stop
+       error stop 1
       endif
 
       do i=1,nx
@@ -272,7 +274,7 @@ C     &     sol_ang,emiss_ang,aphi
           if(nav(igeom).ne.2)then
            print*,'Error in forwardavfovX'
            print*,'Model 102 only suitable for NAV=2'
-           stop
+           error stop 1
           endif
 
           if(iav.eq.1)then
@@ -317,7 +319,8 @@ C            endif
             xn(ix)=xn(ix)+dx
           endif
 
-          if(idiag.gt.0)print*,'ix,xref,dx,xn(ix)',ix,xref,dx,xn(ix)
+          if(idiag.gt.0)print*,'ix,ix1,xref,dx,xn(ix1)',
+     &        ix,ix1,xref,dx,xn(ix1)
           if(jsurf.gt.0)then
            tsurf = xn(jsurf)
           endif
@@ -430,7 +433,7 @@ C         Unless an SCR calculation, first path is assumed to be thermal emissio
              enddo
              if(iconv.lt.0)then
               print*,'Error in forwardnogX iconv < 0'
-              stop
+              error stop 1
              endif
              ioff1 = ipath + (iconv-1)*npath
              ytmp(ioff+j)=calcout(ioff1)
@@ -503,7 +506,7 @@ C           print*,'Oh'
              enddo
              if(iconv.lt.0)then
               print*,'Error in forwardnogX iconv < 0'
-              stop
+              error stop 1
              endif
              ipath=4
              ioff1 = ipath + (iconv-1)*npath

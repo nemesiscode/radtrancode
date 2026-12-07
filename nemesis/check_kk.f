@@ -35,8 +35,9 @@ C     Set measurement vector and source vector lengths here.
       real sa(mx,mx),saf(mx,mx),xk
       integer i,j,nx,ny,nxf,ix,nset(mx)
       logical ltest
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       if(idiag.gt.0)print*,'Check_kk, requested nx = ',nx
       ix=0

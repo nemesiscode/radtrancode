@@ -79,10 +79,9 @@ C General parameters ...
       REAL GG,SUM
       REAL DEL_G(NGMAX)
       PARAMETER (XMINK=-35.0)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
-      idiag = 0
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       IF(idiag.GT.0) WRITE(*,*)'--- ENTER CALC_FKDIST_WAVEC_DP ---'
       IF(idiag.GT.0) WRITE(*,*)'NPOINT = ',NPOINT
@@ -227,7 +226,7 @@ C=======================================================================
            IF(idiag.GT.0) WRITE(*,*)'VFIL(1),VFIL(NFIL) = ',
      1                VFIL(1),VFIL(NFIL)
            IF(idiag.GT.0) WRITE(*,*)'NFIL = ',NFIL
-           STOP
+           error stop 1
           ENDIF
 
          ELSE
@@ -246,7 +245,7 @@ C        print*,VV,NFIL,WFIL
        IF(ISNAN(F(K)))THEN
         WRITE(*,*)'NaN in F at K = ',K
         WRITE(*,*)'F(K) = ',F(K)
-        STOP
+        error stop 1
        ENDIF
       ENDDO
       SUM = 0.0

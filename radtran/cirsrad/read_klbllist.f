@@ -62,8 +62,9 @@ C DELK: Wavenumber step of evaluation points.
 
       COMMON /interpklbl/ lun,irec0,xmink,delvk,npointk,pk,npk,tk,
      1 t2k,ntk,kout,dkoutdt
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C********************************* CODE ********************************
 
@@ -141,7 +142,7 @@ C          endif
             WRITE(*,*)' npointk = ',npointk,' npt(i) = ',delx(i)
             WRITE(*,*)' xmink = ',xmink,' xmin(i) = ',xmin(i)
             WRITE(*,*)' irec0 = ',irec0,' irec(i) = ',irec(i)
-            STOP
+            error stop 1
           ENDIF
 
           if(nt(i).gt.0)then
@@ -164,7 +165,7 @@ C          endif
             WRITE(*,*)' pmax = ',pmax,' pk(npk) = ',pk(npk)
             WRITE(*,*)' tmin = ',tmin,' ta1 = ',ta1
             WRITE(*,*)' tmax = ',tmax,' ta2 = ',ta2
-            STOP
+            error stop 1
           ENDIF
 
         ENDIF
@@ -182,7 +183,7 @@ C-----------------------------------------------------------------------
         WRITE(*,*)' '
         WRITE(*,*)' maxk = ',maxk
         WRITE(*,*)' np = ',np,' nt = ',nt
-        STOP
+        error stop 1
       ENDIF
 
 

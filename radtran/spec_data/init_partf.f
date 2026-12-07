@@ -9,9 +9,9 @@ C
 C     ****************************************************************
       character*100 partfil,buffer
       include '../includes/partfcom.f'
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       partfil='partfextra.dat'
       call datarchive(partfil)
@@ -23,7 +23,7 @@ C     ****************************************************************
       if(NPARTEXTRA.gt.MPARTEXTRA)then
        print*,'Error in init_partf.f: NPARTEXTRA > MPARTEXTRA'
        print*,NPARTEXTRA,MPARTEXTRA
-       stop
+       error stop 1
       endif
       if(idiag.gt.0)print*,'NPARTEXTRA = ',NPARTEXTRA
       do 20 i=1,NPARTEXTRA
@@ -37,7 +37,7 @@ C     ****************************************************************
        if(NTABEXTRA(i).gt.MTABEXTRA)then
         print*,'Error in init_partf.f: NTABEXTRA(I) > MTABEXTRA'
         print*,I,NTABEXTRA(i),MTABEXTRA
-        stop
+        error stop 1
        endif
 
        do 40 j=1,NTABEXTRA(i)

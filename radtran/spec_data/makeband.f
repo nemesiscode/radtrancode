@@ -57,7 +57,7 @@ C********************************* CODE ********************************
       IF(NPOINT.GT.MAXOUT)THEN
         WRITE(*,541)
 541     FORMAT(' NPOINT>MAXOUT Too many bins. Recompile')
-        STOP
+        error stop 1
       ENDIF
 
       CALL PROMPT('Enter number of gases : ')

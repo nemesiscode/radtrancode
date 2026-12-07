@@ -80,8 +80,9 @@ C DEL_G: Gauss-Legendre weights for integration.
 
       CHARACTER*100 KTAFIL,OPFILE1
       CHARACTER*1 ANS
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       LOGICAL RESORT
 C******************************** CODE *********************************
@@ -92,7 +93,11 @@ C program since execution.
       CALL system_clock(count_max=cm)
       rate = REAL(cr)
 
-      idiag=1
+      
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
       CALL system_clock(TIME1)
 
       IRECL = ISYS()
@@ -155,7 +160,7 @@ C program since execution.
         WRITE(*,*)'have either FWHM=DELV, or FWHM=2*DELV.'
         WRITE(*,*)' '
         WRITE(*,*)'Stopping program.'
-        STOP
+        error stop 1
       ENDIF
 
       CALL PROMPT('Enter output (smoothed) filename : ')
@@ -175,7 +180,7 @@ C     Snap FWHM0 and DELV0 to multiples of existing grid
         WRITE(*,*)'Stopping program.'
         WRITE(*,*)' '
         WRITE(*,*)'NBIN, MBIN = ',NBIN,MBIN
-        STOP
+        error stop 1
       ENDIF
 
       IBIN = INT(0.5*NBIN)

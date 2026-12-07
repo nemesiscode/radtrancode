@@ -103,7 +103,7 @@ C
       IF ( JX .LE. IT )   GO TO 20                                      
          WRITE( 6,7 )                                                   
          WRITE( 6,6 )                                                   
-         STOP 30                                                        
+         error stop 1
    20 RF =  CMPLX( RFR,  -RFI )                                         
       RC =  CMPLX( RE2,-TMAG2 )                                         
       X  =  RO * WVNO                                                   
@@ -167,7 +167,7 @@ C
       GO TO 30                                                          
    28 WRITE( 6,5 )  THETD(J)                                            
       WRITE( 6,6 )                                                      
-      STOP 34                                                           
+      error stop 1
    30 CONTINUE                                                          
 C                                                                       
       DO 35  J = 1,JX                                                   

@@ -235,7 +235,7 @@ C
       if(lcalch)then
         if(gk(1).eq.gk(2))then
           print*,'gk(1) = gk(2) = ',gk(1)
-          stop
+          error stop 1
         end if
         dhdg1=(hk(2)-hk(1))/(gk(2)-gk(1))
         lpoint=ndata
@@ -268,7 +268,7 @@ C
       else
         if(gk(1).eq.gk(2))then
            print*,'gk(1) = gk(2) = ',gk(1)
-           stop
+           error stop 1
         end if
         lpoint=ndata
 125     continue
@@ -313,12 +313,12 @@ C
           KK=KK+1
         ELSE IF (IHIT.GT.1) THEN
           PRINT*, 'Improper set in LISTA - IHIT.GT.1'
-          STOP
+          error stop 1
         ENDIF
 12    CONTINUE
       IF (KK.NE.(MA+1)) THEN
         PRINT*, 'Improper set in LISTA'
-        STOP
+        error stop 1
       ENDIF
       DO 14 J=1,MFIT
         DO 13 K=1,MFIT
@@ -701,7 +701,7 @@ C      end do
       H=XA(KHI)-XA(KLO)
       IF (H.EQ.0.) THEN
        PRINT*, 'Bad XA input.'
-       STOP
+       error stop 1
       ENDIF
       A=(XA(KHI)-X)/H
       B=(X-XA(KLO))/H

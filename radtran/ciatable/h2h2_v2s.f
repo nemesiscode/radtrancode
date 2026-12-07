@@ -131,8 +131,9 @@ c      nvib_F - upper state, nvib_I - lower state
         data ((fit(17,i,j),j=0,3),i=1,6) /24*0.0/
 
         data ((fit(18,i,j),j=0,3),i=1,6) /24*0.0/
-        integer idiag,iquiet
-        common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
         temp=temp1
         ntype=ntype1
@@ -156,7 +157,7 @@ c this is needed otherwise they are not reset after a normal calculation
        list1=list
        if(list.gt.601) then
        write(*,*) 'too many steps.... Currently the max. number is: 601'
-       stop 555
+       error stop 1
        endif
 
       DO 10 I=1,list

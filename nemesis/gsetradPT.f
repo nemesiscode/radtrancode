@@ -72,8 +72,9 @@ C     ************************************************************************
       real wave(max_wave),xsec(max_mode,max_wave,2)
       real srefind(max_wave,2),parm(3),rs(3),vm,nm
       real nimag(max_wave),nreal(max_wave)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       jpre=-1
       

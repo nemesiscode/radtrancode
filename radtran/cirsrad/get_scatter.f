@@ -34,8 +34,9 @@ C - Common blocks
      1		lncons, lcons, sol_ang, emiss_ang, aphi, nf
 	common/phase/thet,cthet,phas,head,irec1,nphas,maxrec
 
-        integer idiag,iquiet
-        common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C-----------------------------------------------------------------------
 C

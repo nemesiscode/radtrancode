@@ -62,9 +62,9 @@ C       by read_hg.f
         real xwave(mphas),xf(mcon,mphas),xg1(mcon,mphas)
         real xg2(mcon,mphas),tnco,twave,frac,tico
         common /hgphas/xwave,xf,xg1,xg2,tnco,twave,frac,tico
-        integer idiag,iquiet
-        common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 	pi = 3.141592654
 	wavetype(1) = 'wavelength'
@@ -312,7 +312,7 @@ C             endif
      &                   ' to buffer. Probably the forward'
 	      print*, 'scattering amplitude exceeded the',
      &                  ' FORMAT limits due to large particle size.'
-              stop
+              error stop 1
 
 
  667	      irec=irec+1

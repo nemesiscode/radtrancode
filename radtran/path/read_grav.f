@@ -21,9 +21,9 @@ C     **************************************************************
       include '../includes/planrad.f'
       common /gravdata/nplanet,pname,plan_mass,Jcoeff,aradius,
      1 isurftab,ellip,omega
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 1     format(a)
 
@@ -37,7 +37,7 @@ C     **************************************************************
        if(nplanet.gt.mplanet)then
         print*,'Error in read_grav.f. nplanet > mplanet'
         print*,nplanet,mplanet
-        stop
+        error stop 1
        endif
        do 10 i=1,4
         read(12,1)xbuffer
@@ -68,7 +68,7 @@ C       Convert radius to units of cm
         print*,'iplanet, nplanet = ',iplanet,nplanet
         print*,'Check planet ID or add data to gravity.dat'
         print*,'Aborting...'
-        stop
+        error stop 1
        endif
 
       endif

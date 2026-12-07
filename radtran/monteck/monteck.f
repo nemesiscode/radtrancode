@@ -48,6 +48,11 @@ C     ****************************************************************
       integer c1,c2,cr,time1,time2,cm
 
 C     CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
       CALL system_clock(count_rate=cr)
       CALL system_clock(count_max=cm)
       rate = REAL(cr)
@@ -147,7 +152,7 @@ C     Calculate ratio of projected areas
       IF(NITER.GT.MPHOT)THEN
        Print*,'Monteck. NITER must be less than or equal to MPHOT'
        Print*,'MPHOT = ',MPHOT
-       STOP
+       error stop 1
       ENDIF
 
 C     Read in scattering properties of dust
@@ -162,7 +167,7 @@ C     Read in scattering properties of dust
       IF(NCONT1.NE.NCONT)THEN
        PRINT*,'.pha file is incompatible with dust.prf file'
        PRINT*,'NCONT1,NCONT = ',NCONT1,NCONT
-       STOP
+       error stop 1
       ENDIF
 
       CALL PROMPT('Enter ground albedo and temperature : ')

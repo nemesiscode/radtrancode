@@ -57,7 +57,7 @@ C  3/5/88 ...LWK... FROM [ATMRJW.RECIPES], CONVERTED TO DOUBLE PRECISION
       IF(N.GT.NMAX)THEN
        PRINT*,'Error in matinv8:ludcmp8. N>NMAX'
        PRINT*,N,NMAX
-       STOP 
+       error stop 1
       ENDIF
       D=1.0D0
       DO 12 I=1,N

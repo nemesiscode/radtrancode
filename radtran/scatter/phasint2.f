@@ -59,7 +59,7 @@ C       PRINT*,'PHASINT2'
         PRINT*,'WARNING: PHASINT2.F'
         PRINT*,'NPHI has been set less than NF, which will'
         PRINT*,'result in an unphysical oscillitory solution.'
-        STOP
+        error stop 1
        ENDIF
 
        DPHI = 2.0*PI/NPHI

@@ -41,9 +41,9 @@ C     ****************************************************************
       REAL V1,V2,F,WEIGHT(0:300),SUM
       REAL PRESS,TEMP,FRAC,FNH3,FH2,WY,DPEXP
       CHARACTER*15 LLQ
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C      if(idiag.gt.0)print*,NBIN
 C      print*,(VBIN(I),I=1,NBIN)

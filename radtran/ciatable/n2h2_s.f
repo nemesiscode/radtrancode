@@ -34,8 +34,10 @@ C     TO THE CIA SPECTRA
       COMMON /BB/ OMEG,RSI,RSIGG,ALFA,SCAL,NSOL                         
       DIMENSION FREQ(601), ABSCOEF(601), ALFATOT(601)                   
       DIMENSION RSI(201), RSIGG(201), TT(2), SS(1), OMEG(201), AIG(201) 
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
       Y(X,A,B,C)=A*DEXP((C*X+B)*X)                                      
 
       slit = slit1

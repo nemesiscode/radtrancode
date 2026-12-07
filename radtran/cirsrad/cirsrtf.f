@@ -98,7 +98,7 @@ C-----------------------------------------------------------------------
            PRINT*, 'NCONV= ', nconv
            PRINT*, 'NPATH= ', npath
            PRINT*, 'MAXOUT3= ', maxout3
-           STOP
+           error stop 1
         ENDIF
 
         DO I= 1, npath

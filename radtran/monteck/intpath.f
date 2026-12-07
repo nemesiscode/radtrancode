@@ -67,13 +67,13 @@ C     ------------------------------------------------------------------
       IF(NCONT.GT.MAXCON)THEN
        PRINT*,'INTPATH: NCONT > MAXCON'
        PRINT*,NCONT,MAXCON
-       STOP
+       error stop 1
       ENDIF
 
       IF(NPRO.GT.MAXPRO)THEN
        PRINT*,'INTPATH: NPRO > MAXPRO'
        PRINT*,NPRO,MAXPRO
-       STOP
+       error stop 1
       ENDIF
 
  
@@ -169,7 +169,7 @@ C       Error in intpath.f. Cannot find location in array
         PRINT*,'Error in INTPATH.f. Cannot find location in array'
         PRINT*,TRANSREQ
         PRINT*,(TRANS(I),I=1,MINT)
-        STOP    
+        error stop 1
        ELSE
         DO I=1,3
          TVEC(I)=PVEC(I)+(DIST(J-1)+F*DELS)*DVEC(I)

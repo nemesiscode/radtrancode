@@ -286,7 +286,7 @@ C        print*,'sum',i1,w(i1),tautmp,T1,SUMT
          print*,'Normalisation = ',SUMT
          if(T1.gt.1.0) T1=1.0
          if(T1.lt.0.0) T1=0.0
-         stop
+         error stop 1
         ENDIF
 
         return

@@ -8,8 +8,9 @@
       double precision f,g1,g2
       integer iunit,ico,i,ncont,icont,nco,j
       character*100 ipfile
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       common /hgphas/xwave,xf,xg1,xg2,tnco,twave,frac,tico
 
@@ -19,7 +20,7 @@
          if(ncont.gt.mcon)then
           print*,'Error in read_hg. Too many particle types'
           print*,ncont,mcon
-          stop
+          error stop 1
          endif
 
          do 50 i=1,ncont
@@ -33,7 +34,7 @@
           if(ico.gt.mphas)then
            print*,'Error in read_hg: Too many wavelengths in'
            print*,'file : ',ipfile
-           stop
+           error stop 1
           endif
           xwave(ico)=xw
           xf(i,ico) =x
@@ -65,7 +66,7 @@
            print*,xwave(i),xf(icont,i),xg1(icont,i),xg2(icont,i)
          end do
 
-         stop
+         error stop 1
         endif
         frac = (vwave - xwave(ico))/(xwave(ico+1)-xwave(ico))
         tico = ico + 0.1

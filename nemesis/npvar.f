@@ -18,8 +18,9 @@ C     **************************************************************
       implicit none
       integer imod,np,npro,nlong
       real vpar1
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       np=1
       if(imod.le.67)then

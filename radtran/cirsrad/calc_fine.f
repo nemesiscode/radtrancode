@@ -72,10 +72,9 @@ C     General variables ...
       INTEGER IFCONT,F1,L1,B1,JBIN
       REAL CONVAL,VTMP
       DOUBLE PRECISION VV
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
-
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C******************************** CODE *********************************
 
@@ -147,7 +146,7 @@ C         Ignore lines more than MAXDV widths away
      4       TDW(IB,LINE),TDWS(IB,LINE),LLQ(IB,LINE),DOUBV(IB,LINE)
               print*,'FNH3, FH2 = ',FNH3,FH2
               
-              STOP
+              error stop 1
             ENDIF
             XK=XK+CONVAL
 
@@ -176,7 +175,7 @@ C     Now add on the line wing continuum contribution
       NANTEST=ISNAN(XK)
       IF(NANTEST)THEN
        PRINT*,'CALC_FINE: XK is NAN'
-       STOP
+       error stop 1
       ENDIF
       RETURN
 

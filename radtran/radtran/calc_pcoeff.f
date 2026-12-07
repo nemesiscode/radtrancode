@@ -39,7 +39,7 @@ C------------------------------------------------------------------------------
       IF(NX.LT.2)THEN
        WRITE(*,111)
 111    FORMAT(' %CALC_PCOEFF: Need more points in y(x) (nx < 2)')
-       STOP
+       error stop 1
       END IF
 
 C     ----------------------------------------------------------------
@@ -49,7 +49,7 @@ C     Find lowest point:
 113   CONTINUE
       WRITE(*,115)
 115   FORMAT(' %Calc_pcoeff: Y(X) doesn"t cover computation range')
-      STOP
+      error stop 1
 
 114   IMIN=L-1
       IF(IMIN.LT.1)IMIN=1
@@ -59,7 +59,7 @@ C     Find upper point:
        IF(X(L).LT.XMAX)GOTO 118
 117   CONTINUE
       WRITE(*,115)
-      STOP
+      error stop 1
 
 118   IMAX=L+1
       IF(IMAX.GT.NX)IMAX=NX
@@ -71,7 +71,7 @@ C      print*,'imin,imax = ',imin,imax
       IF((IMAX-IMIN+1).GT.NMAX)THEN
        WRITE(*,312)
 312    FORMAT(' %Calc_pcoeff: filter grid too fine - increase NMAX')
-       STOP
+       error stop 1
       END IF
 
 C     ----------------------------------------------------------------

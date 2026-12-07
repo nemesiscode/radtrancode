@@ -46,7 +46,7 @@ cc          WRITE(*,*)' GET_HG.f :: Reading ipfile: ',ipfile
           ico=ico+1
           if(ico.gt.maxsec)then
            print*,'Error in get_hg: too many wavelengths',maxsec
-           stop
+           error stop 1
           endif
           xwave(ico) = xw
           xf(i,ico) = x
@@ -79,7 +79,7 @@ cc          WRITE(*,*)' GET_HG.f :: nco = ',nco
           DO i=1,nco
             WRITE(*,*)xwave(i),xf(icont,i),xg1(icont,i),xg2(icont,i)
           ENDDO
-          STOP
+          error stop 1
         ENDIF
         frac = (vwave - xwave(ico))/(xwave(ico+1)-xwave(ico))
         tico = ico + 0.1

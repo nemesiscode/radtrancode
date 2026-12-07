@@ -37,8 +37,10 @@ C     miscellaneous variables used in code
       CHARACTER*100 IPFILE,BUFFER
       INTEGER I,J,K
       REAL TD1
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
 C--------------------------------------------------------------
 C
 C     reading in in vertical profiles produced by profile.for
@@ -66,7 +68,7 @@ C
        WRITE(*,108)
 108    FORMAT(' error reading RFP profile')
        CLOSE(1)
-       STOP
+       error stop 1
       END IF
 
 C     now sorting
@@ -76,7 +78,7 @@ C     now sorting
        WRITE(*,115)
 115    FORMAT('rfpmod: identical heights found')
        print*,K,I,FPH2H(I),FPH2H(I+1)
-       STOP
+       error stop 1
       END IF
       IF(FPH2H(I).GT.FPH2H(I+1))THEN
        print*,'rfpmod: reordering'

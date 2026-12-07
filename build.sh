@@ -158,6 +158,9 @@ function print_usage() {
 		    --log-lib <path> (default= ${LOG_FILES[LIB]})
 		        Path to log file for library compilation
 		
+		    --no-build
+		        If present, will not perform any build steps (use with --clean to delete build products)
+		
 		    --no-install
 		        If present, will not install libraries or binaries, but they will be built into '--build-dir'
 		
@@ -222,6 +225,10 @@ function parse_args() {
 			
 			b | build-dir)
 				BUILD_DEST=${val}
+				;;
+			no-build)
+				DO_BUILD_LIBS="${FALSE}"
+				DO_BUILD_BINS="${FALSE}"
 				;;
 			c | clean)
 				DO_CLEAN=${TRUE}
@@ -318,6 +325,8 @@ REPO_DIR="${SCRIPT_DIR}" # As default, the script is at the top-level directory 
 DEBUG_EXEC="${DEBUG_EXEC:-${FALSE}}"
 DO_INSTALL="${DO_INSTALL:-${TRUE}}"
 DO_CLEAN="${DO_CLEAN:-${FALSE}}"
+DO_BUILD_LIBS="${TRUE}"
+DO_BUILD_BINS="${TRUE}"
 
 if [[ "${PATH}" =~ (^|:)${HOME}/\.local/bin($|:) ]]; then
 	INSTALL_DEST="${INSTALL_DEST:-${HOME}/.local}"
@@ -640,33 +649,41 @@ for DIR in "${LIB_SRC_DIRS[@]}"; do
 	fi
 	
 	# Compile
-	make lib >> ${LOG_FILES[LIB]} 2>&1
-	if [ "$?" -eq "${TRUE}" ]; then
-		#echo "Compilation SUCCEEDED"
-		lib_comp_state["${DIR}"]="${TRUE}"
+	if [ "${DO_BUILD_LIBS}" -eq "${FALSE}" ]; then
+		echo "SKIPPED   library compilation ${DIR}"
 	else
-		#echo "Compilation FAILED"
-		lib_comp_state["${DIR}"]="${FALSE}"
-		lib_comp_fail_msg["${DIR}"]="'make lib' failed."
+		make lib >> ${LOG_FILES[LIB]} 2>&1
+		if [ "$?" -eq "${TRUE}" ]; then
+			#echo "Compilation SUCCEEDED"
+			lib_comp_state["${DIR}"]="${TRUE}"
+		else
+			#echo "Compilation FAILED"
+			lib_comp_state["${DIR}"]="${FALSE}"
+			lib_comp_fail_msg["${DIR}"]="'make lib' failed."
+		fi
+	
+		# Save options
+		save_strings "${fcomp_prev_path}" ${fcomp_current[@]}
 	fi
 	
 	lib_log_end_ln["${DIR}"]="$(wc -l ${LOG_FILES[LIB]} | awk '{print $1}')"
 	
-	# Save options
-	save_strings "${fcomp_prev_path}" ${fcomp_current[@]}
 	
-	
-	# report compilation state
-	ln_start=${lib_log_start_ln["${DIR}"]}
-	ln_end=${lib_log_end_ln["${DIR}"]}
-	if [ "${lib_comp_state[${DIR}]}" -eq "${TRUE}" ]; then
-		#echo "SUCCEEDED '${DIR}' library compilation. Log at '${LOG_FILES[LIB]}' lines ${ln_start} to ${ln_end}"
-		echo "SUCCEEDED library compilation '${DIR}'"
+	if [ "${DO_BUILD_LIBS}" -eq "${FALSE}" ]; then
+		echo "SKIPPED   library compilation ${DIR}"
 	else
-		echo "FAILED    library compilation '${DIR}'"
-		echo "    Reason: ${lib_comp_fail_msg["${DIR}"]}"
-		echo "    Log   : '${LOG_FILES[LIB]}' lines ${ln_start} to ${ln_end}"
-		compilation_successful="${FALSE}"
+		# report compilation state
+		ln_start=${lib_log_start_ln["${DIR}"]}
+		ln_end=${lib_log_end_ln["${DIR}"]}
+		if [ "${lib_comp_state[${DIR}]}" -eq "${TRUE}" ]; then
+			#echo "SUCCEEDED '${DIR}' library compilation. Log at '${LOG_FILES[LIB]}' lines ${ln_start} to ${ln_end}"
+			echo "SUCCEEDED library compilation '${DIR}'"
+		else
+			echo "FAILED    library compilation '${DIR}'"
+			echo "    Reason: ${lib_comp_fail_msg["${DIR}"]}"
+			echo "    Log   : '${LOG_FILES[LIB]}' lines ${ln_start} to ${ln_end}"
+			compilation_successful="${FALSE}"
+		fi
 	fi
 	
 done
@@ -704,33 +721,42 @@ for DIR in "${BIN_SRC_DIRS[@]}"; do
 		fi
 	fi
 	
+	
 	# Compile
-	make bin >> ${LOG_FILES[BIN]} 2>&1
-	if [ "$?" -eq "${TRUE}" ]; then
-		#echo "Compilation SUCCEEDED"
-		bin_comp_state["${DIR}"]="${TRUE}"
+	if [ "${DO_BUILD_BINS}" -eq "${FALSE}" ]; then
+		echo "SKIPPED   binary compilation ${DIR}"
 	else
-		#echo "Compilation FAILED"
-		bin_comp_state["${DIR}"]="${FALSE}"
-		bin_comp_fail_msg["${DIR}"]="'make bin' failed."
+		make bin >> ${LOG_FILES[BIN]} 2>&1
+		if [ "$?" -eq "${TRUE}" ]; then
+			#echo "Compilation SUCCEEDED"
+			bin_comp_state["${DIR}"]="${TRUE}"
+		else
+			#echo "Compilation FAILED"
+			bin_comp_state["${DIR}"]="${FALSE}"
+			bin_comp_fail_msg["${DIR}"]="'make bin' failed."
+		fi
+		# Save options
+		save_strings "${fcomp_prev_path}" ${fcomp_current[@]}
 	fi
+	
 	
 	bin_log_end_ln["${DIR}"]="$(wc -l ${LOG_FILES[BIN]} | awk '{print $1}')"
 	
-	# Save options
-	save_strings "${fcomp_prev_path}" ${fcomp_current[@]}
-	
-	# Report compilation state
-	ln_start=${bin_log_start_ln["${DIR}"]}
-	ln_end=${bin_log_end_ln["${DIR}"]}
-	if [ "${bin_comp_state[${DIR}]}" -eq "${TRUE}" ]; then
-		#echo "SUCCEEDED '${DIR}' binary compilation. Log at '${LOG_FILES[BIN]}$' lines ${ln_start} to ${ln_end}"
-		echo "SUCCEEDED binary compilation '${DIR}'"
+	if [ "${DO_BUILD_BINS}" -eq "${FALSE}" ]; then
+		echo "SKIPPED   binary compilation ${DIR}"
 	else
-		echo "FAILED    binary compilation '${DIR}'"
-		echo "    Reason: ${bin_comp_fail_msg["${DIR}"]}"
-		echo "    Log   : '${LOG_FILES[BIN]}' lines ${ln_start} to ${ln_end}"
-		compilation_successful="${FALSE}"
+		# Report compilation state
+		ln_start=${bin_log_start_ln["${DIR}"]}
+		ln_end=${bin_log_end_ln["${DIR}"]}
+		if [ "${bin_comp_state[${DIR}]}" -eq "${TRUE}" ]; then
+			#echo "SUCCEEDED '${DIR}' binary compilation. Log at '${LOG_FILES[BIN]}$' lines ${ln_start} to ${ln_end}"
+			echo "SUCCEEDED binary compilation '${DIR}'"
+		else
+			echo "FAILED    binary compilation '${DIR}'"
+			echo "    Reason: ${bin_comp_fail_msg["${DIR}"]}"
+			echo "    Log   : '${LOG_FILES[BIN]}' lines ${ln_start} to ${ln_end}"
+			compilation_successful="${FALSE}"
+		fi
 	fi
 done
 
@@ -763,13 +789,21 @@ fi
 
 if [ "${compilation_successful}" -eq "${TRUE}" ]; then
 	echo "Compilation Succeeded"
-	echo "    Built binaries can be found in ${BIN}"
-	echo "    Built libraries can be found in ${LIB}"
+	if [ "${DO_BUILD_BINS}" -eq "${TRUE}" ]; then
+		echo "    Built binaries can be found in ${BIN}"
+	fi
+	if [ "${DO_BUILD_LIBS}" -eq "${TRUE}" ]; then
+		echo "    Built libraries can be found in ${LIB}"
+	fi
 	if [ "${DO_INSTALL}" == "${TRUE}" ]; then
-		echo "    Copying binaries from '${BIN}' to '${INSTALL_BIN}'"
-		cp "${BIN}"/* "${INSTALL_BIN}"
-		#echo "    Copying libraries from '${LIB}' to '${INSTALL_LIB}'" # Libraries are statically linked so do not need to install them
-		#cp "${LIB}"/* "${INSTALL_LIB}"
+		if [ "${DO_BUILD_BINS}" -eq "${TRUE}" ]; then
+			echo "    Copying binaries from '${BIN}' to '${INSTALL_BIN}'"
+			cp "${BIN}"/* "${INSTALL_BIN}"
+		fi
+		#if [ "${DO_BUILD_LIBS}" -eq "${TRUE}" ]; then
+		#	echo "    Copying libraries from '${LIB}' to '${INSTALL_LIB}'" # Libraries are statically linked so do not need to install them
+		#	cp "${LIB}"/* "${INSTALL_LIB}"
+		#fi
 	else
 		echo "Not installing binary and library files as '--no-install' was passed."
 	fi

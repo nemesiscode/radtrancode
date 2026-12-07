@@ -1,5 +1,5 @@
 *.log
 *.log.prev
 .*.sw[a-z]
-/build
+build/
 obj/

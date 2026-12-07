@@ -83,24 +83,16 @@ C     Solar spectrum variables and flags
       common/solardat/iread, iform, solradius, solwave, solrad,  solnpt
       common/celldat/icread,cellngas,cellid,celliso,cellvmr,cellength,
      1  cellpress,celltemp
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
-      integer iprint
-      common/diagprint/iprint
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
+
 C     ******************************************************
 
-
-C     *******************************************************
-C     ****************   CODE *******************************
-C     *******************************************************
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
 
 
-C     Set idiag to 1 for standard print statements. Set to zero to suppress
-      idiag=0
-C     Set iquiet to 1 to reduce writing to intermdiate meta files (such as .drv)
-      iquiet=0
-C     Set iprint to 1 to output kk.out and test.out (LBL) files
-      iprint=1
 
 C     Read in reference gas information data
       CALL RESERVEGAS
@@ -129,7 +121,7 @@ C     Make sure input files are OK
       CALL readrefhead(runname,npro,nvmr,gasgiant)
       if(npro.gt.maxpro)then
        print*,'Error in Nemesis. npro > maxpro : ',npro,maxpro
-       stop
+       error stop 1
       endif
 
       if(idiag.gt.0)print*,'Files OK',gasgiant
@@ -195,7 +187,7 @@ C              propagation of retrieval errors).
 
       if(iform1.eq.2)then
        print*,'Error in input file. Iform can be 0, 1 or 3 for Nemesis'
-       stop
+       error stop 1
       endif
       
 
@@ -210,7 +202,7 @@ C     if present.
          if(iform1.eq.1)then
           print*,'Error in Nemesis. Flux-ratio calculation defined'
           print*,'but no solar file exists'
-          stop
+          error stop 1
          endif
       endif
    
@@ -257,7 +249,7 @@ C      open previous raw retrieval file (copied to .pre)
        if(nspec+ioff-1.gt.nspecx)then
         print*,'.pre file does not contain enough'
         print*,'retrievals'
-        stop
+        error stop 1
        endif
       endif
 
@@ -369,7 +361,7 @@ C         print*,igeom,j,vconv1(j)
         if(nwave1.gt.mwave)then
          print*,'Error in nemesis nwave1 > mwave'
          print*,nwave1,mwave
-         stop
+         error stop 1
         endif
         do j=1,nwave1
          vwave(igeom,j)=vwave1(j)

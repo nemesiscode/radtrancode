@@ -26,8 +26,9 @@ C     These papameters define the contents of the x section file
       parameter (offset=9)
       real wh2ox(nwave),kh2ox(nwave,ntemps),temph2ox(ntemps)
       common /h2oxtable/wh2ox,temph2ox,kh2ox      
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       ipfile = 'uvXsect_H2O_JPL_2011.dat'
 

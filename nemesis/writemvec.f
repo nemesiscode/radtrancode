@@ -45,9 +45,10 @@ C     ****************************************************************
       real ref(maxpro),clen
       integer varident(mvar,3),ivar,nvar,nlevel
       character*100 opfile,buffer,ipfile
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
- 
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
+
       write(ivec,*)nx,'    ! nx'
       write(ivec,*)jsurf,'    ! jsurf'
 

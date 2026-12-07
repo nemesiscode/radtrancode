@@ -109,9 +109,9 @@ C     **************************************************************
       integer nvar,varident(mvar,3),ivar
       real varparam(mvar,mparam)
       logical gasgiant
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C      print*,'ForwardavfovMCS'
 C      print*,runname
@@ -150,7 +150,7 @@ C     Initialise arrays
        print*,'Warning from forwardavfovMCS'
        print*,'Can not currently do surface albedo retrievals with'
        print*,'gradient code'   
-       stop
+       error stop 1
       endif
 
       if(idiag.gt.0)print*,'forwardavfovMCS. jpre = ',jpre
@@ -360,7 +360,7 @@ C      Compute A pixel numbers
         print*,'You should not be doing explicit FOV averaging with'
         print*,'forwardavfovMCS. All averaging is done implicitly.'
         print*,'Aborting...'
-        stop
+        error stop 1
        endif
        iav=1
        sol_ang = angles(igeom,iav,1)
@@ -401,7 +401,7 @@ C          pre-calculated array
             enddo
             if(iconv.lt.0)then
              print*,'forwardavfovMCS iconv < 0'
-             stop
+             error stop 1
             endif           
             vv = vconv(igeom,i)
             esurf = interpem(nem,vem,emissivity,vv)
@@ -522,7 +522,7 @@ C          pre-calculated array
             if(idiag.gt.0)print*,i,vconv(igeom,i),iconv
             if(iconv.lt.0)then
              print*,'forwardavfovMCS iconv < 0'
-             stop
+             error stop 1
             endif           
             esurf = interpem(nem,vem,emissivity,vconv1(iconv))
             vv = vconv(igeom,i)
@@ -626,7 +626,7 @@ C          pre-calculated array
             enddo
             if(iconv.lt.0)then
              print*,'forwardavfovMCS iconv < 0'
-             stop
+             error stop 1
             endif           
             esurf = interpem(nem,vem,emissivity,vconv1(iconv))
             vv = vconv(igeom,i)

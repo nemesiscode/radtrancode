@@ -110,9 +110,9 @@ C     Common blocks
       COMMON/PHMAT/ PPLPL, PPLMI
       COMMON/NEWPH/PPLN,PMIN,PPLR,PMIR
       COMMON /SCATDUMP/ IDUMP
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C--------------------------------------------------------------------------
 
@@ -374,7 +374,7 @@ C         TAUT = TAUT + TAUR    Erroneous line - TAUT already includes TAUR
          IF(STEST.GT.0.02D0.AND.STEST1.GT.0.02D0)THEN
           PRINT*,'Scloud11flux. ERROR.  SUM(FRAC) must = 0 OR 1.'
           print*,sfrac
-          STOP
+          error stop 1
          END IF
 
          DO KL=1,NMU

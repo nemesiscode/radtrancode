@@ -173,14 +173,14 @@ C     F77 by some compilers (notably Prospero Fortran for MS-DOS)
       IF(IERROR.NE.0)THEN
        PRINT*,'Error reading ID'
        print*,TEXT,NPAR,FIRST,LAST
-       STOP
+       error stop 1
       ENDIF
       ISO = READI(TEXT(FIRST(2):LAST(2)),IERROR)
       print*,'X2',ISO,IERROR
       IF(IERROR.NE.0)THEN
        PRINT*,'Error reading ISO'
        print*,TEXT,NPAR,FIRST,LAST
-       STOP
+       error stop 1
       ENDIF
       WRITE(*,*)'ID ISO = ',ID,ISO
       IF(ISO.EQ.0)THEN
@@ -358,7 +358,7 @@ C  	print*,line,fstlin,lstlin,DBRECL,lnstr,lnwave,'JM'
                   WRITE(*,113)LNWAVE,LNSTR,LNSTR1,LNID,LNISO
 113               FORMAT('WARNING - strength too high for storage',
      1                 F12.6,E12.5,E12.5,2I3)
-                  STOP
+                  error stop 1
                ENDIF
                
 C              see if this line is the right isotope

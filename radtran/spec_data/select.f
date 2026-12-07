@@ -292,7 +292,7 @@ C     each strength decade
                   WRITE(*,113)LNWAVE,LNSTR,LNID,LNISO
  113              FORMAT('WARNING - strength too high for storage',
      1                 F12.6,E12.5,2I3)
-                  STOP
+                  error stop 1
                ENDIF
                
 C     see if this line is the right isotope
@@ -399,7 +399,7 @@ c                    print*, 'comp here ', lnstr, limit(k,locid(lnid))
 100   CONTINUE
 101   CONTINUE
 
-      STOP
+      error stop 1
 
       END
 ************************************************************************

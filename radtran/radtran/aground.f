@@ -37,10 +37,14 @@ C-----------------------------------------------------------------------------
       INTEGER ISPACE
       LOGICAL FIRST,LOG,ASCOUT,EMISS,MICRON
       LOGICAL BRTEMP
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
-      idiag=1
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
       BRTEMP=.FALSE.
       EMISS=.TRUE.
       
@@ -71,7 +75,7 @@ C     check if want to look at averaged file
         WRITE(*,*)'NPOINT',NPOINT,'MAXPT',MAXPT
         WRITE(*,301)
 301     FORMAT('Aground: NPOINT > MAXPT. Abort')
-        STOP
+        error stop 1
       END IF
 
 C-----------------------------------------------------
@@ -248,7 +252,7 @@ C     plotting section
 998    CONTINUE
       END IF
       IF(ASCOUT)CLOSE(12)
-      STOP
+      error stop 1
       END
 C------------------------------------------------------------------------------
 

@@ -107,9 +107,9 @@ c and change the shape of the array
       character*3 sith
       character*255 path, path1, oldpath, path2
       logical countexist
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 cf2py intent(in) runname, specsize,mcntemp,mcnvmr
 cf2py intent(in) intemp,invmr,ith,inpres
@@ -265,7 +265,7 @@ C     Make sure input files are OK
       CALL readrefhead(runname,npro,nvmr,gasgiant)
       if(npro.gt.maxpro)then
        print*,'Error in Nemesis. npro > maxpro : ',npro,maxpro
-       stop
+       error stop 1
       endif
 
       if(idiag.gt.0)print*,'Files OK',gasgiant
@@ -323,7 +323,7 @@ C              propagation of retrieval errors).
 
       if(iform1.eq.2)then
        print*,'Error in input file. Iform can be 0, 1 or 3 for Nemesis'
-       stop
+       error stop 1
       endif
       
 C     See if there is a solar or stellar reference spectrum and read in
@@ -337,7 +337,7 @@ C     if present.
          if(iform1.eq.1)then
           print*,'Error in Nemesis. Flux-ratio calculation defined'
           print*,'but no solar file exists'
-          stop
+          error stop 1
          endif
       endif
    
@@ -383,7 +383,7 @@ C      open previous raw retrieval file (copied to .pre)
        if(nspec+ioff-1.gt.nspecx)then
         print*,'.pre file does not contain enough'
         print*,'retrievals'
-        stop
+        error stop 1
        endif
       endif
 

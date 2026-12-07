@@ -101,10 +101,12 @@ C     Solar spectrum variables and flags
       character*100 solfile,solname
       logical solexist,surexist
       common/solardat/iread, iform, solradius, solwave, solrad,  solnpt
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
-      integer iprint
-      common/diagprint/iprint
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
 
 
 C-----------------------------------------------------------------------
@@ -115,8 +117,8 @@ C-----------------------------------------------------------------------
       jradf=-1
       jloggf=-1
 
-      idiag=0
-      iprint=0
+C      
+C      iprint=0
 
       CALL system_clock(count_rate=cr)
       CALL system_clock(count_max=cm)

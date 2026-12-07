@@ -1,10 +1,51 @@
-#set compiler and flags
-FC = $(FCOMP)
-FCFLAGS = $(FCFLAGS1_FOVGREG) $(STATIC_FLAG)
-#FCFLAGS = -mcmodel=large -i-dynamic -O -w90 -w95 -FR -cm -w
-#FCFLAGS = -ffree-form
+#############################
+# Input Variable Validation #
+#############################
 
-FRECIPES = $(LIB)/libfrecipes.a
+
+## Default Variable Values ##
+# Variables assigned with `?=` only use the stated value if they are
+# not already present in the environment. Either as environment variables
+# or set during the call to `make`
+
+LIB ?= ../build/lib
+BIN ?= ../build/bin
+RADSRC ?= ../radtran
+
+
+## Required Variables ##
+
+ifeq ($(strip $(FCOMP)),)
+$(error Variable 'FCOMP' holds the fortran compiler to be used. It must be set as an environment variable, or as a variable during the call to `make`)
+endif
+
+
+## Suggested Variables ##
+
+ifeq ($(strip $(FCFLAGS1_FOVGREG)),)
+$(warning Variable 'FCFLAGS1_FOVGREG' holds flags used by the fortran compiler (not shared outside FOVGreg). It is currently unset or empty.)
+endif
+
+ifeq ($(strip $(STATIC_FLAG)),)
+$(warning Variable 'STATIC_FLAG' holds flags used by the fortran compiler (shared outside FOVGreg). It is currently unset or empty.)
+endif
+
+
+##########################
+# Set Compiler and Flags #
+##########################
+
+FC      = $(FCOMP)
+FCFLAGS = $(FCFLAGS1_FOVGREG) $(STATIC_FLAG)
+
+AR      = ar
+RANLIB  = ranlib
+ARFLAGS = rcs
+
+OBJDIR  = obj
+
+PROGRAMS := Test_driver_FOV_nick_pos Outputfov
+BINARIES := $(addprefix $(BIN)/,$(PROGRAMS))
 
 F_SOURCES = \
 	FOV_ReadIn.f \
@@ -12,41 +53,63 @@ F_SOURCES = \
 	verint.f \
 	computeFOVgreg.f
 
-OBJ= $(F_SOURCES:.f=.o)
+OBJ     = $(addprefix $(OBJDIR)/,$(F_SOURCES:.f=.o))
 LIBRARY = $(LIB)/lgregfov.a
-LIBCODE= $(LIBRARY)($(OBJ))
 
 # target definitions
 
+.PHONY: all clean touch lib bin
+
 all: lib
 
-.PHONY: clean
 clean:
-	-rm -f $(OBJ)
-
-.PHONY: touch
+	rm -rf $(OBJDIR)
+	rm -f $(LIBRARY)
+	rm -f $(BINARIES)
+	
 touch:
 	touch $(F_SOURCES)
 
+$(LIB):
+	mkdir -p $(LIB)
 
-lib $(LIBRARY): $(LIBCODE)
+lib: $(LIBRARY)
 
-$(LIBRARY)(%.o): %.f $(INCLUDES)
-	$(FC) $(FCFLAGS) -c $<
-	ar rvU $(LIBRARY) $*.o
-	ranlib $(LIBRARY)
-	-rm $*.o
+$(OBJDIR) :
+	mkdir -p $(OBJDIR)
+
+# Compile each file individually
+$(OBJDIR)/%.o: %.f $(INCLUDES) | $(OBJDIR)
+	$(FC) $(FCFLAGS) -c $< -o $@
+
+# Pack them into the library
+$(LIBRARY): $(OBJ) | $(LIB)
+	$(AR) $(ARFLAGS) $@ $^
+
+# ------------------------------------------------------------
+# Executables
+# ------------------------------------------------------------
 
 
-bin :   \
-	Test_driver_FOV_nick_pos \
-	Outputfov
+$(BIN) :
+	mkdir -p $(BIN)
 
-Test_driver_FOV_nick_pos: test_driver_FOV_nick_pos.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Test_driver_FOV_nick_pos test_driver_FOV_nick_pos.f \
-	$(LIBRARY) $(LIB)/rtm_util.a
+bin : $(BINARIES)
 
-Outputfov: outputfov.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Outputfov outputfov.f $(LIBRARY) \
-	$(LIB)/rtm_util.a
+
+SHARED_LINKABLES := $(LIB)/rtm_util.a $(LIB)/argparse.a
+
+Source.Test_driver_FOV_nick_pos := test_driver_FOV_nick_pos.f
+Linkables.Test_driver_FOV_nick_pos := $(LIBRARY) $(SHARED_LINKABLES)
+
+Source.Outputfov := outputfov.f
+Linkables.Outputfov := $(LIBRARY) $(SHARED_LINKABLES)
+
+define PROGRAM_template
+$(BIN)/$(1): $$(Source.$(1)) $$(Linkables.$(1)) | $(BIN)
+	$$(FC) $$(FCFLAGS) -o $$@ $$(Source.$(1)) $$(Linkables.$(1))
+endef
+
+$(foreach program,$(PROGRAMS),$(eval $(call PROGRAM_template,$(program))))
+
 

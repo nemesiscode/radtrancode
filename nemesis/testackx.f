@@ -11,10 +11,13 @@
       REAL X1(MAXPRO),X2(MAXPRO),XMOL(MAXPRO),XVMR(MAXGAS),XDEEP
       REAL CALCMOLWT,dist,albedo,Fsol,DENSCOND,RADCOND,MWCOND
       REAL QC(MAXPRO)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
-      idiag=1
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
+
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
       call reservegas
 
       call prompt('Enter name of input prf file : ')
@@ -75,7 +78,7 @@ C     First skip header
        READ(BUFFER,*)NPRO1,NCONT
        IF (NPRO1.NE.NPRO)THEN
         print*,'NPRO <> NPRO1'
-        stop
+        error stop 1
        ENDIF
        DO 31,I=1,NPRO
         READ(1,*)X,(CONT(J,I),J=1,NCONT)

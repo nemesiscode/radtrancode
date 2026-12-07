@@ -41,8 +41,9 @@ c  ** instrument function (should be defined if ishape=5) **
         logical     FINSTEXIST
         integer	ninst
         real		vinst(minst),finst(minst)
-        integer idiag,iquiet
-        common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C        print*,'LBLCONV --> FWHM = ',FWHM
 
@@ -276,7 +277,7 @@ C          Hanning Instrument Shape
            IF(F1.LT.0.0.OR.F2.LT.0.0)THEN
             print*,'Warning: lblconv. F1 or F2 < 0.0'
             print*,F1,F2
-            stop
+            error stop 1
            ENDIF
           ENDIF
 

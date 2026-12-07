@@ -18,7 +18,7 @@ C     ************************************************************
         WRITE(*,*)'Stopping program.'
         WRITE(*,*)' '
         WRITE(*,*)'NBIN, MAXBIN = ',NBIN,MAXBIN
-        STOP
+        error stop 1
       ENDIF
 
       DO 127 I=1,NBIN

@@ -1,19 +1,54 @@
-############################################################################
-#_TITL: MAKEFILE 
-#
-#_SRCE:	/radtran/ciatable/makefile
-#
-#_HIST:	3oct02	PDP	Created this header. Modified the file to allow
-#			compilation with an Intel FORTRAN compiler under
-#			Linux and/or optimation if using a PentiumIII
-#			chip. Added n2n2_s.f to the list of F_SOURCES as
-#			it was previously missing.
-############################################################################
+#############################
+# Input Variable Validation #
+#############################
 
-#set compiler and flags
-FC = $(FCOMP)
+
+## Default Variable Values ##
+# Variables assigned with `?=` only use the stated value if they are
+# not already present in the environment. Either as environment variables
+# or set during the call to `make`
+
+LIB ?= ../../build/lib
+BIN ?= ../../build/bin
+RADSRC ?= ../../radtran
+
+
+## Required Variables ##
+
+ifeq ($(strip $(FCOMP)),)
+$(error Variable 'FCOMP' holds the fortran compiler to be used. It must be set as an environment variable, or as a variable during the call to `make`)
+endif
+
+
+## Suggested Variables ##
+
+ifeq ($(strip $(FCFLAGS1)),)
+$(warning Variable 'FCFLAGS1' holds flags used by the fortran compiler (not shared with FOVGreg). It is currently unset or empty.)
+endif
+
+ifeq ($(strip $(STATIC_FLAG)),)
+$(warning Variable 'STATIC_FLAG' holds flags used by the fortran compiler (shared with FOVGreg). It is currently unset or empty.)
+endif
+
+
+##########################
+# Set Compiler and Flags #
+##########################
+
+FC      = $(FCOMP)
 FCFLAGS = $(FCFLAGS1) $(STATIC_FLAG)
-FRECIPES = $(LIB)/libfrecipes.a
+
+AR      = ar
+RANLIB  = ranlib
+ARFLAGS = rcs
+
+OBJDIR  = obj
+
+#Testcalcpara
+PROGRAMS := Makeciatable Makeisotable Makefptable Makefptable_allcia Testfracpara \
+	Testh2h2v2s 
+BINARIES := $(addprefix $(BIN)/,$(PROGRAMS))
+
 
 F_SOURCES = \
       nh2h2.f \
@@ -39,59 +74,84 @@ INCDIR = ../includes
 INCLUDES = $(INCDIR)/ciacom.f
 
 
-OBJ = $(F_SOURCES:.f=.o)
+OBJ     = $(addprefix $(OBJDIR)/,$(F_SOURCES:.f=.o))
 LIBRARY = $(LIB)/ciatable.a
-LIBCODE = $(LIBRARY)($(OBJ))
 
 
 # Target definitions
 
+.PHONY: all clean touch lib bin
+
 all: lib
 
-.PHONY: clean
 clean:
-	-rm -f $(OBJ)/ciatable.a
+	rm -rf $(OBJDIR)
+	rm -f $(LIBRARY)
+	rm -f $(BINARIES)
 
-.PHONY: touch
 touch:
 	touch $(F_SOURCES)
 
-lib $(LIBRARY): $(LIBCODE)   
+$(LIB):
+	mkdir -p $(LIB)
 
-$(LIBRARY)(%.o): %.f $(INCLUDES)
-	$(FC) $(FCFLAGS) -c $<
-	ar rv $(LIBRARY) $*.o
-	ranlib $(LIBRARY)
-	-rm $*.o
+lib: $(LIBRARY)
 
+$(OBJDIR) :
+	mkdir -p $(OBJDIR)
 
-bin :   \
-	Makeciatable \
-	Makeisotable \
-	Makefptable \
-	Makefptable_allcia \
-	Testfracpara \
-	Testh2h2v2s
+# Compile each file individually
+$(OBJDIR)/%.o: %.f $(INCLUDES) | $(OBJDIR)
+	$(FC) $(FCFLAGS) -c $< -o $@
 
-Makeciatable: makeciatable.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Makeciatable makeciatable.f $(LIBRARY)
+# Pack them into the library
+$(LIBRARY): $(OBJ) | $(LIB)
+	$(AR) $(ARFLAGS) $@ $^
 
-Makeisotable: makeisotable.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Makeisotable makeisotable.f $(LIBRARY)
+# ------------------------------------------------------------
+# Executables
+# ------------------------------------------------------------
 
-Makefptable: makefptable.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Makefptable makefptable.f $(LIBRARY)
+$(BIN) :
+	mkdir -p $(BIN)
 
-Makefptable_allcia: makefptable_allcia.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Makefptable_allcia makefptable_allcia.f $(LIBRARY)
+bin : $(BINARIES)
 
 
-Testfracpara: testfracpara.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Testfracpara testfracpara.f $(LIBRARY)
+SHARED_LINKABLES := $(LIB)/argparse.a
 
-Testh2h2v2s: testh2h2v2s.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Testh2h2v2s testh2h2v2s.f $(LIBRARY)
+Source.Makeciatable := makeciatable.f
+Linkables.Makeciatable := $(LIBRARY) $(SHARED_LINKABLES)
 
-Testcalcpara: testcalcpara.f $(LIBRARY)
-	$(FC) $(FCFLAGS) -o $(BIN)/Testcalcpara testcalcpara.f $(LIBRARY)
+Source.Makeisotable := makeisotable.f
+Linkables.Makeisotable := $(LIBRARY) $(SHARED_LINKABLES)
+
+Source.Makefptable := makefptable.f
+Linkables.Makefptable := $(LIBRARY) $(SHARED_LINKABLES)
+
+Source.Makefptable_allcia := makefptable_allcia.f
+Linkables.Makefptable_allcia := $(LIBRARY) $(SHARED_LINKABLES)
+
+Source.Testfracpara := testfracpara.f
+Linkables.Testfracpara := $(LIBRARY) $(SHARED_LINKABLES)
+
+Source.Testh2h2v2s := testh2h2v2s.f
+Linkables.Testh2h2v2s := $(LIBRARY) $(SHARED_LINKABLES)
+
+#Source.Testcalcpara := testcalcpara.f
+#Linkables.Testcalcpara := $(LIBRARY)
+
+define PROGRAM_template
+$(BIN)/$(1): $$(Source.$(1)) $$(Linkables.$(1)) | $(BIN)
+	$$(FC) $$(FCFLAGS) -o $$@ $$(Source.$(1)) $$(Linkables.$(1))
+endef
+
+$(foreach program,$(PROGRAMS),$(eval $(call PROGRAM_template,$(program))))
+
+
+
+
+
+
+
 

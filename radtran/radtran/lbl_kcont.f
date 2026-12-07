@@ -163,8 +163,9 @@ C Variables needed for the new lineshapes ...
       PARAMETER (PI=3.1415927)
 
       REAL FNH3,FH2
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C******************************** CODE *********************************
 
@@ -372,7 +373,7 @@ C         print*,I,VBIN(I),PRESS,TEMP,VOUT(I),YOUT(I)
           IF (ISNAN(YOUT(I)))THEN
            print*,'NAN gas come out of CALC_LCO'
            print*,I,VBIN(I)
-           stop
+           error stop 1
           ENDIF
          DO 302 K=1,IORDP1
           VV=DBLE(VBIN(I)+CONWAV(K))

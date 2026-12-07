@@ -52,12 +52,12 @@ C******************************** CODE *********************************
 
       IF(NDIM.GT.MDIM) THEN 
        PRINT*,'Error in DLUDCMP.f: NDIM > MDIM',NDIM,MDIM
-       STOP
+       error stop 1
       ENDIF
 
       IF(MDIM.GT.IDIM) THEN 
        PRINT*,'Error in DLUDCMP.f: MDIM > IDIM',MDIM,IDIM
-       STOP
+       error stop 1
       ENDIF
 
       D = 1.0                          ! no row interchanges yet.
@@ -73,7 +73,7 @@ C Loop over rows to get the implicit scaling information.
           WRITE(*,*)' '
           WRITE(*,*)'AAMAX = 0.0 ==> the largest element cannot be'
           WRITE(*,*)'non-zero.'
-          STOP
+          error stop 1
         ENDIF
         VV(I) = 1.0/AAMAX              ! save the scaling.
 12    CONTINUE

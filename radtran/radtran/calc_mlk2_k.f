@@ -84,7 +84,7 @@ C      parameters 'a', 'b' and 'B'
         print*,'Error. ke1 has been halved more than 500 times'
         print*,'ke1,aa,bb,BL,gg'
         print*,ke1,aa,bb,BL,gg
-        stop
+        error stop 1
        end if
       end if
 
@@ -100,7 +100,7 @@ C      parameters 'a', 'b' and 'B'
          print*,'Error. ke2 has been doubled more than 500 times'
          print*,'ke2,aa,bb,BL,gg'
          print*,ke2,aa,bb,BL,gg
-         stop
+         error stop 1
        end if
       end if
      

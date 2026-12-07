@@ -15,9 +15,9 @@
       REAL FLAT,FLON
       CHARACTER*100 ANAME
       COMMON /VSTORE/ NLON1,NLAT1,NPRESS1,VP,VT,VVMR
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       if(idiag.gt.0)print*,'Calling interpvivien'
       if(idiag.gt.0)print*,'NLON1 = ',NLON1
@@ -29,12 +29,12 @@
         IF(NLON.NE.NLON1)THEN
          print*,'Error in interpvivien.f'
          PRINT*,'NLON1 <> NLON',NLON1,NLON
-         STOP
+         error stop 1
         ENDIF
         IF(NLAT.NE.NLAT1)THEN
          PRINT*,'Error in interpvivien.f'
          PRINT*,'NLAT1 <> NLAT',NLAT1,NLAT
-         STOP
+         error stop 1
         ENDIF
         READ(12,*)(VLON(I),I=1,NLON)
         READ(12,*)(VLAT(I),I=1,NLAT)
@@ -42,7 +42,7 @@
         IF(NPRESS.NE.NPRESS1)THEN
          PRINT*,'Error in interpvivien.f'
          PRINT*,'NPRESS1 <> NPRESS',NPRESS1,NPRESS
-         STOP
+         error stop 1
         ENDIF
 
         READ(12,*)(VP(I),I=1,NPRESS)
@@ -95,7 +95,7 @@ C     Find closest point in stored array
       IF(JLAT.LT.0.0)THEN
         PRINT*,'Cannot locate JLAT'
         PRINT*,XLAT,VLAT(1),VLAT(NLAT)
-        STOP
+        error stop 1
       ENDIF
 
       JLON1=-1
@@ -126,7 +126,7 @@ C        Xlon must be in range VLON(NLON) to 360.
       IF(JLON1.LT.0.0)THEN
         PRINT*,'Cannot locate JLON1'
         PRINT*,XLON,VLON(1),VLON(NLON)
-        STOP
+        error stop 1
       ENDIF
 
 

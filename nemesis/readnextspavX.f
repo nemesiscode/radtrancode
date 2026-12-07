@@ -51,8 +51,9 @@ C     ****************************************************************
       real xlat,xlon,woff,x,wgeom(mgeom,mav),flat(mgeom,mav),fwhm
       real flon(mgeom,mav),xfac
       integer nconv(mgeom),lspec,ngeom,igeom,nav(mgeom),iform
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 1     format(a)
 
@@ -67,7 +68,7 @@ C     ****************************************************************
       if(ngeom.gt.mgeom)then
        print*,'Error in readnextspavX.f - ngeom > mgeom'
        print*,ngeom,mgeom
-       stop
+       error stop 1
       endif
 
       ny = 0
@@ -77,13 +78,13 @@ C     ****************************************************************
        if(nconv(igeom).gt.mconv)then
         print*,'Error in readnextspavX.f - nconv(igeom) > mconv'
         print*,igeom,nconv(igeom),mconv
-        stop
+        error stop 1
        endif
        read(lspec,*)nav(igeom)
        if(nav(igeom).gt.mav)then
         print*,'Error in readnextspavX.f - nav(igeom)>mav'
         print*,igeom,nav(igeom),mav
-        stop
+        error stop 1
        endif
 
        do i=1,nav(igeom)
@@ -100,7 +101,7 @@ C     ****************************************************************
         if(ny.gt.my)then
          print*,'Error in readnextspavX.f - ny > my'
          print*,igeom,i,ny,my
-         stop
+         error stop 1
         endif
  
         yx=yx*xfac

@@ -259,7 +259,7 @@ C     Make sure input files are OK
       CALL readrefhead(runname,npro,nvmr,gasgiant)
       if(npro.gt.maxpro)then
        print*,'Error in Nemesis. npro > maxpro : ',npro,maxpro
-       stop
+       error stop 1
       endif
 
 
@@ -342,7 +342,7 @@ C      open previous raw retrieval file (copied to .pre)
        if(nspec+ioff-1.gt.nspecx)then
         print*,'.pre file does not contain enough'
         print*,'retrievals'
-        stop
+        error stop 1
        endif
       endif
 

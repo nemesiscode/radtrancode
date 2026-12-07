@@ -88,9 +88,9 @@ C     **************************************************************
       real vem(maxsec),emissivity(maxsec)
 
       common/intrad/fintrad,fintname
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C     jradf and jloggf are passed via the planrad common block
       jradf=jrad

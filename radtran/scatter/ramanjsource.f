@@ -130,6 +130,6 @@ C       Assume triangular ILS so average J over target bin and one either side.
       print*,'Raman source function computed to lie within'
       print*,'current bin. Need to use JRAMAN array with smaller'
       print*,'step-size'
-      STOP
+      error stop 1
 
       END

@@ -38,8 +38,9 @@ C       bins, paths, etc.)
 	REAL UT(MAXLAY),VT(MAXLAY),FWHMK,DELVK,UT2(MAXLAY)
         INTEGER IOFF(MAXLAY,4)
         LOGICAL INTERP
-        integer idiag,iquiet
-        common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 	COMMON /INTERPK/LUN,IRECK,XMIN,DELX,FRACX,P,NP,T,T2,NT,
      1			NG,DELVK,FWHMK,G_ORD,DELG,KOUT,DKOUTDT
@@ -185,7 +186,7 @@ C          table BELOW that requested, already set up in read_klist.f.
          if(NTAB.gt.MTAB)then
           print*,'Error in get_kg, NTAB>MTAB'
           print*,NTAB,MTAB
-          stop
+          error stop 1
          endif
 
          DO I=1,NTAB

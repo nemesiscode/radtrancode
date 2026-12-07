@@ -47,6 +47,10 @@ C     ****************************************************************
       PARAMETER(MWAVE=500)
       REAL VMIN,VMAX,DELV,VWAVE(MWAVE)
 
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
       NPHASE=100
       DTR = PI/180.0
 
@@ -64,9 +68,9 @@ C     Read in scattering properties of dust
       CALL GETHG(XHGFILE,NCONT1,NLAMBDA,XLAMBDA,PHASED)
 
       IF(NCONT1.NE.NCONT)THEN
-       PRINT*,'.pha file is incompatible with dust.prf file'
+       PRINT*,'.pha fileï¿½is incompatible with dust.prf file'
        PRINT*,'NCONT1,NCONT = ',NCONT1,NCONT
-       STOP
+       error stop 1
       ENDIF
 
       CALL PROMPT('Enter starting altitude : ')

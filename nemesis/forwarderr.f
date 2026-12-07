@@ -35,7 +35,7 @@ C     Set measurement vector and source vector lengths here.
       IF(NP.GT.MCONV)THEN
        PRINT*,'Error in forwarderr.f. File has too many wavelengths'
        PRINT*,NP,MCONV
-       STOP
+       error stop 1
       ENDIF
 
       DO I=1,NP
@@ -50,7 +50,7 @@ C     Set measurement vector and source vector lengths here.
         IF(X.LT.V1(1).OR.X.GT.V1(NP))THEN
          PRINT*,'Error in forwarderr.f : wavelength not covered'
          PRINT*,X,V1(1),V1(NP)
-         STOP
+         error stop 1
         ENDIF
         CALL INTERP(V1,R1,NP,Y,X)
         RERR(IGEOM,I)=Y

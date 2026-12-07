@@ -13,8 +13,9 @@ C     ***********************************************************************
       integer i,j,ncont1, iunit
       real dummy,omega(maxcon)
       character*100 xscfil,buffer
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       iunit=19
 
@@ -30,13 +31,13 @@ C     ***********************************************************************
        print*,'Error in read_xsec.'
        print*,'ncont in .xsc file is not consistent with driver file'
        print*,'ncont, ncont1 = ',ncont,ncont1
-       stop
+       error stop 1
       end if
       if(ncont.gt.maxcon)then
        print*,'Error in read_xsec.'
        print*,'Too many particle types in xsc file'
        print*,'ncont, maxcon = ',ncont,maxcon
-       stop
+       error stop 1
       end if
 
       j=0
@@ -44,7 +45,7 @@ C     ***********************************************************************
       if(j.gt.maxsec)then
        print*,'Error in read_xsec: Too many wavelengths in xsc file'
        print*,'j, maxsec : ',j,maxsec
-       stop
+       error stop 1
       endif
       read(iunit,*,end=106)vsec(j),(xsec(1,i,j),i=1,ncont)
       read(iunit,*,end=106)(omega(i),i=1,ncont)

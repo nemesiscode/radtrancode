@@ -20,8 +20,9 @@ C     *******************************************************************
       character*30 scatfile(maxcon)
       character*100 radfile
       logical unitok, unitop
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       inquire (unit=ulog, exist=unitok, opened=unitop)
       if(idiag.gt.0)then

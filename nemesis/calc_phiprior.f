@@ -26,9 +26,9 @@ C     *******************************************************************
       double precision sai(mx,mx),phi1,phi2,a(my,my),b(my,my)
       double precision bt(my,my),c(my,my)
       integer i,j,a1,a2,b1,b2,bt1,bt2,c1,c2
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
-     
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       do i=1,nx
        do j=1,nx

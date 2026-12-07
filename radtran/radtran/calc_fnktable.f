@@ -125,8 +125,9 @@ C DEL_G: Gauss-Legendre weights for integration.
 C **** all these are now defined by zgauleg.f ***
 
       CHARACTER*100 KTAFIL
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C******************************** CODE *********************************
 
@@ -140,7 +141,11 @@ C     Set NFIL to -1 to stop calc_fkdist_wavec trying to average over a
 C     filter function
 
       NFIL=-1
-      idiag=1
+      
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
 
       CALL PROMPT('Enter NG : ')
       READ*,NG
@@ -353,7 +358,7 @@ cc            WRITE(*,*)'Pressure, temperature: ',P1,TE1
               print*,'! esumset needs del_g setting by hand !'
               print*,'! update routine or do it manually    !'
               print*,'!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!'
-              STOP  
+              error stop 1
               CALL ESUMSET(KNU0,DELAD,Y0,EL,SFB,cb1,cb2,QROT,P1,TE1,
      1        FRAC,XE,YE,SIGE,MDATA,G_ORD,K_G,NG)
               ALAMDA1 = 2000.

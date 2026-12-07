@@ -122,7 +122,7 @@ C      print*,GALB
       IF(NPHOT.GT.MPHOT)THEN
        PRINT*,'Error in MCPHOTONCK NPHOT > MPHOT'
        PRINT*,NPHOT,MPHOT
-       STOP
+       error stop 1
       ENDIF
 
       SCOS = COS(DEVSUN*PI/180.0)

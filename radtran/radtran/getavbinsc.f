@@ -38,8 +38,9 @@ C     ***************************************************************
       REAL DELV,V1,V2,FBIN(MBIN),WFWHM,MAXDV,DV,WCEN1
       INTEGER NFILBIN
       REAL WFIL(MBIN), TFIL(MBIN), WAVE, VFIL(MBIN), XFRAC
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C      print*,NPOINT,KWAVE
 C      do i=1,npoint
@@ -229,7 +230,7 @@ C       NYQUIST SAMPLED BAND DATA
       ELSE
         PRINT*,'GETAVBINSC - STEP OF BAND MODEL IS NOT RECOGNISED'
         print*,'FWHMIN(1),DELV',FWHMIN(1),DELV
-        STOP
+        error stop 1
       ENDIF
 
       IF(NAV.EQ.0)THEN

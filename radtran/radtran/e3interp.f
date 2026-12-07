@@ -24,8 +24,9 @@ C     ********************************************************
       logical isnan,ntest
       character*100 ipfile,buffer
       common /e3table/tabtran,tabe3,egrad
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       dtrans=1.0/float(mtab-1)
 

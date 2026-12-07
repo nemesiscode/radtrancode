@@ -18,7 +18,7 @@ C     *************************************************
         print*,'Surface emissivity file not consistent with'
         print*,'convolution wavelength : ',vconv
         print*,'vem : ',vem(1),vem(nem)
-        stop
+        error stop 1
       endif
 
       do i=1,nem-1

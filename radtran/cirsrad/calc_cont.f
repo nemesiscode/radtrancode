@@ -74,8 +74,9 @@ C     General variables ...
 C     GASCON switches
       INCLUDE '../includes/gascom.f'
       INCLUDE '../includes/lcocom.f'
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C******************************** CODE *********************************
 

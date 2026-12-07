@@ -23,10 +23,13 @@ C variable declarations
 
 C k is the master-table of absorption co-efficients
       character*100 opfile
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
-      idiag=1
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
 
       print*,'Program FPARATABLE - calculates pressure-induced'
       print*,'                   absorption co-efficients.'

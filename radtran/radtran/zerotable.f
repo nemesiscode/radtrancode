@@ -105,8 +105,9 @@ cc     4           0. /
       CHARACTER*100 OPFILE
       REAL VMIN,FWHM,DELV
       INTEGER NPOINT
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C******************************** CODE *********************************
 
@@ -117,7 +118,10 @@ C program since execution.
       rate = REAL(cr)
       call system_clock(time1)
 
-      idiag=1
+
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
 
       WRITE(*,*)'Enter wavenumber minumum : '
       READ*,VMIN

@@ -15,6 +15,10 @@ C     *********************************************************************
       REAL CONT(MAXCON),XCORR(MAXCON),H
 C     *******************************************
 
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
 
       CALL PROMPT('Enter name of input dust profile?')
       READ(*,10)IPFILE

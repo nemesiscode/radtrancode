@@ -119,8 +119,10 @@ C     Set measurement vector and source vector lengths here.
       double precision dd(mx,my),aa(mx,mx)
 
       real phi,ophi,chisq,xchi,oxchi
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
+
 C     **************************** CODE ********************************
 
 
@@ -179,7 +181,7 @@ C     Calculate inverse of sa.
        print*,'Coreret, sa does not invert cleanly'
        print*,'Aborting...'
        print*,'***********************************'
-       stop
+       error stop 1
       endif
 
 
@@ -216,7 +218,7 @@ C        Just substituting parameters from .pre file
         if(xdiff.gt.lat_tolerance)then
           print*,'Coreret: Aborting - latitudes inconsistent'
           print*,xlatx,xlat
-          stop
+          error stop 1
         endif
          
         do ivarx=1,nvarx
@@ -231,7 +233,7 @@ C        Just substituting parameters from .pre file
           print*,'ivar,varident : ',ivar,(varident(ivar,j),j=1,3)
           print*,'ivarx,varidentx : ',ivarx,(varidentx(ivarx,j),j=1,3)
              endif
-             stop
+             error stop 1
            endif
           endif
          enddo
@@ -307,7 +309,7 @@ C      Calculate inverse of se
         print*,'Coreret, se does not invert cleanly'
         print*,'Aborting...'
         print*,'***********************************'
-        stop
+        error stop 1
        endif
 
       endif
@@ -410,7 +412,7 @@ C        Check to see if log numbers have gone out of range
            alambda = alambda*10.0               ! increase Marquardt brake
            if(alambda.gt.1e30)then
             print*,'Death spiral - stopping'
-            stop
+            error stop 1
            endif
            goto 145
           endif

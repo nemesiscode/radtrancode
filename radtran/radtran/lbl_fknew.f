@@ -208,8 +208,9 @@ c arrays to pre-tabulate some stuff so speed it up
       integer itest
 c maxlin is read in from lincom.f
       integer line_done(maxlin)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C******************************** CODE *********************************
 

@@ -80,8 +80,9 @@ C     ********** Scattering variables **********************
       CHARACTER*100 ANAME
       REAL DNU
       INTEGER IPARA
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C     ******************************************************
 
@@ -90,10 +91,13 @@ C     *******************************************************
 C     ****************   CODE *******************************
 C     *******************************************************
 
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
 C     Read in reference gas information data
       CALL RESERVEGAS
 
-      idiag=1
+      
 C     ----------- Scattering phase function initialisation --------------
       xwave(1)=-1                       ! Reset to force read of hgphase*
 C                                         files.
@@ -120,7 +124,7 @@ C     Make sure input files are OK
       CALL readrefhead(runname,npro,nvmr,gasgiant)
       if(npro.gt.maxpro)then
        print*,'Error in NemesisL. npro > maxpro : ',npro,maxpro
-       stop
+       error stop 1
       endif
 
       if(idiag.gt.0)print*,'Files OK'
@@ -224,7 +228,7 @@ C     if present.
          if(occult.eq.1)then
           print*,'Error in NemesisL. Flux-ratio calculation defined'
           print*,'but no solar file exists'
-          stop
+          error stop 1
          endif
       endif
 
@@ -257,7 +261,7 @@ C      open previous raw retrieval file (copied to .pre)
        if(nspec+ioff-1.gt.nspecx)then
         print*,'.pre file does not contain enough'
         print*,'retrievals'
-        stop
+        error stop 1
        endif
 
        if(lin.eq.4)then
@@ -268,7 +272,7 @@ C      open previous raw retrieval file (copied to .pre)
         if(nspec+ioff-1.gt.nspecx)then
          print*,'.prx file does not contain enough'
          print*,'retrievals'
-         stop
+         error stop 1
         endif
        endif
 

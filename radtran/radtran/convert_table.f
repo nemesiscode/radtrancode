@@ -22,17 +22,22 @@ C     MAXOUT the maximum number of output points
       REAL TE1,TEMP1(MAXK),PRESS1(MAXK),TABLE(MAXK,MAXK,MAXG)
       REAL G_ORD(MAXG),K_G(MAXG),DEL_G(MAXG)
       REAL VCEN(MAXBIN)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
-      idiag=1
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
+      
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
 
       WRITE(*,*)'Enter number of 4-byte words per record.'
       CALL PROMPT('old files = 2, new files = 1 : ')  
       READ*,NW
       IF(NW.LT.1.OR.NW.GT.2)THEN
        PRINT*,'NW must be 1 or 2 only!!!'
-       STOP
+       error stop 1
       ENDIF
 
       IRECL = NW*ISYS()
@@ -65,7 +70,7 @@ C     MAXOUT the maximum number of output points
       IF(NG.NE.10.AND.NG.NE.20)THEN
        PRINT*,'Convert_table is currently limited to NG=10 or NG=20'
        PRINT*,'Aborting'
-       STOP
+       error stop 1
       ENDIF
       WRITE(LUN1,*)'VMIN,DELV,FWHM = ',VMIN,DELV,FWHM
       print*,'VMIN,DELV,FWHM = ',VMIN,DELV,FWHM

@@ -78,6 +78,10 @@ C       and so molecular weight can be calculated at each level.
 C 
 C-----------------------------------------------------------------------  
 
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
       WRITE(*,*)'Enter name of temp/press profile file: '
       READ(*,10)ipfile
 10    FORMAT(A)

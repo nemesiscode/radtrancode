@@ -94,8 +94,9 @@ C     ************************************************************************
       integer nvarx,varidentx(mvar,3),ivarx
       real varparamx(mvar,mparam),xsc(maxsec,maxgas)
       real ssa(maxsec,maxgas)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       logical gasgiant
 

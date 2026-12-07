@@ -42,9 +42,9 @@ C     The actual temperature values are variable (read-in).
       real u,t,temp1,dudt
       integer cv,ct,pindex,i,j,ii,jj,kk
       logical fexist
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C     ----------------------------------------------------------------------
 
@@ -69,8 +69,8 @@ C       9............H2-CH4
          if(fexist)then
            if(idiag.gt.0)print*,'ciaread. Reading File = ',aname1
          else
-           if(idiag.gt.0)print*,'Ciaread. File does not exist',aname1
-           stop
+           print*,'Ciaread. File does not exist',aname1
+           error stop 1
          endif
            
 

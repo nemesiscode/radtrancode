@@ -69,7 +69,7 @@ C=======================================================================
           WRITE(*,*)' '
           WRITE(*,*)' Accepted DBRECL for NFORM = 0, either 100,112.'
           WRITE(*,*)' NFORM, DBRECL = ',NFORM,DBRECL
-          STOP
+          error stop 1
         ENDIF
  
       ELSE IF(NFORM.EQ.1)THEN
@@ -114,7 +114,7 @@ C used. Also ignores quantum numbers in this format
           WRITE(*,*)' '
           WRITE(*,*)' Accepted DBRECL for NFORM = 1, either 80,82,120.'
           WRITE(*,*)' NFORM, DBRECL = ',NFORM,DBRECL
-          STOP
+          error stop 1
         ENDIF
       ELSE IF(NFORM.EQ.2)THEN
 C HITRAN with temperature coefficient of self-broadening in the transition
@@ -127,7 +127,7 @@ C probability column.
      1   F4.2,F8.6,I3,I3,A9,A9,3I1,3I2)
       ELSE
       WRITE(*,*)' PRINTLINE.f :: Invalid data format.Stopping program.'
-        STOP
+        error stop 1
       ENDIF
 
       RETURN

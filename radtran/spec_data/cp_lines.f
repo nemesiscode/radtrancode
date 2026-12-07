@@ -103,5 +103,5 @@ C
       LINE=LSTLIN-FSTLIN+1
       WRITE(*,112)LINE
 112   FORMAT(1X,I8,' lines copied')
-      STOP
+      error stop 1
       END

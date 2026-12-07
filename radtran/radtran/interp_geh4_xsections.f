@@ -26,8 +26,9 @@ C     These papameters define the contents of the x section file
       parameter (offset=9)
       real wgeh4x(nwave),kgeh4x(nwave,ntemps),tempgeh4x(ntemps)
       common /geh4xtable/wgeh4x,tempgeh4x,kgeh4x      
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       ipfile = 'uvXsect_GeH4_Chen_1991.dat'
 

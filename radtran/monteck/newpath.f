@@ -66,19 +66,19 @@ C     ------------------------------------------------------------------
       IF(NGAS.GT.MAXGAS)THEN
        PRINT*,'NEWPATH: NGAS > MAXGAS'
        PRINT*,NGAS,MAXGAS
-       STOP
+       error stop 1
       ENDIF
 
       IF(NCONT.GT.MAXCON)THEN
        PRINT*,'NEWPATH: NCONT > MAXCON'
        PRINT*,NCONT,MAXCON
-       STOP
+       error stop 1
       ENDIF
 
       IF(NPRO.GT.MAXPRO)THEN
        PRINT*,'NEWPATH: NPRO > MAXPRO'
        PRINT*,NPRO,MAXPRO
-       STOP
+       error stop 1
       ENDIF
 
       DELS0=50.0		! default max. path length (km)

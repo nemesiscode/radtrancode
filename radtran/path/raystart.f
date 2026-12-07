@@ -62,7 +62,7 @@ C     See if ray hits surface
          angle = asin(rbot*sin(pi-inp_angle*dtr)/rtop)/dtr
         else
          print*,'raystart: ipzen must be 0 or 2'
-         stop
+         error stop 1
         endif
       endif
 

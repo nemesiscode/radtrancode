@@ -1160,7 +1160,7 @@ c        z compiler option which creates debug symbol table.
       IF ( FATAL )  THEN
          WRITE (*,'(//,2A,//)')  ' ******* ERROR >>>>>>  ', MESSAG
 C         IF( Cray )  CALL  SYMDUMP()
-         STOP
+         error stop 1
       END IF
 
       NumMsg = NumMsg + 1

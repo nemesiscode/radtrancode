@@ -30,8 +30,9 @@ C     **************************************************************************
       REAL xref(maxpro),xnew(maxpro),slopex,dp,dch4,xnew1(maxpro)
       REAL tmp,pch4(maxpro)
       real SCH40,SCH41
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C     Thermodynamic sata extracted from Handbook of Physics and Chemistry and
 C     Kaye and Labyfor PRAXIS book. 

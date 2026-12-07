@@ -33,8 +33,10 @@ C       bins, paths, etc.)
         DOUBLE PRECISION sum,sumf,yi,yold
 	CHARACTER*100	runname
         LOGICAL		xnorm
-        integer idiag,iquiet
-        common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
 C-----------------------------------------------------------------------
 C
 C	Do a quick check first. Extrapolate end points if needed.

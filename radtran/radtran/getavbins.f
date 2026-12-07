@@ -31,9 +31,9 @@ C     ***************************************************************
       REAL W1,W2,X1,X2,WAVEIN(MBIN),FWHMIN(MBIN),FRAC(MBIN)
       INTEGER IAV(MBIN)
       REAL DELV,V1,V2,FBIN(MBIN)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       if(idiag.gt.0)print*,'fwhmX',FWHMIN(1),DELV,W1,W2,IWAVE
 
@@ -144,7 +144,7 @@ C          print*,NAV,FBIN(NAV)
       ELSE
         PRINT*,'GETAVBINS - STEP OF BAND MODEL IS NOT RECOGNISED'
         print*,'FWHMIN(1),DELV',FWHMIN(1),DELV
-        STOP
+        error stop 1
       ENDIF
 
       if(idiag.gt.0)print*,'NAV = ',NAV
@@ -164,7 +164,7 @@ C        PRINT*,I,IAV(I),FBIN(I)
       ELSE
        IF(ABS(SUM-1.0).GT.0.01)THEN
         PRINT*,'Error in Getavbins - sum of weights does not add to 1.0'
-        STOP
+        error stop 1
        ENDIF
       ENDIF
       RETURN

@@ -174,7 +174,7 @@ C     Make sure input files are OK
       CALL readrefhead(runname,npro,nvmr,gasgiant)
       if(npro.gt.maxpro)then
        print*,'Error in Nemesis. npro > maxpro : ',npro,maxpro
-       stop
+       error stop 1
       endif
 
       print*,'Files OK',gasgiant
@@ -191,7 +191,7 @@ C     Also read in whether scattering is required (iscat)
 
       if(iscat.ne.0)then
        print*,'Nemesisdisc does not work for iscat <> 0'
-       stop
+       error stop 1
       endif
 
 C     Read any wavenumber offset to add to measured spectra
@@ -232,7 +232,7 @@ C              propagation of retrieval errors).
       print*,'iform1 = ',iform1
       if(iform1.ne.1.and.iform1.ne.3)then
        print*,'Error in input file. Iform can be 1 or 3 for Nemesisdisc'
-       stop
+       error stop 1
       endif
 
 C     See if there is a solar or stellar reference spectrum and read in
@@ -246,7 +246,7 @@ C     if present.
        if(iform1.eq.1)then
         print*,'Error in Nemesisdisc. Flux-ratio calculation defined'
         print*,'or assumed, but no solar file present'
-        stop
+        error stop 1
        endif
       endif
 
@@ -279,7 +279,7 @@ C      open previous raw retrieval file (copied to .pre)
        if(nspec+ioff-1.gt.nspecx)then
         print*,'.pre file does not contain enough'
         print*,'retrievals'
-        stop
+        error stop 1
        endif
       endif
 

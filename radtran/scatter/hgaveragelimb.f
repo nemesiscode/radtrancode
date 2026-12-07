@@ -33,8 +33,9 @@ C     ***************************************************************
       real tf(maxcon),tg1(maxcon),tg2(maxcon)
       double precision f,g1,g2,eps(maxlay),omega
       real frac,sfrac,taur,tauscat,tau1
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       do 10 j=1,ncont
        call read_hg(vwave,j,ncont,f,g1,g2)

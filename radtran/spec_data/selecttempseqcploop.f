@@ -351,7 +351,7 @@ C      Find point in database where wavenumber is equal to VMIN
 
 1001  CONTINUE
 
-      STOP
+      error stop 1
 
       END
 ************************************************************************

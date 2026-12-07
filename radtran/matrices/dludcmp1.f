@@ -53,12 +53,12 @@ C******************************** CODE *********************************
 
       IF(NDIM.GT.MDIM)THEN
        PRINT*,'Error: DLUDCMP1.F: NDIM > MDIM',NDIM,MDIM
-       STOP
+       error stop 1
       ENDIF
 
       IF(MDIM.GT.IDIM)THEN
        PRINT*,'Error: DLUDCMP1.F: MDIM > IDIM',MDIM,IDIM
-       STOP
+       error stop 1
       ENDIF
 
       D = 1.0                          ! no row interchanges yet.

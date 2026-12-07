@@ -25,6 +25,10 @@ C      CHARACTER*100 IPFILE
       REAL D0,XM1,D,RHO(1000),LATITUDE
 C     *******************************************
 
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
       CALL RESERVEGAS
 
       CALL PROMPT('Enter name of temp/press profile file?')
@@ -241,7 +245,7 @@ C       Calculate air density in g/cm3
        ELSE
           WRITE(6,*) 'Dust model specified as something other than 1-5'
           WRITE(6,*) 'Stopped in Dust_profile'
-          STOP
+          error stop 1
        END IF
 
 C      Now integrate the specific dust concentrations to estimate the total

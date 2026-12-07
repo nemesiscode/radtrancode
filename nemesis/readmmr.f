@@ -21,8 +21,9 @@ C     ****************************************************************
 	real n,k,l,lnew!,first,second,dlambda
 	integer io, nspec, ispec
 	logical mmexist
-        integer idiag,iquiet
-        common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C	counthead = 1
 

@@ -31,9 +31,9 @@ C     MAXOUT the maximum number of output points
 
       REAL VMIN1,DELV1,FWHM1
       INTEGER NPOINT1
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       IRECL=ISYS()
 
@@ -53,7 +53,7 @@ C     MAXOUT the maximum number of output points
       IF(NT.LT.0)THEN
        print*,'Error in read_ktable.f. Cannot deal with new ktable'
        print*,'format - NT = ',NT
-       stop
+       error stop 1
       ENDIF
 
       if(idiag.gt.0)PRINT*,'IREC0 = ',IREC0
@@ -61,22 +61,22 @@ C     MAXOUT the maximum number of output points
        PRINT*,'Read_ktable. IDGAS1 <> IDGAS'
        PRINT*,'Table has : ',IDGAS1,ISOGAS1
        PRINT*,'Expecting : ',IDGAS,ISOGAS
-       STOP
+       error stop 1
       END IF
 
       IF(ISOGAS1.NE.ISOGAS)THEN
        PRINT*,'Read_ktable. ISOGAS1 <> ISOGAS'
-       STOP
+       error stop 1
       END IF
 
       IF(DELV1.NE.DELV)THEN
        PRINT*,'Read_ktable. DELV1 <> DELV'
-       STOP
+       error stop 1
       END IF
 
       IF(FWHM1.NE.FWHM)THEN
        PRINT*,'Read_ktable. FWHM1 <> FWHM'
-       STOP
+       error stop 1
       END IF
 
       VMAX = VMIN + (NPOINT-1)*DELV
@@ -84,12 +84,12 @@ C     MAXOUT the maximum number of output points
 
       IF(VMIN.LT.VMIN1)THEN
        PRINT*,'Read_ktable. VMIN < VMIN1'
-       STOP
+       error stop 1
       END IF
 
       IF(VMAX.GT.VMAX1)THEN
        PRINT*,'Read_ktable. VMAX > VMAX1'
-       STOP
+       error stop 1
       END IF
 
       IREC=11

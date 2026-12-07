@@ -92,8 +92,9 @@ C T: K-table temperatures [Kelvin].
       INTEGER IOFF(MAXLAY,4),CT1,CT2
       REAL UT(MAXLAY),VT(MAXLAY),TDUDT(MAXLAY),FWHMK,DELVK
       REAL UT2(MAXLAY),TDUDT2(MAXLAY),DUDT2
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       LOGICAL COINC,KLOG,NTEST,ISNAN
 
@@ -287,7 +288,7 @@ C        coinc=.true.
         if(ntab.gt.MTAB)then
          print*,'Error in get_kg, NTAB>MTAB'
          print*,NTAB,MTAB
-         stop
+         error stop 1
         endif
 C       Read in table at or below current wavelength
         DO I=1,ntab

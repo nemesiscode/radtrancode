@@ -105,8 +105,9 @@ C     **************************************************************
 
       real stelrad,solwave(maxbin),solrad(maxbin)
       integer solnpt,iform
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       common /solardat/iread, iform, stelrad, solwave, solrad,  solnpt
 
@@ -277,7 +278,7 @@ C     Read in base heights from '.drv' file
        print*,'You should not be doing explicit FOV averaging with'
        print*,'forwardPT. All averaging is done implicitly.'
        print*,'Aborting...'
-       stop
+       error stop 1
       endif
          
       if(idiag.gt.0)print*,'Iav,nconv1 = ',iav,nconv1

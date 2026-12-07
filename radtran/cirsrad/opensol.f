@@ -21,9 +21,15 @@ C     ****************************************************************
         read(46,1)solname
       close(46)
 
-C     Fill in path to the raddata directory
-      call datarchive(solname)
-
+      if (solname(1:2) .EQ. '-1') then 
+        print*,'Using <runname>.sol file as stellar flux file.'
+        solname = solfile
+      else
+        print*,'<runname>.sol contains the name of a stellar flux'
+        print*,'file in the <repo>/raddata directory'
+        call datarchive(solname)
+      endif
+      
       return
 
       end     

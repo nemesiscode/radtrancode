@@ -14,6 +14,12 @@ C     ***********************************************************************
       real layht,layang,angle,length,limit
       integer gid,pid,iid,laybot
       logical limb, pmr
+      
+      
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+      
+      
       call prompt('Enter name of output .pat file : ')
       read(5,1)infile
       call file(infile,patfile,'pat')

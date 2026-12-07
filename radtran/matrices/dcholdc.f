@@ -44,12 +44,12 @@ C     Read in IDIM from common file.
  
       IF(NDIM.GT.MDIM)THEN
        PRINT*,'Error: DCHOLDC.F: NDIM > MDIM',NDIM,MDIM
-       STOP
+       error stop 1
       ENDIF
 
       IF(MDIM.GT.IDIM)THEN
        PRINT*,'Error: DCHOLDC.F: MDIM > IDIM',MDIM,IDIM
-       STOP
+       error stop 1
       ENDIF
 
 C     Transfer to read-only array in case of abort.

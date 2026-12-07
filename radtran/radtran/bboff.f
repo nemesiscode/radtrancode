@@ -20,7 +20,7 @@ C     ***************************************************************
       if(ioff.gt.maxbbbin)then
        print*,'Error in bboff.f ioff > maxbbbin'
        print*,'ioff, maxbbbin = ',ioff,maxbbbin
-       stop
+       error stop 1
       endif
 
       bboff = ioff

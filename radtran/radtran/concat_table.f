@@ -42,12 +42,17 @@ C MAXOUT the maximum number of output points
 
       CHARACTER*150 KTAFIL1,KTAFIL2,OPFILE1,OPFILE2,OPFILE3,OUTFIL
       CHARACTER*1 ANS
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C******************************** CODE *********************************
 
-      idiag=1
+      
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
 
       CALL PROMPT('Enter input filename (1) : ')
       READ(5,23)OPFILE1
@@ -115,41 +120,41 @@ C******************************** CODE *********************************
        print*,'DELV1, DELV2 = ',DELV1,DELV2
        print*,'Two tables need to be equally spaced'
        print*,'Aborting'
-       STOP
+       error stop 1
       ENDIF
       IF(FWHM1.NE.FWHM2)THEN
        print*,'FWHM1, FWHM2 = ',FWHM1,FWHM2
        print*,'Two tables should have same FWHM'
        print*,'Aborting'
-       STOP
+       error stop 1
       ENDIF
       IF(NP1.NE.NP2.OR.NT1.NE.NT2)THEN
        PRINT*,'Number of T/P points not same'
        PRINT*,'NP1, NP2 = ',NP1,NP2
        PRINT*,'NT1, NT2 = ',NT1,NT2
-       STOP
+       error stop 1
       ENDIF
 
       IF(NG1.NE.NG2)THEN
        PRINT*,'NG1 <> NG2',NG1,NG2
-       STOP
+       error stop 1
       ENDIF
 
       IF(IDGAS1.NE.IDGAS2)THEN
        PRINT*,'IDGAS1 <> IDGAS2',IDGAS1,IDGAS2
-       STOP
+       error stop 1
       ENDIF
 
       IF(ISOGAS1.NE.ISOGAS2)THEN
        PRINT*,'ISOGAS1 <> ISOGAS2',ISOGAS1,ISOGAS2
-       STOP
+       error stop 1
       ENDIF
 
 
       IF(VMIN1.GT.VMIN2)THEN
        print*,'Input files in wrong order'
        print*,'VMIN1,VMIN2',VMIN1,VMIN2
-       STOP
+       error stop 1
       ENDIF
 
       IREC=11
@@ -162,7 +167,7 @@ C******************************** CODE *********************************
          PRINT*,'Continue (Y/N)?'
          READ(5,23)ANS
          IF(ANS.NE.'Y'.AND.ANS.NE.'y')THEN
-          STOP
+          error stop 1
          ENDIF
         ENDIF
 296   CONTINUE
@@ -176,7 +181,7 @@ C******************************** CODE *********************************
          PRINT*,'Continue (Y/N)?'
          READ(5,23)ANS
          IF(ANS.NE.'Y'.AND.ANS.NE.'y')THEN
-          STOP
+          error stop 1
          ENDIF
         ENDIF
 398   CONTINUE
@@ -191,7 +196,7 @@ C******************************** CODE *********************************
          PRINT*,'Continue (Y/N)?'
          READ(5,23)ANS
          IF(ANS.NE.'Y'.AND.ANS.NE.'y')THEN
-          STOP
+          error stop 1
          ENDIF
         ENDIF 
         IREC = IREC + 1
@@ -206,7 +211,7 @@ C******************************** CODE *********************************
          PRINT*,'Continue (Y/N)?'
          READ(5,23)ANS
          IF(ANS.NE.'Y'.AND.ANS.NE.'y')THEN
-          STOP
+          error stop 1
          ENDIF
         ENDIF 
         IREC = IREC + 1
@@ -222,7 +227,7 @@ C         print*,I,J,PTEMP1(I,J),PTEMP2(I,J)
           PRINT*,'Continue (Y/N)?'
           READ(5,23)ANS
           IF(ANS.NE.'Y'.AND.ANS.NE.'y')THEN
-           STOP
+           error stop 1
           ENDIF
          ENDIF 
          IREC = IREC + 1

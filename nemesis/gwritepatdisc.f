@@ -111,7 +111,7 @@ C     Is observation at limb? (coded with -ve emission angle where
 C     sol_ang is then the tangent altitude)
       IF(EMISS_ANG.LT.0.0)THEN
        print*,'Emiss_ang cannot be < 0 for disc-average calcations'
-       STOP
+       error stop 1
       ENDIF       
 
       WRITE(31,1)'layer'
@@ -153,7 +153,7 @@ C     sol_ang is then the tangent altitude)
        WRITE(31,1)'noscatter'
       ELSE
        PRINT*,'ISCAT <> 0, not compatible with gwritepatdisc.f'
-       STOP
+       error stop 1
       ENDIF
       WRITE(31,1)'nowf'
       WRITE(31,1)'nocg'

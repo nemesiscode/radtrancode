@@ -87,8 +87,9 @@ C       bins, paths, etc.)
 	CHARACTER*100	logfil, drvfil, radfile, xscfil
 
         common/scatd/mu1, wt1, galb
-        integer idiag,iquiet
-        common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C-----------------------------------------------------------------------
 C
@@ -144,7 +145,7 @@ C-----------------------------------------------------------------------
 
       	IF (NOUT.GT.MAXOUT3) THEN
         	WRITE(*,1080)
-        	STOP
+        	error stop 1
       	ENDIF
 
 C-----------------------------------------------------------------------

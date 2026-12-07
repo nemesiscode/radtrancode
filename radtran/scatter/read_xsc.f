@@ -26,7 +26,7 @@ C     ***********************************************************************
        print*,'Error in read_xsc.'
        print*,'ncont in .xsc file is not consistent'
        print*,'ncont, ncont1 = ',ncont,ncont1
-       stop
+       error stop 1
       end if
 
       ncont=ncont1

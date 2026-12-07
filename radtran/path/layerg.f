@@ -74,8 +74,10 @@ C DUDS: Number of molecules per cm2 per km along the path
 
       CHARACTER*(*) TEXT
       CHARACTER*100 HEADER
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
 C********************************* CODE ********************************
 
 C Setting defaults for the layer parameters defined in laycom.f
@@ -121,7 +123,7 @@ C Looking for keywords in file
         WRITE(*,*)' Stopping program.'
         WRITE(*,*)' '
         WRITE(*,*)' Invalid keyword: ',text
-        STOP
+        error stop 1
       ENDIF
       GOTO 2
 3     CONTINUE
@@ -131,7 +133,7 @@ C Looking for keywords in file
         WRITE(*,*)' Stopping program.'
         WRITE(*,*)' '
         WRITE(*,*)' NLAY, MAXLAY: ',NLAY,MAXLAY
-        STOP
+        error stop 1
       ENDIF
 
       IF(NLAY.GT.NPRO.AND.IDIAG.GT.0)THEN
@@ -224,7 +226,7 @@ C        Overwrite NLAY
         WRITE(*,*)' LAYERG.f :: Error: no code for tangent layer type.'
         WRITE(*,*)' Stopping program.'
         WRITE(*,*)' '
-        STOP
+        error stop 1
       ENDIF
 
       DO 200 I=1,NLAY-1
@@ -441,7 +443,7 @@ C Calculating the number of molecules per km per cm2
           WRITE(*,*)' type. Stopping program.'
           WRITE(*,*)' '
           WRITE(*,*)' layint: ',layint
-          STOP
+          error stop 1
 
         ENDIF
 
@@ -500,7 +502,7 @@ C     Now check that layer properties are realistic
        PRINT*,' '
        PRINT*,'Aborting...'
        PRINT*,'***************************************'
-       STOP
+       error stop 1
       ENDIF
 110   CONTINUE
       

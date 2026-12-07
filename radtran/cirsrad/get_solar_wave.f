@@ -25,7 +25,7 @@ C-----------------------------------------------------------------------
 
         if(iread.ne.999)then
          print*,'GET_SOLAR_WAVE: error. No solar spectrum initialised'
-         stop
+         error stop 1
         endif
 
 C        print*,'Get_solar_wave: '

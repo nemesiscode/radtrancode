@@ -58,8 +58,10 @@ C     DUDS = DU/DS = the number of molecules per cm2 per km along the path
       REAL CDENS1(10,10),CDENS2(10,10)
       INTEGER NCLAY(10)
       REAL A,B,C
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
 C--------------------------------------------------------------
 C
 C     setting defaults for the layer parameters defined in laycom.f
@@ -100,7 +102,7 @@ C     looking for keywords in file
         READ(TEXT(7:),*)LAYINT
        ELSE
         CALL WTEXT('invalid layer keyword')
-        STOP
+        error stop 1
         END IF
       GOTO 2
 3     CONTINUE
@@ -214,7 +216,7 @@ C       just using the values at the centre of the layer
         IF(INFATM.AND.L.EQ.NLAY)THEN
 C         fudge so that top layer represents whole of rest of  
           CALL WTEXT('INFATM not implemented yet')
-          STOP
+          error stop 1
          END IF
         DUDS=MODBOLTZ*PRESS(I)/TEMP(I)
         TOTAM(I)=DUDS*(S1-S0)
@@ -258,7 +260,7 @@ C       calculating the number of molecules per km per cm2
         TOTAM(I)=TOTAM(I)*DELS/3.
        ELSE
         CALL WTEXT('unidentified layer integration type LAYINT')
-        STOP
+        error stop 1
         END IF
 
 

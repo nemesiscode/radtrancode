@@ -18,8 +18,9 @@ C     ***********************************************************************
       include '../radtran/includes/arrdef.f'
       real emissivity(maxsec),vem(maxsec)
       character*100 xscfil,buffer
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       iunit=19
 
@@ -33,7 +34,7 @@ C     ***********************************************************************
       read(buffer,*)nem
       if(nem.gt.maxsec)then
        print*,'nem > maxsec ',nem,maxsec
-       stop
+       error stop 1
       endif
       do 344 i=1,nem
         read(iunit,*)vem(i),emissivity(i)

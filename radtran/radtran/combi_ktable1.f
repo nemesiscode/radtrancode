@@ -44,12 +44,17 @@ C stored in the same directory as the rest of the code
       CHARACTER*100 KTAFIL3,KTAFIL4,OPFILE3,OPFILE4
       CHARACTER*100 OPFILEREF,KTAFILREF,OPFILEOUT
       CHARACTER*1 ANS
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C******************************** CODE *********************************
 
-      idiag=1
+      
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
 23    FORMAT(A)
       NW=1
 

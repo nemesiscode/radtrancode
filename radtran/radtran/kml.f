@@ -93,7 +93,7 @@ c      		ke1 = ke1*0.5
      1				'than 500 times'
         		write (*,*) 'dke1,aa,bb,BL,dgg'
         		write (*,*) dke1,aa,bb,BL,dgg
-        		stop
+        		error stop 1
        		end if
       	end if
 
@@ -110,7 +110,7 @@ c        	ke2 = ke2*2.
      1				'than 500 times'
          		write (*,*) 'dke2,aa,bb,BL,dgg'
          		write (*,*) dke2,aa,bb,BL,dgg
-         		stop
+         		error stop 1
        		end if
       	end if
 

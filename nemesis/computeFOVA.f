@@ -11,8 +11,9 @@
       real thcentre,thbore,thetrot,fovcentre(11,9,21)
       character*100 buffer,aname
       common /mcsfov/fovs,fovcentre
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       if(idiag.gt.0)then
        print*,'ComputeFOVA, iread,ichan,ipixA,ipixB,thcentre,thbore'

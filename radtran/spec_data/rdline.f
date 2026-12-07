@@ -31,8 +31,9 @@ C ../includes/dbcom.f stores the linedata base variables (e.g. RELABU).
       DOUBLE PRECISION CC
       PARAMETER (CC=10.)
       COMMON /OVERFLOW/IPOW,IPOW1
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C******************************** CODE *********************************
 
@@ -84,7 +85,7 @@ C          HITRAN160
             ELSE
              print*,'rdline.f : LNISO not defined'
              print*,'ALNISO = ',alniso
-             stop
+             error stop 1
             ENDIF
            ENDIF
           ENDIF
@@ -126,7 +127,7 @@ C        'Oxford2' TheoRETS format
           WRITE(*,*)' '
           WRITE(*,*)' Accepted DBRECL for DBFORM = 0, 100,112,128,160.'
           WRITE(*,*)' DBFORM, DBRECL = ',DBFORM,DBRECL
-          STOP
+          error stop 1
         ENDIF
         
        IF(DBRECL.EQ.52.OR.DBRECL.EQ.55.OR.DBRECL.EQ.65)THEN
@@ -230,7 +231,7 @@ C     1    LNISO,LNID,LNPROB,EXP1,LNWIDS,LNPSH,LNACC,LNREF
           WRITE(*,*)' '
           WRITE(*,*)' Accepted DBRECL for DBFORM = 1, either 80,82,120.'
           WRITE(*,*)' DBFORM, DBRECL = ',DBFORM,DBRECL
-          STOP
+          error stop 1
         ENDIF
       ELSE IF(DBFORM.EQ.2)THEN
 C HITRAN with temperature coefficient of self-broadening in the transition
@@ -243,7 +244,7 @@ C probability column.
      1   F4.2,F8.6,I3,I3,A9,A9,3I1,3I2)
       ELSE
         WRITE(*,*)' RDLINE.f :: Invalid data format. Stopping program.'
-        STOP
+        error stop 1
       ENDIF
 
 C Scaling strengths by 1.E47 to avoid underflow and including exponent
@@ -261,7 +262,7 @@ C bases include many very weak lines
         print*, 'LNSTR EXP > -14, code in danger of overflow'
         print*, 'LNWAVE, LNSTR, EXP = ', LNWAVE, LNSTR, EXP
         print*, 'Aborting'
-        stop        
+        error stop 1
        endif
       
       IF(DBRECL.EQ.160)THEN

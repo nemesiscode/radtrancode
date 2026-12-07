@@ -18,9 +18,9 @@ C     ****************************************************************
       REAL XVMR(MAXGAS),XMOLWT,CALCMOLWT,SH,ATDEPTH,ATDEPTH1
       REAL XDEPTH
       CHARACTER*8 PNAME
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C     **************** Code **************
 

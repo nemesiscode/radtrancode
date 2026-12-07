@@ -75,8 +75,9 @@ C
       DIMENSION FREQ(601), ABSCOEF(601), ALFATOT(601)                   
       DATA OMEGA0,DELOM/2.599,0.0071/                                   
       DATA PHI,DELPHI/-8.19,0.033/                                      
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       Y(X,A,B,C)=A*DEXP((C*X+B)*X)                                      
 

@@ -2,8 +2,12 @@
       character*100 ipfile,opfile,aefile,qcfile
       real flux,Teff,frain
       integer imodel
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
+
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
 
       call reservegas
 

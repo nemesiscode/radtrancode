@@ -59,13 +59,13 @@ C      READ(LUN,404)NGAS1
       IF(DELV.NE.DELV1)THEN
        PRINT*,'Read_bands: Wave step DELV incompatible'
        PRINT*,'DELV, DELV1 = ',DELV,DELV1
-       STOP
+       error stop 1
       END IF
 
       IF(FWHM.NE.FWHM1)THEN
        PRINT*,'Read_bands: Resolution FWHM incompatible'
        PRINT*,'FWHM, FWHM1 = ',FWHM,FWHM1
-       STOP
+       error stop 1
       END IF
 
       IF(VMIN.LT.VMIN1.OR.VMA.GT.VMA1)THEN
@@ -83,7 +83,7 @@ C      READ(LUN,404)NGAS1
        PRINT*,'Read_bands: NGAS > MAXBGAS'
        PRINT*,NGAS,MAXBGAS
        PRINT*,'Reduce NGAS, or increase MAXBGAS and recompile'
-       STOP
+       error stop 1
       ENDIF 
 
       DO 200 I=1,NGAS1

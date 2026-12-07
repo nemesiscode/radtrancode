@@ -1615,7 +1615,7 @@ C	    print*, idspec
             close(78)
          else
             print*,'Abort. file too long'
-            stop
+            error stop 1
          endif
          
 C         print*,'file read OK'

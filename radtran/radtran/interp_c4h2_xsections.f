@@ -26,8 +26,9 @@ C     These papameters define the contents of the x section file
       parameter (offset=9)
       real wc4h2x(nwave),kc4h2x(nwave,ntemps),tempc4h2x(ntemps)
       common /c4h2xtable/wc4h2x,tempc4h2x,kc4h2x      
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       ipfile = 'uvXsect_C4H2_Ferradaz_2009.dat'
 

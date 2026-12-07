@@ -39,12 +39,17 @@ C stored in the same directory as the rest of the code
       REAL TEMP2(MAXK,MAXK),TN(MAXK),TX,X1,X2
       CHARACTER*200 KTAFIL,OPFILE1
       CHARACTER*1 ANS
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C******************************** CODE *********************************
 
-      idiag=1
+      
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
       NERR=0
 
       CALL PROMPT('Enter input filename : ')

@@ -28,6 +28,10 @@ C     Set measurement vector and source vector lengths here.
       character*100 runname,itname,buffer,ename
       logical gasgiant
 
+      
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
       CALL prompt('Enter run name : ')
       READ(5,1)buffer
 1     FORMAT(a)
@@ -36,7 +40,7 @@ C     Set measurement vector and source vector lengths here.
       CALL readrefhead(runname,npro,nvmr,gasgiant)
       if(npro.gt.maxpro)then
        print*,'Error: npro > maxpro : ',npro,maxpro
-       stop
+       error stop 1
       endif
 
 

@@ -113,9 +113,9 @@ C     **************************************************************
       real stelrad,solwave(maxbin),solrad(maxbin)
       real solradius,solomeg,solar,xsol,pi,AU
       parameter (pi=3.1415927, AU=1.49597870e8)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       if(idiag.gt.0)print*,'forwardnoglblL called'
       if(idiag.gt.0)print*,'lin = ',lin
@@ -331,7 +331,7 @@ C           just calculate transmission of path. Assumes no thermal emission int
               enddo
               if(iconv.lt.0)then
                print*,'Error in forwardnoglbl iconv < 0'
-               stop
+               error stop 1
               endif
               ioff1=nconv1*(ipath-1)+iconv
               ytmp(ioff+j)=calcout(ioff1)
@@ -363,7 +363,7 @@ C           just calculate transmission of path. Assumes no thermal emission int
               enddo
               if(iconv.lt.0)then
                print*,'Error in forwardnoglbl iconv < 0'
-               stop
+               error stop 1
               endif
               ioff1=nconv1*(ipath-1)+iconv
               ytmp(ioff+j)=calcout(ioff1)
@@ -402,7 +402,7 @@ C             Get Solar irradiance
               enddo
               if(iconv.lt.0)then
                print*,'Error in forwardnoglbl iconv < 0'
-               stop
+               error stop 1
               endif
               ioff1=nconv1*(ipath-1)+iconv
               ytmp(ioff+j)=calcout(ioff1)*xsol

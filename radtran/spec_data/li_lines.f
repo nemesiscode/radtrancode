@@ -129,5 +129,5 @@ C       the result would be useless for weak lines anyway
 202   FORMAT(1X,5X,'V',4X,6X,'S',6X,3X,'A',3X,3X,'SB',3X,3X,'E',3X,
      1' TDW ',1X,'TDWS',1X,'ID',2X,'ISO')
 
-      STOP
+      error stop 1
       END

@@ -58,8 +58,10 @@ C     Z0 = the distance of the start of the path from the centre of the planet
       LOGICAL DEF,SURFACE
       INTEGER I,J,K,L,M,NPATH1
       REAL S0,S1,STMP,XIFC(MAXCON,MAXPRO)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
 C--------------------------------------------------------------
 C      path file format is atm followed by optional keywords. keyword are:
 C         limb             followed by bottom layer to use
@@ -86,7 +88,7 @@ C
 C         obviously you must have read in a model before you can calculate
 C         layers
         CALL WTEXT('no model defined for atmosphere calc.')
-        STOP
+        error stop 1
       END IF
       
 C     Update radius if it's being fitted  
@@ -174,7 +176,7 @@ C       NONADIR doesn't make sense so DEF must be true
           END IF
          ELSE
           CALL WTEXT('nonadir keyword no allowed')
-          STOP
+          error stop 1
          END IF
        ELSE IF(TEXT(1:4).EQ.'LIMB')THEN
 C       NOLIMB doesn't make sense so DEF must be true
@@ -184,12 +186,12 @@ C       NOLIMB doesn't make sense so DEF must be true
           READ(TEXT(5:),*)BOTLAY
          ELSE
           CALL WTEXT('nolimb keyword no allowed')
-          STOP
+          error stop 1
           END IF
        ELSE
         CALL WTEXT('unrecognised atmospheric keyword : ')
         PRINT*,TEXT
-        STOP
+        error stop 1
         END IF
       GOTO 4
 C
@@ -241,11 +243,11 @@ C        IF(BINBB)CALL WTEXT('BINBB ignored for non thermal calculation')
         IF (LIMB) THEN
           IF(SINGLE)THEN
            CALL WTEXT('SINGLE and LIMB not catered for.')
-           STOP
+           error stop 1
           ENDIF
           IF(SPHSINGLE)THEN
            CALL WTEXT('SPHSINGLE and LIMB not catered for.')
-           STOP
+           error stop 1
           ENDIF
         ELSE IF (ANGLE.NE.0) THEN
           CALL WTEXT('atm.f : ')
@@ -257,7 +259,7 @@ C        IF(BINBB)CALL WTEXT('BINBB ignored for non thermal calculation')
       IF(HEMISP)THEN
         IF (LIMB) THEN
           CALL WTEXT('Can not do HEMISP and LIMB')
-          STOP
+          error stop 1
         ELSE IF (ANGLE.NE.0) THEN
           CALL WTEXT('NADIR must be zero for hemisphere calculation.')
           CALL WTEXT('   Setting nadir angle to zero.')
@@ -329,7 +331,7 @@ C     integrals).
         NUSE=2*(NLAY-BOTLAY+1)
         IF(NUSE.GT.MAXINC)THEN
          PRINT*,'Error in atm.f NUSE > MAXINC',NUSE,MAXINC
-         STOP
+         error stop 1
         ENDIF
         DO 111 I=1,NUSE
          IF(I.LE.NUSE/2)THEN
@@ -344,7 +346,7 @@ C     integrals).
         NUSE=NLAY-BOTLAY+1
         IF(NUSE.GT.MAXINC)THEN
          PRINT*,'Error in atm.f NUSE > MAXINC',NUSE,MAXINC
-         STOP
+         error stop 1
         ENDIF
         DO 1103 I=1,NUSE
          LOCLAY(I)=I
@@ -355,7 +357,7 @@ C     integrals).
         NUSE=NLAY-BOTLAY+1
         IF(NUSE.GT.MAXINC)THEN
          PRINT*,'Error in atm.f NUSE > MAXINC',NUSE,MAXINC
-         STOP
+         error stop 1
         ENDIF
         DO 112 I=1,NUSE
          LOCLAY(I)=NLAY-I+1
@@ -421,7 +423,7 @@ C       initialising the variables for this CG layer
          PRINT*,'Overflow in atm.f  NLAYER > MAXLAY'
          PRINT*,NLAYER,MAXLAY
          PRINT*,'Reduce number of layers, or increase MAXLAY'
-         STOP
+         error stop 1
         ENDIF
 
         DELH(NLAYER)=0.
@@ -521,7 +523,7 @@ C     a thermal integration outside genlbl
        PRINT*,'Error in atm.f'
        PRINT*,'NPATH > MAXPAT',NPATH,MAXPAT
        PRINT*,'Reduce number of paths or recompile'
-       STOP
+       error stop 1
       ENDIF
       ERRLIM(NPATH)=ERRDEF
 C     setting the correct type for the genlbl path
@@ -561,7 +563,7 @@ C     setting the correct type for the genlbl path
        ELSE
         PRINT*,'Error in atm.f, cannot do upward flux calculation'
         PRINT*,'with scattering turned off.'
-        STOP
+        error stop 1
        ENDIF
       ENDIF
       IF(OUTFLUX)THEN
@@ -570,7 +572,7 @@ C     setting the correct type for the genlbl path
        ELSE
         PRINT*,'Error in atm.f, cannot do outward flux calculation'
         PRINT*,'with scattering turned off.'
-        STOP
+        error stop 1
        ENDIF
       ENDIF
       IF(BOTFLUX)THEN
@@ -579,7 +581,7 @@ C     setting the correct type for the genlbl path
        ELSE
         PRINT*,'Error in atm.f, cannot do bottom flux calculation'
         PRINT*,'with scattering turned off.'
-        STOP
+        error stop 1
        ENDIF
       ENDIF
 
@@ -633,7 +635,7 @@ C     have calculated the atmospheric paths, now outputing the calculation
       NCALC=NCALC+1
       IF(NCALC.GT.MAXCAL)THEN
        PRINT*,'Error in atm.f NCALC > MAXCAL',NCALC,MAXCAL
-       STOP
+       error stop 1
       ENDIF
       IF(LIMB)THEN
        ITYPE(NCALC)=64

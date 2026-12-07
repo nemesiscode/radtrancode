@@ -40,7 +40,7 @@ C     **************************************************************
         print*,vec
         print*,r
         print*,theta
-        stop
+        error stop 1
       endif
 
       do i=1,2

@@ -280,10 +280,10 @@ C
 
 1000  CONTINUE
 
-      STOP
+      error stop 1
 C-------------------------
 C     error traps
 900   WRITE(*,901)
 901   FORMAT(' unable to open original database file')
-      STOP
+      error stop 1
       END

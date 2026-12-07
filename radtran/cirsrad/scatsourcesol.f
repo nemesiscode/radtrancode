@@ -78,7 +78,7 @@ C      Interpolate radiation field to local solar zenith angle.
        if(j0.lt.0)then
         print*,'Error in scatsourcesol - j0 not set'
         print*,(mu(j),j=1,nmu),xmusun
-        stop
+        error stop 1
        endif
 
 C       open(12,file='test.dat1',status='unknown')

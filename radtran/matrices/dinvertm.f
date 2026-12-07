@@ -44,8 +44,9 @@ C     INDX: Index of the row permutation done within LUDCMP.f.
       DOUBLE PRECISION D,B(IDIM,1),A1(IDIM,IDIM),DX,P(IDIM),X(IDIM)
       DOUBLE PRECISION B1(IDIM),DXMAX,AINV1(IDIM,IDIM)
       LOGICAL NTEST,ISNAN
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C******************************** CODE *********************************
 
@@ -54,14 +55,14 @@ C******************************** CODE *********************************
         WRITE(*,*)'DINVERTM :: *ERROR* NDIM > MDIM. Stopping  program.'
         WRITE(*,*)' '
         WRITE(*,*)'NDIM, MDIM = ',ndim,mdim
-        STOP
+        error stop 1
       ENDIF
 
       IF(MDIM.GT.IDIM)THEN
         WRITE(*,*)'DINVERTM :: *ERROR* MDIM > IDIM. Stopping  program.'
         WRITE(*,*)' '
         WRITE(*,*)'MDIM, IDIM = ',mdim,idim
-        STOP
+        error stop 1
       ENDIF
 
       IF(JMOD.EQ.0)THEN

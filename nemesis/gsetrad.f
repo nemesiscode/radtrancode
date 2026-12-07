@@ -130,8 +130,10 @@ C     ************************************************************************
       integer ncblaycloud(mcloud),tmp(4)
 
       real csx,nrealshell(max_wave),nimagshell(max_wave),nmshell
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
+
       common/passwave/vx
       if(idiag.gt.0)print*,'gsetrad, lin = ',lin
 
@@ -411,12 +413,12 @@ C      Make sure laytyp and nlayer consistent for varident(ivar,3)=25 model
          print*,'Error gsetrad: laytyp =/= 4'
          print*,'Need to set laytyp=4 in jupiter.set'
          print*,'to use varident(ivar,3)=25 model'
-         stop
+         error stop 1
         endif
         if(nlayer.ne.varparam(ivar,2))then
          print*,'Error gsetrad:'
          print*,'nlayer in jupiter.set =/= nlayer in jupiter.apr'
-         stop
+         error stop 1
         endif
        endif
 
@@ -1024,7 +1026,7 @@ C             if(idiag.gt.0)print*,'xx',wave(i),nreal(i),nimag(i)
 C           Code hack to apply same scattering propeties to all modes
 C           from 1 to -(imode)
             print*,'Deprecated option in gsetrad.f'
-            stop
+            error stop 1
             do i1=1,-imode
              call modmakephase(iwave,i1,inorm,iscatmie,
      1   parm,rs,srefind,runname,lambda0,csx,

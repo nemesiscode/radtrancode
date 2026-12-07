@@ -45,12 +45,17 @@ C MAXOUT the maximum number of output points
 
       CHARACTER*100 KTAFIL1,KTAFIL2,OPFILE1,OPFILE2,OPFILE3,OUTFIL
       CHARACTER*1 ANS
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C******************************** CODE *********************************
 
-      idiag=1
+      
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
 
       CALL PROMPT('Enter input filename (1, cooler T) : ')
       READ(5,23)OPFILE1
@@ -118,13 +123,13 @@ C******************************** CODE *********************************
        print*,'DELV1, DELV2 = ',DELV1,DELV2
        print*,'Two tables need to be equally spaced'
        print*,'Aborting'
-       STOP
+       error stop 1
       ENDIF
       IF(FWHM1.NE.FWHM2)THEN
        print*,'FWHM1, FWHM2 = ',FWHM1,FWHM2
        print*,'Two tables should have same FWHM'
        print*,'Aborting'
-       STOP
+       error stop 1
       ENDIF
 C      IF(NP1.NE.NP2.OR.NT1.NE.NT2)THEN
 C       PRINT*,'Number of T/P points not same'
@@ -135,17 +140,17 @@ C      ENDIF
 
       IF(NG1.NE.NG2)THEN
        PRINT*,'NG1 <> NG2',NG1,NG2
-       STOP
+       error stop 1
       ENDIF
 
       IF(IDGAS1.NE.IDGAS2)THEN
        PRINT*,'IDGAS1 <> IDGAS2',IDGAS1,IDGAS2
-       STOP
+       error stop 1
       ENDIF
 
       IF(ISOGAS1.NE.ISOGAS2)THEN
        PRINT*,'ISOGAS1 <> ISOGAS2',ISOGAS1,ISOGAS2
-       STOP
+       error stop 1
       ENDIF
 
 
@@ -172,7 +177,7 @@ C      ENDIF
       IF((J2-J1).NE.(I2-I1))THEN
        PRINT*,'NPOINTS1 <> NPOINTS2'
        PRINT*,'Tables must have same wavelength range'
-       STOP
+       error stop 1
       ENDIF
 
       
@@ -180,13 +185,13 @@ C      ENDIF
 	  PRINT*,'Selected wavelength ranges are different!'
           print*,'I1,J1 = ',I1,J1
           print*,VMIN1+(I1-1)*DELV1,VMIN2+(J1-1)*DELV1
-          STOP
+          error stop 1
       ENDIF
       IF((VMIN1+(I2-1)*DELV1.ne.VMIN2+(J2-1)*DELV1))then
 	  PRINT*,'Selected wavelength ranges are different!'
           print*,'I2,J2 = ',I2,J2
           print*,VMIN1+(I2-1)*DELV1,VMIN2+(J2-1)*DELV1
-          STOP
+          error stop 1
       ENDIF
 
       NPOINT=1+I2-I1
@@ -237,7 +242,7 @@ C      ENDIF
         IREC = IREC + 1
         IF(G_ORD1(J).NE.G_ORD2(J)) THEN
          PRINT*,'G_ORD1 <> G_ORD2',G_ORD1(J),G_ORD2(J)
-         STOP
+         error stop 1
         ENDIF
 299   CONTINUE
 
@@ -251,7 +256,7 @@ C      ENDIF
         IREC=IREC+1
         IF(DEL_G1(J).NE.DEL_G2(J)) THEN
          PRINT*,'DEL_G1 <> DEL_G2',DEL_G1(J),DEL_G2(J)
-         STOP
+         error stop 1
         ENDIF
 399   CONTINUE
 

@@ -121,9 +121,9 @@ C     Set measurement vector and source vector lengths here.
       double precision dd(mx,my),aa(mx,mx)
 
       real phi,ophi,chisq,xchi,oxchi
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C     **************************** CODE ********************************
 
@@ -186,7 +186,7 @@ C     Calculate inverse of sa.
 C       print*,'Setting to simple diagonal matrix'
        print*,'Aborting...'
        print*,'***********************************'
-       stop
+       error stop 1
       endif
 
 
@@ -223,7 +223,7 @@ C     Load state vector with a priori
         if(xdiff.gt.lat_tolerance)then
           print*,'CoreretL: Aborting - latitudes inconsistent'
           print*,xlatx,xlat
-          stop
+          error stop 1
         endif
           
         do ivarx=1,nvarx
@@ -236,7 +236,7 @@ C     Load state vector with a priori
             print*,'retrieval'
             print*,'ivar,varident : ',ivar,(varident(ivar,j),j=1,3)
             print*,'ivarx,varidentx : ',ivarx,(varidentx(ivar,j),j=1,3)
-            stop
+            error stop 1
            endif
           endif
          enddo
@@ -306,7 +306,7 @@ c      if reading absorption coefficient from look-up tables
 
          print*,'option iscat=2 is not yet completed in NemesisL'
          print*,'aborting'
-         stop 
+         error stop 1
 
          CALL intradfield(runname,ispace,xlat,nwaveT,vwaveT,nconvT,
      1    vconvT,gasgiant,lin0,nvarx,varidentx,varparamx,jsurfx,jalbx,
@@ -369,7 +369,7 @@ C      Calculate inverse of se
         print*,'CoreretL, se does not invert cleanly'
         print*,'Aborting...'
         print*,'***********************************'
-        stop
+        error stop 1
        endif
 
       endif
@@ -418,7 +418,7 @@ C        enddo
 
         print*,'option iscat=2 is not yet completed in NemesisL'
         print*,'aborting'
-        stop
+        error stop 1
 
         CALL intradfield(runname,ispace,xlat,nwaveT,vwaveT,nconvT,
      1    vconvT,gasgiant,lin,nvar,varident,varparam,jsurf,jalb,
@@ -433,7 +433,7 @@ C        enddo
 
        else
         print*,'CoreretL: iscat not covered : ',iscat
-        stop
+        error stop 1
        endif
       endif
 
@@ -580,7 +580,7 @@ C        Check to see if log numbers have gone out of range
            alambda = alambda*10.0               ! increase Marquardt brake
            if(alambda.gt.1e30)then
             print*,'Death spiral - stopping'
-            stop
+            error stop 1
            endif
            goto 145
           endif
@@ -635,7 +635,7 @@ C       temporary kernel matrix kk1. Does it improve the fit?
 
           print*,'option iscat=2 is not yet completed in NemesisL'
           print*,'aborting'
-          stop
+          error stop 1
 
           CALL intradfield(runname,ispace,xlat,nwaveT,vwaveT,nconvT,
      1       vconvT,gasgiant,lin,nvar,varident,varparam,jsurf,jalb,

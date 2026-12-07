@@ -323,8 +323,10 @@ C Common blocks ...
       COMMON /phasesto/ pplsto,pmisto
       COMMON /initial/ first
 
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
       common/nlte_flags/inlte_flag,nlte_k1,nlte_A
 
 
@@ -449,7 +451,7 @@ C=======================================================================
            print*,'wavelengths in xsc file not consistent with'
            print*,'calculation wavelength : ',vwave
            print*,'vsec : ',vsec(1),vsec(nsec)
-           stop
+           error stop 1
           endif
 cc Nick T; sack this bit off and use linear interpolation instead as
 cc more stable for widely spaced points
@@ -1052,7 +1054,7 @@ C            print*,'ipath2, imod',ipath2,imod(ipath2)
             if(imod(ipath1).lt.13.or.imod(ipath1).gt.14)then
              print*,'Error in cirsradg_wave: cell and atm'
              print*,'paths not in expected order. Stopping'
-             stop
+             error stop 1
             endif
            
 C           Multiply two outputs together
@@ -1110,7 +1112,7 @@ C     1                  ' creating output'
 
             print*,'CIRSRADG_WAVE. Multiple scattering not implemented.'
 
-            STOP
+            error stop 1
 
 
           ELSE IF(imod(ipath).EQ.18)THEN
@@ -1226,7 +1228,7 @@ C     1       planckg_wave(ispace,vwave,Tsurf),gradtsurf(ipath)
             WRITE(*,*)' '
             WRITE(*,*)' Imod = ',imod(ipath),' is not a currently' 
             WRITE(*,*)' valid CIRSRADG option.'
-            STOP
+            error stop 1
           ENDIF
         ENDDO
       ENDDO

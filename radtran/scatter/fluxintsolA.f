@@ -89,7 +89,7 @@ C     **************************************************************
          if(abs(xaphi).gt.181) then
           print*,'fluxintsol - serious problem'
           print*,aphi,xaphi
-          stop
+          error stop 1
          endif
 
          j0 = 1+ int(xaphi)

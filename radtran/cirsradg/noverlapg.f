@@ -111,7 +111,7 @@ C Skip if second k-distribution = 0.0
           if(jtest.gt.maxrank)then
            print*,'Overflow in noverlap.f'
            print*,'Arrays weight and contri will overflow'
-           stop
+           error stop 1
           endif
 
           nloop = 0

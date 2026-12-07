@@ -18,6 +18,10 @@
   	real, allocatable :: Xfov(:,:,:), Hfov(:,:,:)
   	integer i,j
 
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
   	! Call the first step of reading the FOV calibration data, so as to get 
   	!   the dimensions iv, & ih
   	call FOV_ReadIn_Sizes(ndet,narr,iv,ih)

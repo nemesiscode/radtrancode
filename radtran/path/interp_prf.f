@@ -23,6 +23,10 @@ c-----------------------------------------------------------------------
       character*1 ans
       integer i,j,l
 
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
 c  ** get input filename **      
 	print*,'Enter input file name (.prf format):'
       read*,prffile        
@@ -140,11 +144,11 @@ c  ** read header **
 c  ** check max dimensions **
 	if (nvmr.gt.nvmr_max) then
          print*, 'ERROR: zreadprf nvmr > nvmr_max'
-         stop
+         error stop 1
         endif
 	if (npro.gt.npro_max) then
          print*, 'ERROR: zreadprf npro > npro_max'
-         stop
+         error stop 1
         endif
 c  ** read vmrs **      
       read(10,*) buffer

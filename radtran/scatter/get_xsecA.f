@@ -14,8 +14,9 @@ C     ***********************************************************************
       integer i,iunit
       real wave(max_wave),xsec(max_mode,max_wave,2)
       character*100 xscfil,buffer
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       iunit=19
 
@@ -30,7 +31,7 @@ C     ***********************************************************************
       if(nmode.gt.max_mode)then
        print*,'Error in get_xsecA: Too many particle types in xsc file'
        print*,'nmode, max_mode : ',nmode,max_mode
-       stop
+       error stop 1
       endif
 
       j=0
@@ -38,7 +39,7 @@ C     ***********************************************************************
       if(j.gt.max_wave)then
        print*,'Error in get_xsecA: Too many wavelengths in xsc file'
        print*,'j, max_wave : ',j,max_wave
-       stop
+       error stop 1
       endif
       read(iunit,*,end=106)wave(j),(xsec(i,j,1),i=1,nmode)
       read(iunit,*,end=106)(xsec(i,j,2),i=1,nmode)

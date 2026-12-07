@@ -31,7 +31,7 @@ C      print*,'impflux,x,iwave',x,iwave,vwavef(iwave)
        enddo
        print*,'Closest match at ',vwavef(iwave)
        print*,'Precision set = ',PREC
-       stop
+       error stop 1
       endif
   
 C      print*,ioff,iwave,ng,ig,nlays,nmu

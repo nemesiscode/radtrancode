@@ -38,8 +38,9 @@ C     ***********************************************************************
       real xn(mx),st(mx,mx),xlat,xlon,varparam(mvar,mparam)
       integer varident(mvar,3),nvar,ivar,jsurf,ioff,np,jalb,jtan
       integer jpre, jrad, npvar, jlogg, jxsc, jfrac
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       read(lraw,*)ispec
       read(lraw,*)xlat,xlon

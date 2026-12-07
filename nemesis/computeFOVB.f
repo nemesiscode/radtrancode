@@ -6,8 +6,9 @@
       parameter (mfov=200)
       real thfov(mfov),rfov(mfov),x,f,fvcen,thcentre,thbore,thetrot
       character*100 buffer
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
         ! Set array dimensions
         integer ndet,narr,iy

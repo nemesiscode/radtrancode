@@ -11,9 +11,9 @@ C     ***********************************************************
       PARAMETER(PI=3.1415927)
       DOUBLE PRECISION RODGERS(4,0:7),SUM,Z
       INTEGER DOP_MOD
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       IF(DOP_MOD.EQ.0)THEN
 C     Weak limit

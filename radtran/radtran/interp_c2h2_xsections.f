@@ -26,8 +26,9 @@ C     These papameters define the contents of the x section file
       parameter (offset=11)
       real wc2h2x(nwave),kc2h2x(nwave,ntemps),tempc2h2x(ntemps)
       common /c2h2xtable/wc2h2x,tempc2h2x,kc2h2x      
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       ipfile = 'uvXsect_C2H2_smith_1991.dat'
       ipfile = 'uvXsect_C2H2_smith_1991_benilan_2000.dat'

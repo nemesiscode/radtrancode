@@ -99,12 +99,12 @@ c     first skip header
 
       if(delv1.ne.delv2)then
        print*,'delv1 <> delv2',delv1,delv2
-       stop
+       error stop 1
       endif
 
       if(fwhm1.ne.fwhm2)then
        print*,'fwhm1 <> fwhm2',fwhm1,fwhm2
-       stop
+       error stop 1
       endif
 
       vmax1 = vmin1 + (npoint1-1)*delv1

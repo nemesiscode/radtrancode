@@ -61,8 +61,9 @@ C Continuum variables ...
       INCLUDE '../includes/lcocom.f'
 
       REAL AAMOUNT(MAXLAY,MAXGAS)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C******************************** CODE *********************************
 
@@ -75,12 +76,12 @@ C     width calculation
        IF(TEMP(J).LE.0.0)THEN
         print*,'Temperatures have gone le 0.0!'
         print*,'Stopping in calctempparam.f'
-        stop
+        error stop 1
        ENDIF
        IF(PRESS(J).LE.0.0)THEN
         print*,'Pressures have gone le 0.0!'
         print*,'Stopping in calctempparam.f'
-        stop
+        error stop 1
        ENDIF
 C      Calculate temperature tempendance parameters for the gas lines
 C      (Note: TCORS1 includes factor of 1.E-47 for scaling of stored line

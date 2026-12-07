@@ -46,8 +46,10 @@ c      real :: save(savemax),vfil(maxfil),fil(maxfil)
 
       logical flag
       character*100 runname,runname1
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
+
 C     *******************************************************************
 
 C     If k-tables are tabulated on an irregular wavelength grid OR have
@@ -61,7 +63,7 @@ C     just set the calculation wavelengths to be the convolution wavelengths
       if(status.gt.0)then
        print*,'error in wavesetc.f'
        print*,'save was not properly allocated'
-       stop
+       error stop 1
       endif
 
       do i=1,savemax
@@ -75,7 +77,7 @@ C     just set the calculation wavelengths to be the convolution wavelengths
         if(status.gt.0)then
          print*,'error in wavesetc.f'
          print*,'vfil and fil were not properly allocated'
-         stop
+         error stop 1
         endif
 
 
@@ -88,7 +90,7 @@ C     just set the calculation wavelengths to be the convolution wavelengths
           print*,'Number of channels in filter file not the same as'
           print*,'number of channels is spectral measurement file'
           print*,'nconv1,nconv : ',nconv1,nconv
-          stop
+          error stop 1
          endif
          do 442 k=1,nconv1
           read(12,*)vcentral
@@ -96,7 +98,7 @@ C     just set the calculation wavelengths to be the convolution wavelengths
           if(nsub.gt.1000)then
            print*,'Error in wavesetc: vfil array not big enough'
            print*,nsub
-           stop
+           error stop 1
           endif
           do j=1,nsub
            read(12,*)vfil(j),fil(j)
@@ -192,7 +194,7 @@ C     sort calculation wavelengths into order
       print*,'wavesetc: mwave = ',mwave
       if(nwave.gt.mwave)then
        print*,'Array overflow in wavesetc. Stopping'
-       stop
+       error stop 1
       endif
       do i=1,nwave
        vwave(i)=save(i)
@@ -216,7 +218,7 @@ C     Now weed out repeated wavelengths
           print*,'Overflow in wavesetc.f'
           print*,'ico > mwave',ico,mwave
           print*,save(i)
-          stop
+          error stop 1
          endif
          vwave(ico)=save(i)
        end if

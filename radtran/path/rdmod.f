@@ -52,8 +52,9 @@ C XFMIN: How close the VMRs must add to 1.0 to pass inspection for AMFORM=1
 C PNAME: Planetary name.
       CHARACTER*100 buffer,ipfile
 C IPFILE: Input filename.
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C********************************* CODE ********************************
 
@@ -86,7 +87,7 @@ C First skip the header (if any)
        Print*,'Profile has too many gases. Either reduce or recompile'
        print*,'NVMR = ',NVMR
        print*,'MAXGAS = ',MAXGAS
-       stop
+       error stop 1
       ENDIF
 
       DO 20 i=1,nvmr

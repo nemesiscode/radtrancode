@@ -28,7 +28,7 @@
       J=1+(97*IX3)/M3
       IF(J.GT.97.OR.J.LT.1)THEN
        PRINT*,'J OUT OF RANGE : ',J
-       STOP
+       error stop 1
       ENDIF
       RAN11=SNGL(R(J))
       R(J)=(DBLE(IX1)+DBLE(IX2)*RM2)*RM1

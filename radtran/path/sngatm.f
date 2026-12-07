@@ -43,8 +43,10 @@ C     MODBOLTZA = KBOLTZ/1.013 (where KBOLTZ = 1.381E-23) and multiplied
 C     by 10. Then AMOUNT*MODBOLTZA*T(K)/P(ATM) gives path length in cm.
 
       CHARACTER*100 IPFILE
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
 C--------------------------------------------------------------
 C     note that TEXT(1:6) must contain "SNGATM"
       TEXT(1:6)='      '

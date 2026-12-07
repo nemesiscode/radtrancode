@@ -144,7 +144,7 @@ C      print*,'In mrqminp5. Alamda = ',ALAMDA
 12      CONTINUE
         IF (KK.NE.(MA+1)) THEN
          PRINT*, 'Improper permutation in LISTA - KK.NE.(MA+1)'
-         STOP
+         error stop 1
         ENDIF
         ALAMDA=ALAMDASET
         CALL MRQCOFP5(X,Y,SIG,NDATA,A,MA,LISTA,MFIT,ALPHA,BETA,NCA,

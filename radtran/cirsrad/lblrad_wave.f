@@ -1166,7 +1166,7 @@ C                        print*,'lowbc,galb1',lowbc,galb1
 
 			if(FLAGC.NE.1)THEN
                          print*,'Need to define a fractional cloud'
-                         stop
+                         error stop 1
                         endif
 
 		  	call scloud12wave(rad1, sol_ang, emiss_ang, 

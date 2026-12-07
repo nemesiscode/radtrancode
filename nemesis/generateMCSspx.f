@@ -88,8 +88,9 @@ C     ******* xlat Mod Variables (see code for info) *******
       integer xlat_lmb_cnt
       real emiss_ang
       real xlat_lmb, xlat_lmb_store
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C     ******************************************************
 
@@ -98,7 +99,9 @@ C     *******************************************************
 C     ****************   CODE *******************************
 C     *******************************************************
 
-      idiag=1
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
 
 C     ----------- Scattering phase function initialisation --------------
       xwave(1)=-1                       ! Reset to force read of hgphase*
@@ -123,7 +126,7 @@ C     Make sure input files are OK
       CALL readrefhead(runname,npro,nvmr,gasgiant)
       if(npro.gt.maxpro)then
        print*,'Error in Nemesis. npro > maxpro : ',npro,maxpro
-       stop
+       error stop 1
       endif
 
 C     Read start, end and step of tables
@@ -172,7 +175,7 @@ C      open previous raw retrieval file (copied to .pre)
        if(nspec.gt.nspecx)then
         print*,'.pre file does not contain enough'
         print*,'retrievals'
-        stop
+        error stop 1
        endif
       endif
 
@@ -381,7 +384,7 @@ C     Mod to make sure XLAT is set to LMB value (also checks all LMB values the 
          xlat_lmb=flat(igeom,iav)
          if(xlat_lmb.ne.xlat_lmb_store.and.xlat_lmb_cnt.gt.0) then
           print*, 'xlat_lmb NE xlat_lmb_store (Limb xlat do not match)'
-          STOP
+          error stop 1
          endif
          xlat_lmb_store=xlat_lmb
          xlat_lmb_cnt=xlat_lmb_cnt+1

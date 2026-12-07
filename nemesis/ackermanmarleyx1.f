@@ -66,8 +66,9 @@ C     **************************************************************
       CHARACTER*8 PNAME
       PARAMETER (XLAMBDA = 0.1,KMIN=1e5,KBOLTZ=1.38064852E-23)
       PARAMETER (NAVAGADRO=6.022E23)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C      print*,IPLANET,LATITUDE,AMFORM,NPROIN,NVMR
 C      print*,(IDGAS(J),J=1,NVMR)

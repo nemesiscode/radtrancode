@@ -46,8 +46,9 @@ C (layers, bins, paths, etc.)
       REAL tnco,twave,frac,tico
       COMMON /hgphas/ xwave,xf,xg1,xg2,tnco,twave,frac,tico
       COMMON /imiescat/imie1
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       INCLUDE '../includes/ciacom.f'
       INCLUDE '../includes/gascom.f'
@@ -73,7 +74,9 @@ C-----------------------------------------------------------------------
       jradf=-1
       jloggf=-1
  
-      idiag=1
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
 
 C     Read in gas information
       CALL RESERVEGAS

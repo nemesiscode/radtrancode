@@ -73,7 +73,7 @@ C     read in parameters
 998   PRINT*,'Transfer complete'
       CLOSE(3)
       CLOSE(DBLUN)
-      STOP  
+      error stop 1
 
 999   PRINT*,'Reached end of database'
       CLOSE(3)

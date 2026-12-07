@@ -57,9 +57,9 @@ c  ** variables for solar reflected cloud **
       integer iread,nspt,iform
       real solrad,swave(maxbin),srad(maxbin)
       common /solardat/iread,iform,solrad,swave,srad,nspt
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
       if(idiag.gt.0)print*,'gwritepat: iscat = ',iscat      
       CALL FILE(RUNNAME,RUNNAME,'pat')

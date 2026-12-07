@@ -89,24 +89,18 @@ C     G_ORD: Gauss-Legendre ordinates for calculating the k-distribution.
 C     K_G: Calculated k-distribution.
 C     DEL_G: Gauss-Legendre weights for integration.
 C     **** all these are now defined by zgauleg.f ***
-      integer idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
-
-
-      common/diagnostic/idiag,iquiet
-
-
-      
-
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
 
 
 c LNF - Added this to prevent hard-coding
       NGMAX=MAXG
       
       IJLCO=0
-
-      idiag=1
 
       CALL system_clock(count_rate=cr)
       CALL system_clock(count_max=cm)
@@ -179,7 +173,7 @@ C      Single-precision copies for existing NEMESIS variables.
        PRINT*,'NPOINT > MPOINT'
        PRINT*,NPOINT,MPOINT
        PRINT*,'Reduce NPOINT or increase MPOINT and recompile'
-       STOP
+       error stop 1
       ENDIF
 
       CALL PROMPT('Square bins (0), or non-square(1) : ')
@@ -237,7 +231,7 @@ C      Convert wavelength range to wavenumber range if IWAVE=0
         IF(NCHAN.NE.NPOINT)THEN
          PRINT*,'Not same number of filter functions as wavecentres'
          PRINT*,'NCHAN,NPOINT',NCHAN,NPOINT
-         STOP
+         error stop 1
         ENDIF
        ENDIF
 
@@ -422,7 +416,7 @@ C     Calculate continuum absorption for all pressures/temperatures
 C          Read in temperature specific linedata file.
            IF(NT.LT.0)THEN
              PRINT*,'IEXO <> 0 AND NT<0 not yet implemented'
-             STOP
+             error stop 1
            ENDIF
 
            OPFILE=OPFILE1
@@ -529,7 +523,7 @@ cc            WRITE(*,*)' '
               PRINT*,'*** WARNING *** Calc_ktablec'
               PRINT*,'Instrument Function has NFIL>MFIL'
               PRINT*,'Aborting'
-              STOP
+              error stop 1
              ENDIF
              DO I=1,NFIL
               READ(IFIL,*)V1(I),T1(I)
@@ -580,7 +574,7 @@ C        ENDDO
           IF(IEXO.NE.0)THEN
 C            Read in temperature specific line data file
              IF(NT.LT.0)THEN
-               STOP
+               error stop 1
              ENDIF
              OPFILE=OPFILE1
              DO I=1,LEN(OPFILE)
@@ -683,7 +677,7 @@ C its main usefulness is when the code crashes prior to completion.
 244   FORMAT('%Elapsed time (s) = ',F8.1)
 
       CLOSE(IFIL)
-      STOP
+      error stop 1
 
       END
 ************************************************************************

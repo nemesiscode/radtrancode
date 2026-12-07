@@ -111,13 +111,13 @@ C       PRINT*,'-------------------'
       IF (NMODE.GT.MAXMODE) THEN
 		WRITE (*,*)'  TOO MANY PARTICLE MODES; NMODE = ', NMODE,
      1			' MAXMODE = ', MAXMODE
-        STOP
+        error stop 1
       ENDIF
 
       DO J = 1, NTHETA
        IF ((THETA(J).LT.0).OR.(THETA(J).GT.90.)) THEN
         WRITE (*,*) ' ANGLE <0 OR > 90'
-        STOP
+        error stop 1
        ENDIF
        THETD(J) = THETA(J)
       ENDDO

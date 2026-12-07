@@ -111,9 +111,9 @@ C     **************************************************************
       real varparam(mvar,mparam)
       logical gasgiant
       real vem(maxsec),emissivity(maxsec)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C     Initialise arrays
       do i=1,my
@@ -349,7 +349,7 @@ C       Compute A pixel numbers
          print*,'You should not be doing explicit FOV averaging with'
          print*,'forwardnogMCS. All averaging is done implicitly.'
          print*,'Aborting...'
-         stop
+         error stop 1
         endif
         iav=1
 
@@ -389,7 +389,7 @@ C          pre-calculated array
             enddo
             if(iconv.lt.0)then
              print*,'forwardnogMCS iconv < 0'
-             stop
+             error stop 1
             endif
             vv = vconv(igeom,i)
             esurf = interpem(nem,vem,emissivity,vv)
@@ -475,7 +475,7 @@ C           enddo
             enddo
             if(iconv.lt.0)then
              if(idiag.gt.0)print*,'forwardnogMCS iconv < 0'
-             stop
+             error stop 1
             endif
            
             ioff1=iconv

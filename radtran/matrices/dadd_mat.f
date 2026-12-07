@@ -16,12 +16,12 @@ C     ***********************************************************
 C     first check that the rows of A = rows of B
       if(a1.ne.b1) then
        print*,'Add_mat: Rows A <> Rows B'
-       stop
+       error stop 1
       end if
 C     then check that the columns of A = columns of B
       if(a2.ne.b2) then
        print*,'Add_mat: Columns A <> Columns B'
-       stop
+       error stop 1
       end if
 
 C     If OK then continue

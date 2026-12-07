@@ -14,12 +14,12 @@ C     ***********************************************************
 C     first check that the rows of A = rows of B
       if(a1.ne.b1) then
        print*,'Rows A <> Rows B'
-       stop
+       error stop 1
       end if
 C     then check that the columns of A = columns of B
       if(a2.ne.b2) then
        print*,'Columns A <> Columns B'
-       stop
+       error stop 1
       end if
       c1=a1
       c2=a2

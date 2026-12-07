@@ -73,7 +73,7 @@ C
 C         obviously you must have read in a model before you can calculate
 C         layers
         CALL WTEXT('no model defined for atmosphere calc.')
-        STOP
+        error stop 1
       END IF
 C
 C     initialising atmosphere flags
@@ -103,7 +103,7 @@ C     checking for negated keywords
         ABSORB=DEF
       ELSE
         CALL WTEXT('unrecognised atmospheric keyword')
-        STOP
+        error stop 1
       END IF
       GOTO 4
 C

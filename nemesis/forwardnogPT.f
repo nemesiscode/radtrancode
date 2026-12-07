@@ -103,10 +103,9 @@ C     **************************************************************
       integer solnpt,iform
 
       common /solardat/iread, iform, stelrad, solwave, solrad,  solnpt
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
- 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C     jradf and jloggf are passed via the planrad common block
       jradf=jrad
@@ -225,7 +224,7 @@ C      enddo
          print*,'You should not be doing explicit FOV averaging with'
          print*,'forwardnogPT. All averaging is done implicitly.'
          print*,'Aborting...'
-         stop
+         error stop 1
       endif
 
       open(9,file='forwardPTtrans.txt',status='unknown')

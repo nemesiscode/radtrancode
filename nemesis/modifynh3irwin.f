@@ -30,8 +30,9 @@ C     **************************************************************************
       REAL xnew(maxpro)
       REAL tmp,pNH3(maxpro)
       real SNH30,SNH31
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C     Thermodynamic sata extracted from Handbook of Physics and Chemistry and
 C     Kaye and Labyfor PRAXIS book. 

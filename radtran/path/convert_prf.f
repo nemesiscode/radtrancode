@@ -53,6 +53,10 @@ C
 C     When AMFORM=1, it is assumed that the vmrs add up to 1.0 and this the
 C     molecular weight can be calculated at each level
 
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
+
+
       CALL PROMPT('Update just .prf(1) or both .ref/.prf (2)? : ')
       READ*,NTYPE
 

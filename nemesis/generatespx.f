@@ -78,8 +78,9 @@ C     ********** Scattering variables **********************
       CHARACTER*100 ANAME
       REAL DNU
       INTEGER IPARA
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C     ******************************************************
 
@@ -87,8 +88,9 @@ C     ******************************************************
 C     *******************************************************
 C     ****************   CODE *******************************
 C     *******************************************************
-     
-      idiag=1
+
+C     Set common block variables: idiag, iquiet, iprint
+      call argparse()
 
 C     Read in reference gas information data
       CALL RESERVEGAS
@@ -116,7 +118,7 @@ C     Make sure input files are OK
       CALL readrefhead(runname,npro,nvmr,gasgiant)
       if(npro.gt.maxpro)then
        print*,'Error in Nemesis. npro > maxpro : ',npro,maxpro
-       stop
+       error stop 1
       endif
 
 C     Read start, end and step of tables
@@ -163,7 +165,7 @@ C     if present.
          if(iform.eq.1)then
           print*,'Error in Nemesis. Flux-ratio calculation defined'
           print*,'but no solar file exists'
-          stop
+          error stop 1
          endif
       endif
 
@@ -183,7 +185,7 @@ C      open previous raw retrieval file (copied to .pre)
        if(nspec.gt.nspecx)then
         if(idiag.gt.0)print*,'.pre file does not contain enough'
         if(idiag.gt.0)print*,'retrievals'
-        stop
+        error stop 1
        endif
       endif
 

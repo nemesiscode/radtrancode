@@ -45,13 +45,13 @@ C******************************** CODE *********************************
         WRITE(*,*)'DMATINV.f :: *ERROR* NDIM > MDIM. Stopping program.'
         WRITE(*,*)' '
         WRITE(*,*)'NDIM, MDIM = ',ndim,mdim
-        STOP
+        error stop 1
       ENDIF
       IF(MDIM.GT.IDIM)THEN
         WRITE(*,*)'DMATINV.f :: *ERROR* MDIM > IDIM. Stopping program.'
         WRITE(*,*)' '
         WRITE(*,*)'MDIM, IDIM = ',Mdim,idim
-        STOP
+        error stop 1
       ENDIF
 C Set up an identity matrix.
       DO 20 J=1,NDIM

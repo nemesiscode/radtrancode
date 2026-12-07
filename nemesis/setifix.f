@@ -36,10 +36,10 @@ C     ***************************************************************
       real xa1,ea1,ferr,minferr
 C     Set minimum fractional error to fix variable.
       parameter (minferr = 1e-6)
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
-            
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
+
       nxtemp=0
       if(idiag.gt.0)print*,'Calling setifix'
       do 299 ivar=1,nvar

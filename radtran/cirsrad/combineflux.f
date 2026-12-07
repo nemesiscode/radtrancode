@@ -17,8 +17,10 @@ C     ******************************************************************
       integer tabnf(maxf),imu,imu0,ilayer,nem,ispace
       real vem(maxsec),emissivity(maxsec),interpem
       character*100 fintname,tmpname,outname
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
+
       ipop=0
       nft=0      
       LUNIS=60

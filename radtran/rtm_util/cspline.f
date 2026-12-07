@@ -32,8 +32,9 @@ C       bins, paths, etc.)
 	REAL		P,QN,UN,SIG
 
 	REAL		X(N),Y(N),Y2(N),U(MAXBIN)
-        integer idiag,iquiet
-        common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C-----------------------------------------------------------------------
 

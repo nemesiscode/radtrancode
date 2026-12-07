@@ -66,7 +66,7 @@ C     keyword loop
        ELSE IF(TEXT(1:4).EQ.'SNGL')THEN
         IF(CELLEN.LT.0.)THEN
           CALL WTEXT('no cell length defined')
-          STOP
+          error stop 1
           END IF
         READ(TEXT(5:),*)NSNGL
         FSTCEL=NPATH+1

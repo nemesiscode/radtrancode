@@ -4,7 +4,7 @@
       DIMENSION A(NP,NP),B(NP,MP),IPIV(NMAX),INDXR(NMAX),INDXC(NMAX)
       IF(N.GT.NMAX) THEN 
        PRINT*,'Error in DGAUSSJ.f: N > NMAX',N,NMAX
-       STOP
+       error stop 1
       ENDIF
       DO 11 J=1,N
         IPIV(J)=0
@@ -44,7 +44,7 @@
         INDXC(I)=ICOL
         IF (A(ICOL,ICOL).EQ.0.) THEN
          PRINT*, 'Singular matrix.'
-         STOP
+         error stop 1
         ENDIF
         PIVINV=1./A(ICOL,ICOL)
         A(ICOL,ICOL)=1.

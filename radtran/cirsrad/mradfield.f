@@ -10,9 +10,9 @@ C     ****************************************************************
       real vwaveF(maxbin),basehf(maxlay),basepf(maxlay)
       real umif(1000,maxmu,maxscatlay,20,11)
       real uplf(1000,maxmu,maxscatlay,20,11),xtmp
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
       irecl=4
       lunis=61

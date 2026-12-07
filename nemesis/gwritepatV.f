@@ -57,10 +57,10 @@ c  ** variables for solar reflected cloud **
       integer iread,nspt,iform
       real solrad,swave(maxbin),srad(maxbin)
       common /solardat/iread,iform,solrad,swave,srad,nspt
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
-      
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
+
       CALL FILE(RUNNAME,RUNNAME,'pat')
 
       OPEN(31,FILE=RUNNAME,STATUS='UNKNOWN')
@@ -158,7 +158,7 @@ c  ** variables for solar reflected cloud **
         WRITE(31,1)'netflux'
       ELSE
         print*,'Error in gwritepatV - ISCAT <> 5'
-        stop
+        error stop 1
       ENDIF
       WRITE(31,1)'nowf'
       WRITE(31,1)'nocg'

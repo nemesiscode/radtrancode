@@ -26,7 +26,7 @@ C     *************************************************************
       
       if(itype.gt.4.or.itype.lt.1)then
        print*,'Getquad: itype is out of range'
-       stop
+       error stop 1
       end if
 
       itypg=0
@@ -43,7 +43,7 @@ C     *************************************************************
 
       if(ifail.gt.0)then
        print*,'Getquad; ifail = ',ifail
-       stop
+       error stop 1
       end if
 
       return

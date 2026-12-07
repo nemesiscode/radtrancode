@@ -105,9 +105,9 @@ C     Common blocks
       COMMON/PHMAT/ PPLPL, PPLMI
       COMMON/PHASESTO/PPLSTO,PMISTO
       COMMON /SCATDUMP/ IDUMP
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../../common_blocks/diag_com.f"
 
 C--------------------------------------------------------------------------
 
@@ -277,7 +277,7 @@ C	coefficients.
          IF(STEST.GT.0.02D0)THEN
           PRINT*,'Scloud8. ERROR.  SUM(FRAC) must = 1.'
           print*,sfrac
-          STOP
+          error stop 1
          END IF
 
 C        Transfer averaged phase fourier coefficient matrices for each layer 

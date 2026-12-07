@@ -127,10 +127,10 @@ C     ************************************************************************
       integer ncblaycloud(mcloud)
 
       real csx,nrealshell(max_wave),nimagshell(max_wave),nmshell
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
-     
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
+
       if(idiag.gt.0)print*,'gsetradV, lin = ',lin
 
 C     Look to see if the CIA file refined has variable para-H2 or not.
@@ -409,12 +409,12 @@ C      Make sure laytyp and nlayer consistent for varident(ivar,3)=25 model
          print*,'Error gsetradV: laytyp =/= 4'
          print*,'Need to set laytyp=4 in jupiter.set'
          print*,'to use varident(ivar,3)=25 model'
-         stop
+         error stop 1
         endif
         if(nlayer.ne.varparam(ivar,2))then
          print*,'Error gsetradV:'
          print*,'nlayer in jupiter.set =/= nlayer in jupiter.apr'
-         stop
+         error stop 1
         endif
        endif
 
@@ -441,7 +441,7 @@ C     See if Sromovsky cloud layer model is specified.
       if(iflagcloud)then
 
         print*,'Models not specified in gsetradV.f'
-        stop
+        error stop 1
 
       else
 

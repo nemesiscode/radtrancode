@@ -127,10 +127,9 @@ C     **************************************************************
       real cellength,cellpress,celltemp,cellvmr(maxgas)
       common/celldat/icread,cellngas,cellid,celliso,cellvmr,cellength,
      1  cellpress,celltemp
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
 
-
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
 
 C     jradf and jloggf are passed via the planrad common block   
       jradf=jrad
@@ -180,7 +179,7 @@ C      print*,(xn(i),i=1,nx)
       if(iform.eq.2) then
        print*,'forwardnogxrdw.f cannot be used '
        print*, 'to calculate A_plan/A_star'
-       stop
+       error stop 1
       endif
 
       call setup(runname,gasgiant,nmu,mu,wtmu,isol,dist,lowbc,
@@ -387,7 +386,7 @@ C         Unless an SCR calculation, first path is assumed to be thermal emissio
              enddo
              if(iconv.lt.0)then
               print*,'Error in forwardnogXrdw iconv < 0'
-              stop
+              error stop 1
              endif
              ioff1 = ipath + (iconv-1)*npath
              ytmp(ioff+rdwindicesi(igeom,j))=calcout(ioff1)
@@ -429,7 +428,7 @@ C           Read old gradients (ones modelled in forwardnogX - C) back into Jaco
            print*,'in forwardnogXrdw.f with corresponding code for '
            print*,'SCR cell retrievals. Refer also to forwardnogX.f'
            print*,'for reference.'
-           stop
+           error stop 1
 
           endif
 

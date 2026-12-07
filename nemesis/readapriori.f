@@ -126,8 +126,10 @@ C     a priori covariance matrix
       integer nlen,il,ip,jl,jp
       real tmpgrid(mparam),findgen(mparam),yout
       real xc1,xc2
-      integer idiag,iquiet
-      common/diagnostic/idiag,iquiet
+
+C     diag_com.f -- idiag, iquiet, iprint
+      include "../common_blocks/diag_com.f"
+
       common/model446/j446
       common/passwave/vx
 
@@ -165,7 +167,7 @@ C     Pass jrad and jlogg to planrad common block
       if(nvar.gt.mvar) then
        print*,'Readapriori: NVAR can not be greater than MVAR'
        print*,nvar,mvar
-       stop
+       error stop 1
       endif
 
 C     varident(ivar,1-2) holds the identity of the profile. The default is gas
@@ -198,7 +200,7 @@ C          ********* continuous profile ************************
              read(28,*)nlevel,clen
              if(nlevel.ne.npro)then
               print*,'profiles must be listed on same grid as .prf'
-              stop
+              error stop 1
              endif
              do 20 i=1,nlevel
               read(28,*)pref(i),ref(1,i),eref(1,i)
@@ -219,7 +221,7 @@ C              **** vmr, cloud, para-H2 , fcloud, take logs ***
                else 
                  print*,'Error in readapriori.f. Cant take log of zero'
                  print*,i,ref(i,i)
-                 stop
+                 error stop 1
                endif
                err = eref(1,i)/ref(1,i)
               endif
@@ -234,7 +236,7 @@ C              **** vmr, cloud, para-H2 , fcloud, take logs ***
                if(pref(i).lt.0.0) then
                  print*,'Error in readapriori.f. A priori file '
                  print*,'must be on pressure grid '
-                 stop
+                 error stop 1
                endif            
                delp = log(pref(j))-log(pref(i))
                
@@ -257,7 +259,7 @@ C          ********* continuous particles/cm3 profile ************************
              if(varident(ivar,1).ge.0)then
                print*,'readapriori.f error.'
                print*,'This model type is only for use with clouds'
-               stop
+               error stop 1
              endif
 
              read(27,1)ipfile
@@ -268,7 +270,7 @@ C          ********* continuous particles/cm3 profile ************************
              read(28,*)nlevel,clen
              if(nlevel.ne.npro)then
               print*,'profiles must be listed on same grid as .prf'
-              stop
+              error stop 1
              endif
              do 47 i=1,nlevel
               read(28,*)pref(i),ref(1,i),eref(1,i)
@@ -280,7 +282,7 @@ C              **** cloud,take logs ***
                else 
                  print*,'Error in readapriori.f. Cant take log of zero'
                  print*,i,ref(i,i)
-                 stop
+                 error stop 1
                endif
                err = eref(1,i)/ref(1,i)
                sx(ix,ix)=err**2
@@ -293,7 +295,7 @@ C              **** cloud,take logs ***
                if(pref(i).lt.0.0) then
                  print*,'Error in readapriori.f. A priori file '
                  print*,'must be on pressure grid '
-                 stop
+                 error stop 1
                endif            
                delp = log(pref(j))-log(pref(i))
                
@@ -328,7 +330,7 @@ C             *** vmr, para-H2 or cloud, take logs *********
                 lx(ix)=1
               else
                 print*,'Error in readapriori. xdeep must be > 0.0'
-                stop
+                error stop 1
               endif
               err = edeep/xdeep
              endif
@@ -339,7 +341,7 @@ C             *** vmr, para-H2 or cloud, take logs *********
 	       lx(ix)=1
              else
                print*,'Error in readapriori - xfsh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (efsh/xfsh)**2
 
@@ -364,7 +366,7 @@ C            Read in scaling factor
                lx(ix)=1
              else
                print*,'Error in readpriori - xfac must be > 0'
-               stop
+               error stop 1
              endif
              err = err/xfac
              sx(ix,ix) = err**2
@@ -389,7 +391,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                 lx(ix)=1
               else
                 print*,'Error in readapriori. xdeep must be > 0.0'
-                stop
+                error stop 1
               endif
               err = edeep/xdeep
              endif
@@ -400,7 +402,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                lx(ix)=1
              else
                print*,'Error in readapriori - xfsh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (efsh/xfsh)**2
              ix = nx+3
@@ -421,7 +423,7 @@ C           *********** a priori profile is continuous and varies with latitude
              read(28,*)nlevel,nlat,clen
              if(nlevel.ne.npro)then
               print*,'profiles must be listed on same grid as .prf'
-              stop
+              error stop 1
              endif
              do 26 ilat=1,nlat
               read(28,*)reflat(ilat)
@@ -443,7 +445,7 @@ C           *********** a priori profile is continuous and varies with latitude
               print*,'Apriori file does not cover latitude range'
               print*,nlat
               print*,(reflat(i),i=1,nlat)
-              stop
+              error stop 1
              endif
              
              do 27 i=1,nlevel
@@ -464,7 +466,7 @@ C              **** vmr, cloud, para-H2 , fcloud, take logs ***
                   lx(ix)=1
                else
                   print*,'Error in readapriori - ref1 must be > 0'
-                  stop
+                  error stop 1
                endif
                err = err1/ref1
               endif
@@ -512,7 +514,7 @@ C             *** vmr, para-H2 or cloud, take logs *********
                 lx(ix)=1
               else
                 print*,'Error in readapriori. xdeep must be > 0.0'
-                stop
+                error stop 1
               endif
               err = edeep/xdeep
              endif
@@ -523,7 +525,7 @@ C             *** vmr, para-H2 or cloud, take logs *********
                lx(ix)=1
              else
                print*,'Error in readapriori - xfsh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (efsh/xfsh)**2
 
@@ -549,7 +551,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                 lx(ix)=1
               else
                 print*,'Error in readapriori - xknee must be > 0'
-                stop
+                error stop 1
               endif
               err = eknee/xknee
              endif
@@ -560,7 +562,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                lx(ix)=1
              else
                print*,'Error in readapriori - xfsh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (efsh/xfsh)**2
 
@@ -587,7 +589,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                 lx(ix)=1
               else
                 print*,'Error in readapriori. xdeep must be > 0.0'
-                stop
+                error stop 1
               endif
               err = edeep/xdeep
              endif
@@ -598,7 +600,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                lx(ix)=1
              else
                print*,'Error in readapriori - xfsh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (efsh/xfsh)**2
              ix = nx+3
@@ -607,7 +609,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                 lx(ix)=1
              else
                 print*,'Error in readapriori - pknee must be > 0'
-                stop
+                error stop 1
              endif
              sx(ix,ix) = (eknee/pknee)**2
 
@@ -650,7 +652,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                 lx(ix)=1
               else
                 print*,'Error in readapriori. xdeep must be > 0.0'
-                stop
+                error stop 1
               endif
               err = edeep/xdeep
              endif
@@ -661,7 +663,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                lx(ix)=1
              else
                print*,'Error in readapriori - xfsh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (efsh/xfsh)**2
              ix = nx+3
@@ -684,7 +686,7 @@ C            Variable condensible gas and associated cloud
                 lx(ix)=1
              else
                print*,'Error in readapriori. xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
              err = edeep/xdeep
              sx(ix,ix)=err**2
@@ -695,7 +697,7 @@ C            Variable condensible gas and associated cloud
                lx(ix)=1
              else
                print*,'Error in readapriori - xrh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (erh/xrh)**2
 
@@ -705,7 +707,7 @@ C            Variable condensible gas and associated cloud
                 lx(ix)=1
              else
                 print*,'Error in readapriori. xcdeep must be > 0.0'
-                stop
+                error stop 1
              endif
              err = ecdeep/xcdeep
              sx(ix,ix)=err**2
@@ -716,7 +718,7 @@ C            Variable condensible gas and associated cloud
                lx(ix)=1
              else
                print*,'Error in readapriori - xfsh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (efsh/xfsh)**2
 
@@ -739,7 +741,7 @@ C                                  or only above the condensation level (1)
                 lx(ix)=1
              else
                print*,'Error in readapriori. xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
              err = edeep/xdeep
              sx(ix,ix)=err**2
@@ -750,7 +752,7 @@ C                                  or only above the condensation level (1)
                lx(ix)=1
              else
                print*,'Error in readapriori - xrh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (erh/xrh)**2
 
@@ -770,7 +772,7 @@ C            Read in xdeep, pknee, xwid
                 lx(ix)=1
              else
                print*,'Error in readapriori. xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
 
              err = edeep/xdeep
@@ -805,7 +807,7 @@ C            Read in xdeep, pknee, xwid
                 lx(ix)=1
              else
                print*,'Error in readapriori. xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
 
              err = edeep/xdeep
@@ -841,7 +843,7 @@ C            Read in xdeep, pknee, xwid
                 lx(ix)=1
              else
                print*,'Error in readapriori. xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
 
              err = edeep/xdeep
@@ -874,7 +876,7 @@ C            Read in xdeep, pknee, xwid
                 lx(ix)=1
              else
                print*,'Error in readapriori. xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
 
              err = edeep/xdeep
@@ -916,7 +918,7 @@ C             *** vmr, para-H2 or cloud, take logs *********
                 lx(ix)=1
               else
                 print*,'Error in readapriori. xdeep must be > 0.0'
-                stop
+                error stop 1
               endif
               err = edeep/xdeep
              endif
@@ -965,7 +967,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                 lx(ix)=1
               else
                 print*,'Error in readapriori - xknee must be > 0'
-                stop
+                error stop 1
               endif
               err = eknee/xknee
              endif
@@ -976,7 +978,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                lx(ix)=1
              else
                print*,'Error in readapriori - xfsh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (efsh/xfsh)**2
 
@@ -1003,7 +1005,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                 lx(ix)=1
               else
                 print*,'Error in readapriori - xknee must be > 0'
-                stop
+                error stop 1
               endif
               err = eknee/xknee
              endif
@@ -1014,7 +1016,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                lx(ix)=1
              else
                print*,'Error in readapriori - xfsh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (efsh/xfsh)**2
 
@@ -1046,7 +1048,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                 lx(ix)=1
               else
                 print*,'Error in readapriori. xdeep must be > 0.0'
-                stop
+                error stop 1
               endif
               err = edeep/xdeep
              endif
@@ -1058,7 +1060,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                lx(ix)=1
              else
                print*,'Error in readapriori - xfsh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (efsh/xfsh)**2
 
@@ -1072,7 +1074,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                lx(ix)=1
              else
                print*,'Error in readapriori - xcwid must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (ecwid/xcwid)**2
 
@@ -1099,7 +1101,7 @@ C             *** vmr, para-H2 or cloud, take logs *********
                 lx(ix)=1
               else
                 print*,'Error in readapriori. xdeep must be > 0.0'
-                stop
+                error stop 1
               endif
               err = edeep/xdeep
              endif
@@ -1110,7 +1112,7 @@ C             *** vmr, para-H2 or cloud, take logs *********
 	       lx(ix)=1
              else
                print*,'Error in readapriori - xfsh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (efsh/xfsh)**2
 
@@ -1139,7 +1141,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                 lx(ix)=1
               else
                 print*,'Error in readapriori. xdeep must be > 0.0'
-                stop
+                error stop 1
               endif
               err = edeep/xdeep
              endif
@@ -1207,7 +1209,7 @@ c		Not yet fully implemented for T
              read(27,*) p2,p2err
              if (p1.gt.p2)then
                print*,'Error p1 should be less than p2'
-               stop
+               error stop 1
              endif
 c            ** param1 (low pressure limit)
              ix = nx+1
@@ -1222,7 +1224,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                 lx(ix)=1
               else
                 print*,'Error in readapriori. v1 must be > 0.0'
-                stop
+                error stop 1
               endif
               err = v1err/v1
              endif
@@ -1234,7 +1236,7 @@ c            ** param2 (low pressure transition pressure)
                 lx(ix)=1
              else
                 print*,'Error in readapriori. p1 must be > 0.0'
-                stop
+                error stop 1
              endif
              err = p1err/p1
              sx(ix,ix)=err**2
@@ -1251,7 +1253,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                 lx(ix)=1
               else
                 print*,'Error in readapriori. v2 must be > 0.0'
-                stop
+                error stop 1
               endif
               err = v2err/v2
              endif
@@ -1263,7 +1265,7 @@ c            ** param4 (high pressure transition pressure)
                 lx(ix)=1
              else
                 print*,'Error in readapriori. p must be > 0.0'
-                stop
+                error stop 1
              endif
              err = p2err/p2
              sx(ix,ix)=err**2
@@ -1288,7 +1290,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                 lx(ix)=1
               else
                 print*,'Error in readapriori. xdeep must be > 0.0'
-                stop
+                error stop 1
               endif
               err = edeep/xdeep
              endif
@@ -1299,7 +1301,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                lx(ix)=1
              else
                print*,'Error in readapriori - xstep must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (estep/xstep)**2
              ix = nx+3
@@ -1334,7 +1336,7 @@ C            nlay = number of homogeneous layers in .drv file
              if(np.gt.npro)then
               print*,'Error readapriori:'
               print*,'np > npro'
-              stop
+              error stop 1
              endif
              do i=1,np
               read(28,*)pknee,xdeep,edeep  !pressure, aerosol density, error
@@ -1352,12 +1354,12 @@ C              **** vmr, cloud, para-H2 , fcloud, take logs ***
                if(pknee.lt.0.0) then
                  print*,'Error in readapriori.f.'
                  print*,'Cannot have negative pressures'
-                 stop
+                 error stop 1
                endif
                if(xdeep.lt.0.0) then
                  print*,'Error in readapriori.f.'
                  print*,'Cannot take log of negative values'
-                 stop
+                 error stop 1
                endif
                x0(ix)=alog(xdeep)
                sx(ix,ix)=(edeep/xdeep)**2
@@ -1379,14 +1381,14 @@ c             stop
                if(pref(i).lt.0.0) then
                  print*,'Error in readapriori.f. A priori file '
                  print*,'must be on pressure grid '
-                 stop
+                 error stop 1
                endif
                if(np.gt.mparam-2)then
                 print*,'Error readapriori.f: np + 2 > MPARAM'
                 print*,'Either reduce value of np in ',ipfile
                 print*,'or increase value of MPARAM (arraylen.f)'
                 print*,np,MPARAM
-                stop
+                error stop 1
                endif            
                delp = log(varparam(ivar,j+2))-log(varparam(ivar,i+2))
                
@@ -1461,7 +1463,7 @@ C             *** vmr take logs *********
                 lx(ix) = 1
               else
                 print*,'Error in readapriori. xdeep must be > 0.0'
-                stop
+                error stop 1
               endif
               err = edeep/xdeep
              endif
@@ -1480,7 +1482,7 @@ C             *** vmr take logs *********
                 lx(ix) = 1
               else
                 print*,'Error in readapriori. xstep must be > 0.0'
-                stop
+                error stop 1
               endif
               err = estep/xstep
              endif
@@ -1514,7 +1516,7 @@ c             *** vmr, cloud, para-H2 , fcloud, take logs ***
               else
                  print*,'Error in readapriori.f. Cant take log of zero'
                  print*,refp
-                 stop
+                 error stop 1
               endif
               err = errp/refp
             endif
@@ -1533,12 +1535,12 @@ C          ***** multiple continuous profiles at different locations  ********
              read(28,*)nlocation,nlevel,clen
              if(nlevel.ne.npro)then
               print*,'profiles must be listed on same grid as .prf'
-              stop
+              error stop 1
              endif
              if(2*nlocation+1.gt.mparam)then
               print*,'2*nlocation+1 > mparam',nlocation,mparam
               print*,'Need to reduce nlocation or increase mparam'
-              stop
+              error stop 1
              endif
              varparam(ivar,1)=nlocation
              i=2
@@ -1570,7 +1572,7 @@ C               **** vmr, cloud, para-H2 , fcloud, take logs ***
                 else 
                   print*,'Error in readapriori.f. Cant take log of zero'
                   print*,i,ref(i,i)
-                  stop
+                  error stop 1
                 endif
                 err = eref(1,i)/ref(1,i)
                endif
@@ -1585,7 +1587,7 @@ C               **** vmr, cloud, para-H2 , fcloud, take logs ***
                 if(pref(i).lt.0.0) then
                   print*,'Error in readapriori.f. A priori file '
                   print*,'must be on pressure grid '
-                  stop
+                  error stop 1
                 endif            
 
                 delp = log(pref(j))-log(pref(i))
@@ -1629,7 +1631,7 @@ C          ***** inhomogeneous disc model 1  ********
               print*,'nlevel+2 > mparam',
      1         nlevel+2,mparam
               print*,'Need to reduce nlong,nlevel or increase mparam'
-              stop
+              error stop 1
              endif
              varparam(ivar,1)=nlong*nlevel
              varparam(ivar,2)=nlevel
@@ -1666,7 +1668,7 @@ C               **** vmr, cloud, para-H2 , fcloud, take logs ***
                 else 
                   print*,'Error in readapriori.f. Cant take log of zero'
                   print*,i,dhsphere(i,j)
-                  stop
+                  error stop 1
                 endif
                 if(iex.eq.0)then
                  err = eref(1,i)/dhsphere(i,j)
@@ -1691,7 +1693,7 @@ C               **** vmr, cloud, para-H2 , fcloud, take logs ***
                print*,'Error in readapriori.f. A priori file '
                print*,'must be on pressure grid '
                print*,'Model 30'
-               stop
+               error stop 1
               endif            
               do 406 j=i+1,nlen
                jp = j-nlevel*int((float(j)-0.5)/float(nlevel))
@@ -1754,7 +1756,7 @@ C          ***** inhomogeneous disc model 2  ********
                lx(ix)=1
               else
                print*,'Error in readpriori - xfac must be > 0'
-               stop
+               error stop 1
               endif
               if(iex.eq.0)then
                err = err/xfac
@@ -1811,7 +1813,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                 lx(ix)=1
               else
                 print*,'Error in readapriori. xdeep must be > 0.0'
-                stop
+                error stop 1
               endif
               err = edeep/xdeep
              endif
@@ -1822,7 +1824,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                lx(ix)=1
              else
                print*,'Error in readapriori - xfsh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (efsh/xfsh)**2
              ix = nx+3
@@ -1831,7 +1833,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                 lx(ix)=1
              else
                 print*,'Error in readapriori - pknee must be > 0'
-                stop
+                error stop 1
              endif
              sx(ix,ix) = (eknee/pknee)**2
 
@@ -1851,7 +1853,7 @@ C          ***** inhomogeneous disc model 1  ********
               if(idiag.gt.0)print*,'nlevel+2 > mparam',
      1         nlevel+2,mparam
               print*,'Need to reduce nlong,nlevel or increase mparam'
-              stop
+              error stop 1
              endif
              varparam(ivar,1)=nlong*nlevel
              varparam(ivar,2)=nlevel
@@ -1879,7 +1881,7 @@ C               **** vmr, cloud, para-H2 , fcloud, take logs ***
                 else 
                   print*,'Error in readapriori.f. Cant take log of zero'
                   print*,i,dhsphere(i,j)
-                  stop
+                  error stop 1
                 endif
                 err = eref(1,i)/dhsphere(i,j)
                endif
@@ -1905,7 +1907,7 @@ C               **** vmr, cloud, para-H2 , fcloud, take logs ***
                print*,'Error in readapriori.f. A priori file '
                print*,'must be on pressure grid '
                print*,'Model 30'
-               stop
+               error stop 1
               endif            
               do 707 j=i+1,nlen
                jp = j-nlevel*int((float(j)-0.5)/float(nlevel))
@@ -1972,7 +1974,7 @@ C            Read in pressure-scaling factor
               lx(ix)=1         
              else
                print*,'Error in readpriori - xfac must be > 0'
-               stop
+               error stop 1
              endif
              read(27,*)xlapse
              varparam(ivar,1)=xlapse
@@ -2002,7 +2004,7 @@ C          ***** axisymmetric model continuous  ********
               print*,'nlevel+2 > mparam',
      1         nlevel+2,mparam
               print*,'Need to reduce nlong,nlevel or increase mparam'
-              stop
+              error stop 1
              endif
              varparam(ivar,1)=nlat*nlevel
              varparam(ivar,2)=nlevel
@@ -2039,7 +2041,7 @@ C               **** vmr, cloud, para-H2 , fcloud, take logs ***
                 else 
                   print*,'Error in readapriori.f. Cant take log of zero'
                   print*,i,dhsphere(i,j)
-                  stop
+                  error stop 1
                 endif
                 if(iex.eq.0)then
                  err = eref(1,i)/dhsphere(i,j)
@@ -2062,7 +2064,7 @@ C               **** vmr, cloud, para-H2 , fcloud, take logs ***
                print*,'Error in readapriori.f. A priori file '
                print*,'must be on pressure grid '
                print*,'Model 35'
-               stop
+               error stop 1
               endif            
               do 466 j=i+1,nlen
                jp = j-nlevel*int((float(j)-0.5)/float(nlevel))
@@ -2120,7 +2122,7 @@ C          ***** axisymmetric model continuous  ********
                lx(ix)=1
               else
                print*,'Error in readpriori - xfac must be > 0'
-               stop
+               error stop 1
               endif
               if(iex.eq.0)then
                err = err/xfac
@@ -2161,7 +2163,7 @@ C           Read in pressures
              if(press2.gt.press1)then
               print*,'Error in readapriori.f for model 37'
               print*,'p2 should be less than p1'
-              stop
+              error stop 1
              endif
              varparam(ivar,1)=press1
              varparam(ivar,2)=press2
@@ -2173,7 +2175,7 @@ C           Read in pressures
              else
                print*,'Error in readpriori - xfac must be > 0'
                print*,'Error in readpriori - xfac must be > 0'
-               stop
+               error stop 1
              endif
              err = err/xfac
              sx(ix,ix) = err**2
@@ -2190,7 +2192,7 @@ C            Read in slope parameter
                lx(ix)=1
              else
                print*,'Error in readpriori - xfac must be > 0'
-               stop
+               error stop 1
              endif
              err = err/xfac
              sx(ix,ix) = err**2
@@ -2214,7 +2216,7 @@ C            Read in deep ch4 vmr
                lx(ix)=1
              else
                print*,'Error in readpriori - xfac must be > 0'
-               stop
+               error stop 1
              endif
              err = err/xfac
              sx(ix,ix) = err**2
@@ -2236,7 +2238,7 @@ C            Read in total base specific density (particles/g)
                lx(ix)=1
              else
                print*,'Error in readpriori - xcol must be > 0'
-               stop
+               error stop 1
              endif
              err = err/xcol
              sx(ix,ix) = err**2
@@ -2249,7 +2251,7 @@ C            Read in fractional scale height
                lx(ix)=1
              else
                print*,'Error in readpriori - xfsh must be > 0'
-               stop
+               error stop 1
              endif
              err = efsh/xfsh
              sx(ix,ix) = err**2
@@ -2273,7 +2275,7 @@ C            Read in deep ch4 vmr
                lx(ix)=1
              else
                print*,'Error in readpriori:41:1 - xfac must be > 0'
-               stop
+               error stop 1
              endif
              err = err/xfac
              sx(ix,ix) = err**2
@@ -2286,7 +2288,7 @@ C            read in deep pressure
                lx(ix)=1
              else
                print*,'Error in readpriori:41:2 - p1 must be > 0'
-               stop
+               error stop 1
              endif
              err = err/p1
              sx(ix,ix) = err**2
@@ -2299,7 +2301,7 @@ C            read in cloud top RH (0-1)
                lx(ix)=1
              else
                print*,'Error in readpriori:41:3 - rhc must be > 0'
-               stop
+               error stop 1
              endif
              err = err/p1  
              sx(ix,ix) = err**2
@@ -2312,7 +2314,7 @@ C            read in tropopause RH (0-1)
                lx(ix)=1
              else
                print*,'Error in readpriori:41:4 - rhm must be > 0'
-               stop
+               error stop 1
              endif
              err = err/p1  
              sx(ix,ix) = err**2
@@ -2325,7 +2327,7 @@ C            read in descended vx parameter
                lx(ix)=1
              else
                print*,'Error in readpriori:41:5 -vx must be > 0'
-               stop
+               error stop 1
              endif
              err = err/p1  
              sx(ix,ix) = err**2
@@ -2349,7 +2351,7 @@ C            Read in deep vmr
                lx(ix)=1
              else
                print*,'Error in readpriori:42:1 - xfac must be > 0'
-               stop
+               error stop 1
              endif
              err = err/xfac
              sx(ix,ix) = err**2
@@ -2362,7 +2364,7 @@ C            Read in upwards flux
                lx(ix)=1
              else
                print*,'Error in readpriori:42:2 - xfac must be > 0'
-               stop
+               error stop 1
              endif
              err = err/xfac
              sx(ix,ix) = err**2
@@ -2375,7 +2377,7 @@ C            read in f_rain
                lx(ix)=1
              else
                print*,'Error in readpriori:42:3 - f_rain must be > 0'
-               stop
+               error stop 1
              endif
              err = err/xfac
              sx(ix,ix) = err**2
@@ -2403,7 +2405,7 @@ C        double grey analytic TP profile  ********
                 lx(ix)=1
               else
                 print*,'Error in readpriori:43 - xfac must be > 0'
-                stop
+                error stop 1
               endif
               err = err/xfac
               sx(ix,ix) = err**2
@@ -2457,7 +2459,7 @@ C          ***** TP profile  ********
                else 
                   print*,'Error in readapriori.f. Cant take log of zero'
                   print*,i,dhsphere(i,j)
-                  stop
+                  error stop 1
                endif
                if(iex.eq.0)then
                  err = eref(1,i)/dhsphere(i,j)
@@ -2510,7 +2512,7 @@ C            Read in deep ch4 vmr
                lx(ix)=1
              else
                print*,'Error in readpriori - xfac must be > 0'
-               stop
+               error stop 1
              endif
              err = err/xfac
              sx(ix,ix) = err**2
@@ -2522,7 +2524,7 @@ C            Read in intermediate relative humidity
                lx(ix)=1
              else
                print*,'Error in readpriori - xfac must be > 0'
-               stop
+               error stop 1
              endif
              err = err/xfac
              sx(ix,ix) = err**2
@@ -2534,7 +2536,7 @@ C            Read in stratosphheric ch4 vmr
                lx(ix)=1
              else
                print*,'Error in readpriori - xfac must be > 0'
-               stop
+               error stop 1
              endif
              err = err/xfac
              sx(ix,ix) = err**2
@@ -2555,7 +2557,7 @@ C            Read in xdeep, pknee, xwid
                 lx(ix)=1
              else
                print*,'Error in readapriori. xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
 
              err = edeep/xdeep
@@ -2584,7 +2586,7 @@ C            Read in xdeep, pknee, xwid for 2nd component
                 lx(ix)=1
              else
                print*,'Error in readapriori. xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
 
              err = edeep/xdeep
@@ -2618,7 +2620,7 @@ C            Read in xdeep, pknee, xwid
                 lx(ix)=1
              else
                print*,'Error in readapriori. xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
 
 
@@ -2662,7 +2664,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                 lx(ix)=1
               else
                 print*,'Error in readapriori. xdeep must be > 0.0'
-                stop
+                error stop 1
               endif
               err = edeep/xdeep
              endif
@@ -2674,7 +2676,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                lx(ix)=1
              else
                print*,'Error in readapriori - xfsh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (efsh/xfsh)**2
 
@@ -2684,7 +2686,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                 lx(ix)=1
              else
                 print*,'Error in readapriori - pknee must be > 0'
-                stop
+                error stop 1
              endif
              sx(ix,ix) = (eknee/pknee)**2
 
@@ -2694,7 +2696,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                 lx(ix)=1
              else
                 print*,'Error in readapriori - ptop must be > 0'
-                stop
+                error stop 1
              endif
              sx(ix,ix) = (etop/ptop)**2
 
@@ -2735,7 +2737,7 @@ C            Read in xdeep, pknee, xwid
                 lx(ix)=1
              else
                print*,'Error in readapriori. xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
 
 
@@ -2772,7 +2774,7 @@ C            Read in xdeep, pknee, xwid
                 lx(ix)=1
              else
                print*,'Error in readapriori. xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
 
 
@@ -2818,7 +2820,7 @@ C            Read in xdeep, pknee, xwid
                 lx(ix)=1
              else
                print*,'Error in readapriori. xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
 
 
@@ -2866,7 +2868,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                 lx(ix)=1
               else
                 print*,'Error in readapriori - xknee must be > 0'
-                stop
+                error stop 1
               endif
               err = eknee/xknee
              endif
@@ -2877,7 +2879,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                lx(ix)=1
              else
                print*,'Error in readapriori - xfsh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (efsh/xfsh)**2
              ix = nx+3
@@ -2892,7 +2894,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                 lx(ix)=1
               else
                 print*,'Error in readapriori - xdeep must be > 0'
-                stop
+                error stop 1
               endif
               err = edeep/xdeep
              endif
@@ -2917,7 +2919,7 @@ C            ** Designed to mimic the main Galileo Probe Nephelometer cloud.
                 lx(ix)=1
              else
                print*,'Error in readapriori. xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
 
 
@@ -2967,7 +2969,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                 lx(ix)=1
               else
                 print*,'Error in readapriori - xknee must be > 0'
-                stop
+                error stop 1
               endif
               err = eknee/xknee
              endif
@@ -2979,7 +2981,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                lx(ix)=1
              else
                print*,'Error in readapriori - xfsh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (efsh/xfsh)**2
 
@@ -2989,7 +2991,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                lx(ix)=1
              else
                print*,'Error in readapriori - xlim1 must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (elim1/xlim1)**2
 
@@ -2999,7 +3001,7 @@ C             *** vmr, fcloud, para-H2 or cloud, take logs *********
                lx(ix)=1
              else
                print*,'Error in readapriori - xlim2 must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (elim2/xlim2)**2
 
@@ -3021,7 +3023,7 @@ C            Variable deep abundance, middle abundance, max relative humidity an
                 lx(ix)=1
              else
                print*,'Error in readapriori. xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
              err = edeep/xdeep
              sx(ix,ix)=err**2
@@ -3032,7 +3034,7 @@ C            Variable deep abundance, middle abundance, max relative humidity an
                 lx(ix)=1
              else
                print*,'Error in readapriori. xmid must be > 0.0'
-               stop
+               error stop 1
              endif
              err = emid/xmid
              sx(ix,ix)=err**2
@@ -3043,7 +3045,7 @@ C            Variable deep abundance, middle abundance, max relative humidity an
                lx(ix)=1
              else
                print*,'Error in readapriori - xrh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (erh/xrh)**2
 
@@ -3069,7 +3071,7 @@ C             *** vmr, para-H2 or cloud, take logs *********
                 lx(ix)=1
               else
                 print*,'Error in readapriori. xdeep must be > 0.0'
-                stop
+                error stop 1
               endif
               err = edeep/xdeep
              endif
@@ -3080,7 +3082,7 @@ C             *** vmr, para-H2 or cloud, take logs *********
 	       lx(ix)=1
              else
                print*,'Error in readapriori - xfsh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (efsh/xfsh)**2
 
@@ -3105,7 +3107,7 @@ C            Read in xdeep,fsh,pknee
                 lx(ix)=1
              else
                print*,'Error in readapriori. xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
 
 
@@ -3144,7 +3146,7 @@ C            and knee pressure
                 lx(ix)=1
              else
                print*,'Error in readapriori. xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
              err = edeep/xdeep
              sx(ix,ix)=err**2
@@ -3155,7 +3157,7 @@ C            and knee pressure
                 lx(ix)=1
              else
                print*,'Error in readapriori. xmid must be > 0.0'
-               stop
+               error stop 1
              endif
              err = emid/xmid
              sx(ix,ix)=err**2
@@ -3166,7 +3168,7 @@ C            and knee pressure
                 lx(ix)=1
              else
                print*,'Error in readapriori. xfsh must be > 0.0'
-               stop
+               error stop 1
              endif
              err = efsh/xfsh
              sx(ix,ix)=err**2
@@ -3177,7 +3179,7 @@ C            and knee pressure
                lx(ix)=1
              else
                print*,'Error in readapriori - xrh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (erh/xrh)**2
 
@@ -3199,7 +3201,7 @@ C            Read in xdeep, pknee, xwid
                 lx(ix)=1
              else
                print*,'Error in readapriori. xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
 
 
@@ -3243,7 +3245,7 @@ C            scale height below that and bottom pressure, with a gaussian tail-o
                 lx(ix)=1
              else
                print*,'Error in readapriori. xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
 
 
@@ -3294,7 +3296,7 @@ C            relative humidity rate of decrease
                 lx(ix)=1
              else
                print*,'Error in readapriori. xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
              err = edeep/xdeep
              sx(ix,ix)=err**2
@@ -3305,7 +3307,7 @@ C            relative humidity rate of decrease
                 lx(ix)=1
              else
                print*,'Error in readapriori. xmid must be > 0.0'
-               stop
+               error stop 1
              endif
              err = emid/xmid
              sx(ix,ix)=err**2
@@ -3316,7 +3318,7 @@ C            relative humidity rate of decrease
                lx(ix)=1
              else
                print*,'Error in readapriori - xrh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (erh/xrh)**2
 
@@ -3326,7 +3328,7 @@ C            relative humidity rate of decrease
                lx(ix)=1
              else
                print*,'Error in readapriori - xscale must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (exscale/xscale)**2
 
@@ -3351,7 +3353,7 @@ C            pknee and associated cloud ID, phaze, whaze
                 lx(ix)=1
              else
                print*,'Error in readapriori. xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
              err = edeep/xdeep
              sx(ix,ix)=err**2
@@ -3362,7 +3364,7 @@ C            pknee and associated cloud ID, phaze, whaze
                 lx(ix)=1
              else
                print*,'Error in readapriori. xmid must be > 0.0'
-               stop
+               error stop 1
              endif
              err = emid/xmid
              sx(ix,ix)=err**2
@@ -3373,7 +3375,7 @@ C            pknee and associated cloud ID, phaze, whaze
                lx(ix)=1
              else
                print*,'Error in readapriori - xrh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (erh/xrh)**2
 
@@ -3383,7 +3385,7 @@ C            pknee and associated cloud ID, phaze, whaze
                lx(ix)=1
              else
                print*,'Error in readapriori - xscale must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (exscale/xscale)**2
 
@@ -3393,7 +3395,7 @@ C            pknee and associated cloud ID, phaze, whaze
                lx(ix)=1
              else
                print*,'Error in readapriori - xcdeep must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (ecdeep/xcdeep)**2
 
@@ -3403,7 +3405,7 @@ C            pknee and associated cloud ID, phaze, whaze
                lx(ix)=1
              else
                print*,'Error in readapriori - xfsh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (efsh/xfsh)**2
 
@@ -3429,7 +3431,7 @@ C            pknee and associated cloud ID, phaze, whaze
                 lx(ix)=1
              else
                print*,'Error in readapriori. xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
              err = edeep/xdeep
              sx(ix,ix)=err**2
@@ -3440,7 +3442,7 @@ C            pknee and associated cloud ID, phaze, whaze
                 lx(ix)=1
              else
                print*,'Error in readapriori. xmid must be > 0.0'
-               stop
+               error stop 1
              endif
              err = emid/xmid
              sx(ix,ix)=err**2
@@ -3451,7 +3453,7 @@ C            pknee and associated cloud ID, phaze, whaze
                 lx(ix)=1
              else
                print*,'Error in readapriori. yfsh must be > 0.0'
-               stop
+               error stop 1
              endif
              err = eyfsh/yfsh
              sx(ix,ix)=err**2
@@ -3462,7 +3464,7 @@ C            pknee and associated cloud ID, phaze, whaze
                lx(ix)=1
              else
                print*,'Error in readapriori - xrh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (erh/xrh)**2
 
@@ -3472,7 +3474,7 @@ C            pknee and associated cloud ID, phaze, whaze
                lx(ix)=1
              else
                print*,'Error in readapriori - xscale must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (exscale/xscale)**2
 
@@ -3482,7 +3484,7 @@ C            pknee and associated cloud ID, phaze, whaze
                lx(ix)=1
              else
                print*,'Error in readapriori - xcdeep must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (ecdeep/xcdeep)**2
 
@@ -3492,7 +3494,7 @@ C            pknee and associated cloud ID, phaze, whaze
                lx(ix)=1
              else
                print*,'Error in readapriori - xfsh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (efsh/xfsh)**2
 
@@ -3520,7 +3522,7 @@ C            pknee and associated cloud ID, phaze, whaze
                 lx(ix)=1
              else
                print*,'Error in readapriori. xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
              err = edeep/xdeep
              sx(ix,ix)=err**2
@@ -3531,7 +3533,7 @@ C            pknee and associated cloud ID, phaze, whaze
                 lx(ix)=1
              else
                print*,'Error in readapriori. xmid must be > 0.0'
-               stop
+               error stop 1
              endif
              err = emid/xmid
              sx(ix,ix)=err**2
@@ -3542,7 +3544,7 @@ C            pknee and associated cloud ID, phaze, whaze
                 lx(ix)=1
              else
                print*,'Error in readapriori. yfsh must be > 0.0'
-               stop
+               error stop 1
              endif
              err = eyfsh/yfsh
              sx(ix,ix)=err**2
@@ -3553,7 +3555,7 @@ C            pknee and associated cloud ID, phaze, whaze
                lx(ix)=1
              else
                print*,'Error in readapriori - xrh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (erh/xrh)**2
 
@@ -3563,7 +3565,7 @@ C            pknee and associated cloud ID, phaze, whaze
                lx(ix)=1
              else
                print*,'Error in readapriori - xscale must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (exscale/xscale)**2
 
@@ -3573,7 +3575,7 @@ C            pknee and associated cloud ID, phaze, whaze
                lx(ix)=1
              else
                print*,'Error in readapriori - xcdeep must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (ecdeep/xcdeep)**2
 
@@ -3583,7 +3585,7 @@ C            pknee and associated cloud ID, phaze, whaze
                lx(ix)=1
              else
                print*,'Error in readapriori - xfsh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (efsh/xfsh)**2
 
@@ -3593,7 +3595,7 @@ C            pknee and associated cloud ID, phaze, whaze
                lx(ix)=1
              else
                print*,'Error in readapriori - xbase must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (ebase/xbase)**2
 
@@ -3627,7 +3629,7 @@ C            phaze2, whaze2.
                 lx(ix)=1
              else
                print*,'Error in readapriori. xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
              err = edeep/xdeep
              sx(ix,ix)=err**2
@@ -3638,7 +3640,7 @@ C            phaze2, whaze2.
                 lx(ix)=1
              else
                print*,'Error in readapriori. xmid must be > 0.0'
-               stop
+               error stop 1
              endif
              err = emid/xmid
              sx(ix,ix)=err**2
@@ -3649,7 +3651,7 @@ C            phaze2, whaze2.
                 lx(ix)=1
              else
                print*,'Error in readapriori. yfsh must be > 0.0'
-               stop
+               error stop 1
              endif
              err = eyfsh/yfsh
              sx(ix,ix)=err**2
@@ -3660,7 +3662,7 @@ C            phaze2, whaze2.
                lx(ix)=1
              else
                print*,'Error in readapriori - xrh must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (erh/xrh)**2
 
@@ -3670,7 +3672,7 @@ C            phaze2, whaze2.
                lx(ix)=1
              else
                print*,'Error in readapriori - xscale must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (exscale/xscale)**2
 
@@ -3680,7 +3682,7 @@ C            phaze2, whaze2.
                lx(ix)=1
              else
                print*,'Error in readapriori - xcdeep1 must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (ecdeep1/xcdeep1)**2
 
@@ -3690,7 +3692,7 @@ C            phaze2, whaze2.
                lx(ix)=1
              else
                print*,'Error in readapriori - xfsh1 must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (efsh1/xfsh1)**2
 
@@ -3700,7 +3702,7 @@ C            phaze2, whaze2.
                lx(ix)=1
              else
                print*,'Error in readapriori - xpknee must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (epknee/xpknee)**2
 
@@ -3710,7 +3712,7 @@ C            phaze2, whaze2.
                lx(ix)=1
              else
                print*,'Error in readapriori - xcdeep2 must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (ecdeep2/xcdeep2)**2
 
@@ -3720,7 +3722,7 @@ C            phaze2, whaze2.
                lx(ix)=1
              else
                print*,'Error in readapriori - xfsh2 must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (efsh2/xfsh2)**2
 
@@ -3870,7 +3872,7 @@ C            associated cloud IDs,
             print*,'vartype profile parametrisation not recognised'
             print*,'ivar, varident(ivar,*)'
             print*,ivar,(varident(ivar,i),i=1,3)
-            stop
+            error stop 1
            endif
 
 
@@ -3905,7 +3907,7 @@ C           Read in number of points
                lx(ix)=1
              else
                print*,'Error in readapriori - alb must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (err/alb)**2
              if(idiag.gt.0)print*,ix,err,alb,x0(ix),sx(ix,ix)
@@ -3937,7 +3939,7 @@ C           **** Surface albedo scaling value *******
                lx(ix)=1
             else
                print*,'Error in readapriori - alb must be > 0'
-               stop
+               error stop 1
             endif
             sx(ix,ix) = (err/alb)**2
             if(idiag.gt.0)print*,ix,err,alb,x0(ix),sx(ix,ix)
@@ -3959,7 +3961,7 @@ C           Read in number of points, cloud id, and correlation between elements
                lx(ix)=1
              else
                print*,'Error in readapriori - xsc must be > 0'
-               stop
+               error stop 1
              endif
              sx(ix,ix) = (err/xsc)**2
              if(idiag.gt.0)print*,ix,err,xsc,x0(ix),sx(ix,ix)
@@ -3990,7 +3992,7 @@ C           Check the wavelengths are consistent with the .rxs file
              print*,'Error in readapriori.f'
              print*,'Model 887: np = ',np
              print*,'nsec in .rxs file = ',nsec
-             stop
+             error stop 1
             endif
             close(28)
 
@@ -4029,7 +4031,7 @@ C           **** Pressure at given altitude
               lx(ix)=1
             else
               print*,'Error in readapriori - pre must be > 0'
-              stop
+              error stop 1
             endif
             sx(ix,ix) = (err/pre)**2
             jpre = ix
@@ -4410,7 +4412,7 @@ C				wavenumbers)
        print*,'xsc file. Wavelengths in these two files should match'
                 print*,rifile,np
                 print*,opfile,nwave
-                stop
+                error stop 1
                endif
 
                varparam(ivar,2)=clen
@@ -4520,14 +4522,14 @@ C              Read ratio of shell volume wrt total volume of particle, with err
                 print*,'Error readapriori:'
                 print*,'csx must be between 0 and 1'
                 print*,'csx = ', csx
-                stop
+                error stop 1
                endif
                if((csx+cserr.ge.1).and.(csx-cserr.le.0))then
                 print*,'Error readapriori:'
                 print*,'cserr too large'
                 print*,'csx+cserr = ', csx+cserr
                 print*,'csx-cserr = ', csx-cserr
-                stop
+                error stop 1
                endif
                ix=nx+3
                x0(ix)=alog(csx)
@@ -4547,7 +4549,7 @@ C		Read .xsc file and get extinction cross-sec and sing-scat albedo for each aer
        print*,'xsc file. Wavelengths in these two files should match'
                 print*,rifile,np
                 print*,opfile,nwave
-                stop
+                error stop 1
                endif
 
                varparam(ivar,2)=clen
@@ -4602,7 +4604,7 @@ C				works for MultiNest
                if(MCMCflag.ne.1)then
                print*, 'Error in readapriori.f. MultiNest cloud'
                print*, 'is being used in Optimal Estimation mode'
-               stop
+               error stop 1
                else 
                 hknee = MCMCtop
                 xdeep = MCMCdeep
@@ -4616,7 +4618,7 @@ C				works for MultiNest
                 lx(ix)=1
               else
                 print*,'Error in readapriori. xdeep must be > 0.0'
-                stop
+                error stop 1
               endif
               err = edeep/xdeep
                sx(ix,ix)=err**2
@@ -4644,7 +4646,7 @@ C				works for MultiNest
                if(MCMCflag.ne.1)then
                print*, 'Error in readapriori.f. MultiNest cloud'
                print*, 'is being used in Optimal Estimation mode'
-               stop
+               error stop 1
                else 
                 hknee = MCMChknee
                 xdeep = MCMCdeep
@@ -4660,7 +4662,7 @@ C				works for MultiNest
                 lx(ix)=1
               else
                 print*,'Error in readapriori. xdeep must be > 0.0'
-                stop
+                error stop 1
               endif
               err = edeep/xdeep
                sx(ix,ix)=err**2
@@ -4692,7 +4694,7 @@ C		 Currently only works for MultiNest
                if(MCMCflag.ne.1)then
                print*, 'Error in readapriori.f. MultiNest cloud'
                print*, 'is being used in Optimal Estimation mode'
-               stop
+               error stop 1
                else 
                 hknee = MCMChknee
                 xdeep = MCMCdeep
@@ -4706,7 +4708,7 @@ C		 Currently only works for MultiNest
                 lx(ix)=1
               else
                 print*,'Error in readapriori. xdeep must be > 0.0'
-                stop
+                error stop 1
               endif
               err = edeep/xdeep
                sx(ix,ix)=err**2
@@ -4735,7 +4737,7 @@ C
                if(MCMCflag.ne.1)then
                print*, 'Error in readapriori.f. MultiNest cloud'
                print*, 'is being used in Optimal Estimation mode'
-               stop
+               error stop 1
                else 
 C            ** Variable cloud particle size distribution and composition
 
@@ -4786,7 +4788,7 @@ C              Read number of wavelengths
        print*,'xsc file. Wavelengths in these two files should match'
                 print*,rifile,np
                 print*,opfile,nwave
-                stop
+                error stop 1
                endif
 
                varparam(ivar,2)=clen
@@ -5231,7 +5233,7 @@ C           If set to 0, default Creme Brulee model is used where CB top pressur
             if(varparam(ivar,1).gt.0.9)then
              print*,'Error readapriori:'
              print*,'Varparam(ivar,1) must be less than 0.9'
-             stop
+             error stop 1
             endif
 
             nx = nx+7
@@ -5371,7 +5373,7 @@ C           Multicomponent gaussian cloud
                 lx(ix)=1
              else
                print*,'Error in readapriori (111). xdeep must be > 0.0'
-               stop
+               error stop 1
              endif
 
              err = edeep/xdeep
@@ -5389,14 +5391,14 @@ C           Multicomponent gaussian cloud
             nx=nx+1
            else
             print*,'vartype not recognised'
-            stop
+            error stop 1
            endif
 
          endif
 
          if(nx.gt.mx)then 
            print*,'NX > MX ',nx,mx
-           stop
+           error stop 1
          endif
 
 10    continue
@@ -5424,12 +5426,12 @@ C     the mass using the a priori log(g) AND radius
        if(xdiff.gt.5.0)then
          print*,'Readapriori: Aborting - latitudes inconsistent'
          print*,xlatx,xlat
-         stop
+         error stop 1
        endif
        if(nprox.ne.npro)then
          print*,'Readapriori: Aborting - npro inconsistent'
          print*,nprox,npro
-         stop
+         error stop 1
        endif
 
        ioffx=0

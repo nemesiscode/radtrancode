@@ -44,8 +44,9 @@ C
       REAL DENS(MAXSCATLAY),FPRAMAN(MAXSCATLAY)
       REAL JRAMAN(1000,MAXSCATLAY),VRAM0,VRAMST,VTMP
       REAL H2ABUND(MAXSCATLAY),KWT
+      REAL FRAMAN,LAMLO,LAMHI
       COMMON/RAMAN/RAMAN,DENS,JRAMAN,VRAM0,VRAMST,NRAMAN,FPRAMAN,
-     1 H2ABUND,IRAMAN,KWT
+     1 H2ABUND,IRAMAN,KWT,FRAMAN,LAMLO,LAMHI
 
       IF (JDIM.NE.MAXMU) CALL ABEND(' DOUBLE: DIMENSION ERROR')
 
@@ -165,8 +166,13 @@ C       If Raman scattering is on, add radiation scattered from shorter
 C       wavelengths here. Raman-scattered radiation is assumed to be isotropic 
 C       and so is added in the same way as thermal emission.
         IF(RAMAN.AND.(IRAMAN.GE.1).AND.(IRAMAN.LE.NRAMAN))THEN
+         VTMP=JRAMAN(IRAMAN,L)
+         IF(IRAMAN.LT.NRAMAN)THEN
+          VTMP=(1.0-FRAMAN)*JRAMAN(IRAMAN,L)
+     1          +FRAMAN*JRAMAN(IRAMAN+1,L)
+         ENDIF
          J1(J,1)=(1.0D0-OMEGA)*BC*TAU0*MMINV(J,J)+
-     1     XFAC*JRAMAN(IRAMAN,L)*MMINV(J,J)
+     1     XFAC*VTMP*MMINV(J,J)
         ELSE
  	 J1(J,1)=(1.0D0-OMEGA)*BC*TAU0*MMINV(J,J)
         ENDIF

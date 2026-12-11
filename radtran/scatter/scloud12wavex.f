@@ -117,8 +117,6 @@ C     ***********************************************************************
      1 UPL(MAXMU,1,MAXSCATLAY),JTOP(MAXMU,1,MAXSCATLAY),
      2 UTPL(MAXMU,1,MAXSCATLAY),TTOP(MAXMU,MAXMU,MAXSCATLAY),
      3 U0MI(MAXMU,1,MAXSCATLAY)
-      REAL UMIF(MAXMU,MAXSCATLAY),UPLF(MAXMU,MAXSCATLAY)
-      REAL FPL,FMI,IRAD(MAXSCATLAY),F1,F2
 
       DOUBLE PRECISION OMEGA1,TAUTG,TAUTF,OMEGAF,TAUSCATF,OMEGAT
 
@@ -128,7 +126,10 @@ C     ***********************************************************************
       LOGICAL RAMAN
       REAL DENS(MAXSCATLAY),FPRAMAN(MAXSCATLAY)
       REAL JRAMAN(1000,MAXSCATLAY),VRAM0,VRAMST
-      REAL LDENS1,LDENS2,SUM1,SUM2,LD,FF,XD,FMEAN(MAXSCATLAY)
+      REAL SUM1,SUM2,FMEAN(MAXSCATLAY)
+      REAL RVFLUX(0:MAXSCATLAY),RVLD1,RVLD2,RVLD,
+     1 RVF,RVW,RVNUM,RVDEN
+      INTEGER RVL,RVJ,RVK
       REAL H2ABUND(MAXSCATLAY),KWT
       INTEGER IRAMAN,ILAY,NRAMAN
 
@@ -144,8 +145,9 @@ C     Common blocks
       integer idiag,iquiet
       common/diagnostic/idiag,iquiet
  
+      REAL FRAMAN,LAMLO,LAMHI
       COMMON/RAMAN/RAMAN,DENS,JRAMAN,VRAM0,VRAMST,NRAMAN,FPRAMAN,
-     1 H2ABUND,IRAMAN,KWT
+     1 H2ABUND,IRAMAN,KWT,FRAMAN,LAMLO,LAMHI
 
 C--------------------------------------------------------------------------
 
@@ -178,7 +180,15 @@ C      source function array, JRAMAN, of any scattered radiation to add to
 C      the scattered radiation at this wavelength.
 C      Raman-scattered light is assumed to be isotropic and is added to
 C      the calculation via double1.f as an additional emission term.
-       IRAMAN=1+INT((1E4/VV-VRAM0)/VRAMST)
+       IF((1E4/VV).LT.VRAM0.OR.(1E4/VV).GT.
+     1    VRAM0+VRAMST*FLOAT(NRAMAN-1))THEN
+        IRAMAN=0
+        FRAMAN=0.0
+       ELSE
+        FRAMAN=(1E4/VV-VRAM0)/VRAMST
+        IRAMAN=1+INT(FRAMAN)
+        FRAMAN=FRAMAN-FLOAT(IRAMAN-1)
+       ENDIF
       ENDIF
 
 C     Find correction for any quadrature errors
@@ -847,14 +857,17 @@ C ***********************************************************************
 C ****************************************************
 C      CALCULATING INTERIOR INTENSITIES
 C         UPL(J,1,L) GOES DOWN OUT OF LAYER L.
-C          UMI(J,1,L) GOES UP OUT OF LAYER L.
+C          UMI(J,1,L) IS UPWELLING AT BASE OF LAYER L.
 C ****************************************************
 
-C      Assume solar zenith angle is aligned with one of the quadrature zenith a>
+C      Use the solar interpolation of the emergent radiance.
        DO I=1,NMU
         U0PL(I,1)=0.0
        ENDDO
-       U0PL(ISOL,1) = SOLAR1/(2.0D0*PI*WTMU(ISOL))
+       U0PL(ISOL,1) = (1.0D0-DBLE(FSOL))*SOLAR1/
+     1                (2.0D0*PI*WTMU(ISOL))
+       U0PL(ISOL+1,1) = DBLE(FSOL)*SOLAR1/
+     1                  (2.0D0*PI*WTMU(ISOL+1))
 
        DO I=1,NMU
         UMI(I,1,1)=JBASE(I,1,1)
@@ -908,75 +921,48 @@ C      UTPL = U0PL*TTOP(NLAY) + RTOP(NLAY)*UTMI + JTOP(NLAY)
        CALL MADD(1.0D0,JTOP(1,1,LTOT),ACOM,UTPL(1,1,LT1),
      1  NMU,1,MAXMU,1)
 
-       DO 302 IMU = 1, NMU
-C       Keep order of the zenith angles in the arrays
-C       such that they go from large to small mu, opposite to way listed in the
-C       <runname>.sca files
-        DO 301 L=1,LT1
-          IF(L.NE.LT1)THEN
-            UPLF(IMU,L)=SNGL(UPL(IMU,1,L))
-          ELSE
-            UPLF(IMU,L)=SNGL(UTPL(IMU,1,L))
-          ENDIF
-          IF(L.NE.1)THEN
-            UMIF(IMU,L)=SNGL(UMI(IMU,1,L))
-          ELSE
-            UMIF(IMU,L)=SNGL(U0MI(IMU,1,L))
-          ENDIF
-301     CONTINUE
-
-302    CONTINUE
-
-
-C      Now compute total irradiance at each level in atmosphere
-C      by integrating over solid angle at each point in atmosphere.
-C      Remember that UPLF is radiance DOWN out of layer L and UMIF is
-C      radiance UP out of layer L. 2*PI term of azimuth integration is
-C      already included fluxes computed and so we don't need to add anything
-C      here. 
-
-       DO 303 I=1,LT1
-        IF(I.EQ.1)THEN
-         FPL = SNGL(U0PL(ISOL,1)*WTMU(ISOL))
-        ELSE
-         FPL=0.0
-         DO IMU=1,NMU
-          FPL=FPL+UPLF(IMU,I-1)*SNGL(WTMU(IMU))
+C      Angular intensity sum at the atmospheric interfaces.
+C      RVFLUX(0) is TOA; RVFLUX(L) is the bottom of layer L.
+       RVFLUX(0)=0.0
+       DO RVJ=1,NMU
+         RVFLUX(0)=RVFLUX(0)+SNGL(
+     1     (U0PL(RVJ,1)+U0MI(RVJ,1,1))*WTMU(RVJ))
+       ENDDO
+       DO RVL=1,LT1
+         RVFLUX(RVL)=0.0
+         DO RVJ=1,NMU
+           IF(RVL.EQ.LT1.AND.LOWBC.EQ.0)THEN
+             RVFLUX(RVL)=RVFLUX(RVL)+SNGL(
+     1         (UTPL(RVJ,1,LT1)+UTMI(RVJ,1))*WTMU(RVJ))
+           ELSE
+             RVFLUX(RVL)=RVFLUX(RVL)+SNGL(
+     1         (UPL(RVJ,1,RVL)+UMI(RVJ,1,RVL))*WTMU(RVJ))
+           ENDIF
          ENDDO
-        ENDIF
-        FMI = 0.0
-        DO IMU=1,NMU
-         FMI=FMI+UMIF(IMU,I)*SNGL(WTMU(IMU))
-        ENDDO
-        IRAD(I)=(FMI+FPL)
-303    CONTINUE
+       ENDDO
 
+C      Density-weighted angular intensity sum in each layer.
+       DO RVL=1,LT1
+         IF(RVL.EQ.1)THEN
+           RVLD1=ALOG(0.001*DENS(1))
+         ELSE
+           RVLD1=ALOG(DENS(RVL-1))
+         ENDIF
+         RVLD2=ALOG(DENS(RVL))
+         RVNUM=0.0
+         RVDEN=0.0
+         DO RVK=1,50
+           RVLD=RVLD1+(RVK-1)*(RVLD2-RVLD1)/49.0
+           RVF=RVFLUX(RVL-1)+(RVK-1)*
+     1          (RVFLUX(RVL)-RVFLUX(RVL-1))/49.0
+           RVW=EXP(RVLD)
+           RVDEN=RVDEN+RVW
+           RVNUM=RVNUM+RVW*RVF
+         ENDDO
+         FMEAN(RVL)=RVNUM/RVDEN
+       ENDDO
 
-C      Now find mass-weighted values of irradiance
-       DO 304 ILAY=1,LT1
-        IF(ILAY.EQ.1)then
-         LDENS1=ALOG(0.001*DENS(1))
-         F1=SNGL(U0PL(ISOL,1)*2*PI*WTMU(ISOL))
-        ELSE
-         LDENS1=ALOG(DENS(ILAY-1))
-         F1=IRAD(ILAY-1)
-        ENDIF
-        LDENS2=ALOG(DENS(ILAY))
-        F2=IRAD(ILAY)
-        SUM1=0.0
-        SUM2=0.0
-        DO J=1,50
-         LD = LDENS1 + (J-1)*(LDENS2-LDENS1)/49.0
-         FF = F1 + (J-1)*(F2-F1)/49.0
-         XD = EXP(LD)
-         SUM1=SUM1+XD
-         SUM2=SUM2+XD*FF
-        ENDDO
-        FMEAN(ILAY)=SUM2/SUM1
-304    CONTINUE
-
-C      Calculate RAMAN x-section and add to source array, JRAMAN, which
-C      is held in a COMMON block.
+C      Add the Raman-scattered radiation to the source array.
        CALL RAMANJSOURCE(VV,LT1,FMEAN)
 
       ENDIF

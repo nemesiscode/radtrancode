@@ -268,8 +268,12 @@ C       Solar reference spectrum common block
         LOGICAL RAMAN
         REAL FMEAN(MAXSCATLAY),H2ABUND(MAXSCATLAY)
         INTEGER IRAMAN,NRAMAN
+      REAL FRAMAN,LAMLO,LAMHI
+      INTEGER IRAMW,IRAMSPACE
+      COMMON/RAMANSPACE/IRAMSPACE
+      REAL RAML1,RAML2,RAML3,RAME1,RAME2
         COMMON/RAMAN/RAMAN,DENS,JRAMAN,VRAM0,VRAMST,NRAMAN,FPRAMAN,
-     1 H2ABUND,IRAMAN,KWT
+     1 H2ABUND,IRAMAN,KWT,FRAMAN,LAMLO,LAMHI
 	PARAMETER	(tsun=5900.,theta0=4.65241e-3, pi=3.141593,
      1			error=5.e-5,LUNIS=61,infr=62,infrt=63) 
         integer idiag,iquiet
@@ -298,9 +302,10 @@ C-----------------------------------------------------------------------
 
 C       If RAMAN, set up and initialise source function array.
         IF(RAMAN)THEN
+         IRAMSPACE=ISPACE
          VRAM0=0.2
          VRAMST=0.001
-         NRAMAN=601
+         NRAMAN=901
          DO I=1,NRAMAN
           DO J=1,MAXSCATLAY
            JRAMAN(I,J)=0.0
@@ -667,8 +672,38 @@ C         if(imod(ipath).eq.24)inetflux=1
 
 
 C        print*,'Start'
-        DO I = 1, nwave
+C       Raman Stokes: short to long wavelengths.
+        DO IRAMW=1,NWAVE
+                I=IRAMW
+                IF(RAMAN.AND.ISPACE.EQ.0)I=NWAVE+1-IRAMW
 		x = vwave(I)
+
+C     Wavelength interval represented by calculation point I.
+                IF(RAMAN)THEN
+                  RAML1=VWAVE(I)
+                  RAML2=RAML1
+                  RAML3=RAML1
+                  IF(I.GT.1)RAML2=VWAVE(I-1)
+                  IF(I.LT.NWAVE)RAML3=VWAVE(I+1)
+                  IF(ISPACE.EQ.0)THEN
+                    RAML1=1.E4/RAML1
+                    RAML2=1.E4/RAML2
+                    RAML3=1.E4/RAML3
+                  ENDIF
+                  IF(I.EQ.1)THEN
+                    RAME1=RAML1
+                    RAME2=0.5*(RAML1+RAML3)
+                  ELSEIF(I.EQ.NWAVE)THEN
+                    RAME1=0.5*(RAML2+RAML1)
+                    RAME2=RAML1
+                  ELSE
+                    RAME1=0.5*(RAML2+RAML1)
+                    RAME2=0.5*(RAML1+RAML3)
+                  ENDIF
+                  LAMLO=MIN(RAME1,RAME2)
+                  LAMHI=MAX(RAME1,RAME2)
+                ENDIF
+
                 esurf = interpem(nem,vem,emissivity,x)
 C               Set vv to the current WAVENUMBER
                 vv = x

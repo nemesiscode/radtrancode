@@ -31,6 +31,8 @@ C       bins, paths, etc.)
 	REAL		vfil(1000),fil(1000),yy,delv
 	REAL		vcentral,ytmp(maxout)
         DOUBLE PRECISION sum,sumf,yi,yold
+        INTEGER LO,HI,MID,JMATCH,IDIR
+        DOUBLE PRECISION XTOL,XREQ
 	CHARACTER*100	runname
         LOGICAL		xnorm
         integer idiag,iquiet
@@ -56,6 +58,85 @@ C       in look-up table
 		yout(1) = 1
 		GOTO 10
 	ENDIF
+
+C       FWHM=0: match channels without spectral convolution.
+        IF(FWHM.EQ.0.0)THEN
+          IF(NWAVE.LT.1.OR.NWAVE.GT.MAXOUT.OR.
+     1       NCONV.LT.1.OR.NCONV.GT.MAXOUT)THEN
+            PRINT *,'CIRSCONV: Invalid spectral dimensions'
+            STOP 1
+          ENDIF
+
+C         Fast path for identical spectral grids.
+          IF(NWAVE.EQ.NCONV)THEN
+            IF(ALL(VWAVE.EQ.VCONV))THEN
+              YOUT(1:NCONV)=Y(1:NCONV)
+              RETURN
+            ENDIF
+          ENDIF
+
+C         Check monotonicity of the calculation grid.
+          IDIR=1
+          IF(VWAVE(NWAVE).LT.VWAVE(1))IDIR=-1
+          DO J=2,NWAVE
+            IF(IDIR*(DBLE(VWAVE(J))-DBLE(VWAVE(J-1)))
+     1         .LE.0.0D0)THEN
+              PRINT *,'CIRSCONV: Non-monotonic calculation grid'
+              STOP 1
+            ENDIF
+          ENDDO
+
+          DO I=1,NCONV
+            XREQ=DBLE(VCONV(I))
+            XTOL=4.0D0*DBLE(EPSILON(1.0))*ABS(XREQ)
+
+C           Binary search for the insertion point.
+            LO=1
+            HI=NWAVE+1
+            DO WHILE(LO.LT.HI)
+              MID=LO+(HI-LO)/2
+              IF(IDIR*(DBLE(VWAVE(MID))-XREQ).LT.0.0D0)THEN
+                LO=MID+1
+              ELSE
+                HI=MID
+              ENDIF
+            ENDDO
+
+C           Prefer an exact spectral match.
+            JMATCH=0
+            IF(LO.LE.NWAVE)THEN
+              IF(VWAVE(LO).EQ.VCONV(I))JMATCH=LO
+            ENDIF
+
+C           Otherwise accept only one match within tolerance.
+            IF(JMATCH.EQ.0)THEN
+              DO J=LO,NWAVE
+                IF(ABS(DBLE(VWAVE(J))-XREQ).GT.XTOL)EXIT
+                IF(JMATCH.NE.0)THEN
+                  PRINT *,'CIRSCONV: Ambiguous channel',I,XREQ
+                  STOP 1
+                ENDIF
+                JMATCH=J
+              ENDDO
+              DO J=LO-1,1,-1
+                IF(ABS(DBLE(VWAVE(J))-XREQ).GT.XTOL)EXIT
+                IF(JMATCH.NE.0)THEN
+                  PRINT *,'CIRSCONV: Ambiguous channel',I,XREQ
+                  STOP 1
+                ENDIF
+                JMATCH=J
+              ENDDO
+            ENDIF
+
+            IF(JMATCH.EQ.0)THEN
+              PRINT *,'CIRSCONV: Missing channel',I,XREQ
+              PRINT *,'Spectral tolerance:',XTOL
+              STOP 1
+            ENDIF
+            YOUT(I)=Y(JMATCH)
+          ENDDO
+          RETURN
+        ENDIF
 
 	nc = nwave
 	DO I = 1, nc
@@ -157,15 +238,6 @@ C         Delete the NaNs and fit output spectrum to remaining points
 		ENDDO
 		yout(I) = sngl(sum/fwhm)
 	  ENDDO
-
-     	ELSEIF(FWHM.EQ.0.0)THEN
-C         Channel Integrator mode where the k-tables have been previously
-C         tabulated INCLUDING the filter profile. In which case all we 
-C         need do is just transfer the outputs
-
-          DO I=1,nconv
-            	yout(I)=y(I)
-          ENDDO
 
         ELSE
 C         Channel Integrator Mode: Slightly more advanced than previous
